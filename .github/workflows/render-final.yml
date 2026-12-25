@@ -33,14 +33,11 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install ffmpeg and edge-tts
+      - name: Install TTS and ffmpeg dependencies
         run: |
-          sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get install -y -qq \
-            -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" \
-            ffmpeg espeak-ng
           python3 -m pip install --quiet --upgrade pip
-          python3 -m pip install --quiet edge-tts numpy
+          python3 -m pip install --quiet edge-tts gtts numpy imageio-ffmpeg
+          echo "FFMPEG_BIN=$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" >> "$GITHUB_ENV"
 
       - name: Generate narration and timing
         run: python3 tts.py
@@ -49,7 +46,7 @@ jobs:
         id: plan
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, math
+          import json
           t = json.load(open('output/timing.json'))
           fps = t.get('fps', 30)
           total = max(1, round(t['total'] * fps))
@@ -61,8 +58,7 @@ jobs:
           print(f'total_frames={total}')
           print('chunks=' + json.dumps(chunks, separators=(',', ':')))
           PY
-          echo "total_frames from plan: ${{ steps.plan.outputs.total_frames }}"
-          echo "chunks: ${{ steps.plan.outputs.chunks }}"
+          echo "total frames: ${{ steps.plan.outputs.total_frames }}"
 
       - name: Upload prepared audio and timing
         uses: actions/upload-artifact@v4
@@ -79,6 +75,8 @@ jobs:
     needs: prepare
     runs-on: ubuntu-latest
     timeout-minutes: 360
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -89,14 +87,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-
-      - name: Install Chrome dependencies
-        run: |
-          sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get install -y -qq \
-            -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" \
-            libnss3 libatk-bridge2.0-0t64 libgbm1 libasound2t64 libxkbcommon0 \
-            libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libpango-1.0-0 libcairo2 fonts-noto-color-emoji
 
       - name: Install Node dependencies
         run: npm install --no-audit --no-fund
@@ -150,8 +140,9 @@ jobs:
 
       - name: Install ffmpeg
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install --quiet --upgrade pip
+          python3 -m pip install --quiet imageio-ffmpeg
+          echo "FFMPEG_BIN=$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" >> "$GITHUB_ENV"
 
       - name: Download all frame chunks
         uses: actions/download-artifact@v4
@@ -178,7 +169,7 @@ jobs:
           COUNT=$(ls frames_all/frame_*.png | wc -l)
           echo "Expected $TOTAL frames, downloaded $COUNT"
           test "$COUNT" -eq "$TOTAL"
-          ffmpeg -y -v error -framerate 30 -start_number 0 -i frames_all/frame_%05d.png -i output/narration.wav \
+          "$FFMPEG_BIN" -y -v error -framerate 30 -start_number 0 -i frames_all/frame_%05d.png -i output/narration.wav \
             -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -profile:v high -level 4.2 \
             -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart \
             -c:a aac -b:a 192k -ar 48000 -shortest output/lorrieex-mai-linhi-short.mp4
@@ -197,19 +188,18 @@ jobs:
           while read -r FRAME NAME; do
             SRC=$(printf "frames_all/frame_%05d.png" "$FRAME")
             if [ "$NAME" = "poster" ]; then
-              ffmpeg -y -v error -i "$SRC" -q:v 2 output/poster.jpg
+              "$FFMPEG_BIN" -y -v error -i "$SRC" -q:v 2 output/poster.jpg
             else
-              ffmpeg -y -v error -i "$SRC" -q:v 3 "output/stills/${NAME}.jpg"
+              "$FFMPEG_BIN" -y -v error -i "$SRC" -q:v 3 "output/stills/${NAME}.jpg"
             fi
           done < still_plan.txt
-          ffprobe -v error -show_entries format=duration,size,bit_rate:stream=codec_name,width,height,r_frame_rate,pix_fmt,sample_rate,channels \
-            -of default=noprint_wrappers=1 output/lorrieex-mai-linhi-short.mp4 > ffprobe.txt
+          "$FFMPEG_BIN" -hide_banner -i output/lorrieex-mai-linhi-short.mp4 2>&1 | head -n 24 > ffprobe.txt || true
           {
             echo "LorrieEX final render report"
             echo "commit: ${GITHUB_SHA}"
             echo "frames: ${TOTAL} @ 30 fps"
             echo "mp4: $(du -h output/lorrieex-mai-linhi-short.mp4 | cut -f1)"
-            echo "--- ffprobe ---"
+            echo "--- ffmpeg stream info ---"
             cat ffprobe.txt
             echo "--- tts report ---"
             cat output/tts-report.txt

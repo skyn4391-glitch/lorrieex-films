@@ -25,6 +25,7 @@ OUT = ROOT / "output"
 OUT.mkdir(exist_ok=True)
 STORY_PATH = ROOT / "story.json"
 SR = 48000
+FFMPEG = os.environ.get("FFMPEG_BIN", "ffmpeg")
 VOICE = os.environ.get("TTS_VOICE", "en-US-ChristopherNeural")
 RATE = os.environ.get("TTS_RATE", "+12%")
 PITCH = os.environ.get("TTS_PITCH", "-2Hz")
@@ -37,7 +38,7 @@ def run(cmd, **kw):
 
 def decode_mp3(mp3_path: Path) -> np.ndarray:
     proc = subprocess.run(
-        ["ffmpeg", "-v", "error", "-i", str(mp3_path), "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
+        [FFMPEG, "-v", "error", "-i", str(mp3_path), "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
         check=True, capture_output=True,
     )
     return np.frombuffer(proc.stdout, dtype=np.int16).astype(np.float32) / 32768.0
@@ -69,17 +70,22 @@ async def synth_line(text: str, idx: int, tmpdir: Path):
     return pcm, boundaries
 
 
-def synth_espeak(text: str, idx: int, tmpdir: Path):
-    """Offline fallback voice so a blocked TTS endpoint never stops the film."""
+def synth_fallback(text: str, idx: int, tmpdir: Path):
+    """Network fallback voices so a blocked edge-tts endpoint never stops the film."""
+    try:
+        from gtts import gTTS
+        mp3 = tmpdir / f"line_{idx:02d}_gtts.mp3"
+        gTTS(text=text, lang="en", tld="com", slow=False).save(str(mp3))
+        return decode_mp3(mp3), [], "gtts"
+    except Exception:
+        pass
+    # last resort: local espeak-ng if the runner has it
     wav = tmpdir / f"line_{idx:02d}.wav"
-    attempts = [
-        ["espeak-ng", "-v", "en-us+m3", "-s", "158", "-p", "38", "-w", str(wav), text],
-        ["espeak-ng", "-v", "en-us", "-s", "158", "-p", "38", "-w", str(wav), text],
-    ]
     last = None
-    for cmd in attempts:
+    for voice in ["en-us+m3", "en-us"]:
         try:
-            subprocess.run(cmd, check=True, capture_output=True)
+            subprocess.run(["espeak-ng", "-v", voice, "-s", "158", "-p", "38", "-w", str(wav), text],
+                           check=True, capture_output=True)
             last = None
             break
         except Exception as e:
@@ -94,13 +100,12 @@ def synth_espeak(text: str, idx: int, tmpdir: Path):
         if ch > 1:
             pcm = pcm.reshape(-1, ch).mean(axis=1)
     if sr != SR:
-        # resample with ffmpeg for a clean 48 kHz timeline
         proc = subprocess.run(
-            ["ffmpeg", "-v", "error", "-i", str(wav), "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
+            [FFMPEG, "-v", "error", "-i", str(wav), "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
             check=True, capture_output=True,
         )
         pcm = np.frombuffer(proc.stdout, dtype=np.int16).astype(np.float32) / 32768.0
-    return pcm, []
+    return pcm, [], "espeak-ng"
 
 
 def align_words(tokens, boundaries, line_start, speech_dur):
@@ -238,7 +243,7 @@ async def main():
                     print(f"[tts] edge-tts unavailable ({e}); switching to espeak-ng fallback", flush=True)
                     voice_engine = "espeak-ng"
             if pcm is None:
-                pcm, bounds = synth_espeak(say, i, tmpdir)
+                pcm, bounds, voice_engine = synth_fallback(say, i, tmpdir)
             pcm_chunks.append(pcm)
             tts_boundaries.append(bounds)
     finally:
@@ -278,7 +283,7 @@ async def main():
         cursor = line_end
 
     total = round(cursor + FINAL_TAIL, 4)
-    timeline = {"fps": 30, "total": total, "voice": VOICE if voice_engine == "edge-tts" else "espeak-ng en-us+m3", "engine": voice_engine, "range": RATE, "pitch": PITCH, "lines": timing_lines}
+    timeline = {"fps": 30, "total": total, "voice": VOICE if voice_engine == "edge-tts" else voice_engine, "engine": voice_engine, "range": RATE, "pitch": PITCH, "lines": timing_lines}
     (OUT / "timing.json").write_text(json.dumps(timeline, indent=2), encoding="utf-8")
 
     n_total = int(math.ceil(total * SR))
@@ -360,14 +365,14 @@ async def main():
         w.writeframes(inter.tobytes())
 
     loudness = subprocess.run(
-        ["ffmpeg", "-hide_banner", "-nostats", "-i", str(wav),
+        [FFMPEG, "-hide_banner", "-nostats", "-i", str(wav),
          "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84:attack=5:release=60",
          "-ar", "48000", "-ac", "2", str(OUT / "narration.wav")],
         capture_output=True, text=True,
     )
     if loudness.returncode != 0:
         raise RuntimeError("ffmpeg loudnorm failed:\n" + loudness.stderr[-1500:])
-    run(["ffmpeg", "-y", "-v", "error", "-i", str(OUT / "narration.wav"),
+    run([FFMPEG, "-y", "-v", "error", "-i", str(OUT / "narration.wav"),
          "-c:a", "aac", "-b:a", "96k", "-ac", "2", str(OUT / "preview-audio.m4a")])
     try:
         wav.unlink()
@@ -376,7 +381,7 @@ async def main():
 
     report = [
         "LorrieEX narration report",
-        f"engine: {voice_engine}  voice: {VOICE if voice_engine == 'edge-tts' else 'espeak-ng en-us+m3'}  rate: {RATE}  pitch: {PITCH}",
+        f"engine: {voice_engine}  voice: {VOICE if voice_engine == 'edge-tts' else voice_engine}  rate: {RATE}  pitch: {PITCH}",
         f"lines: {len(timing_lines)}",
         f"total duration: {total:.2f} s  ({int(round(total * 30))} frames @ 30 fps)",
         f"loudness target: -14 LUFS, true peak under -1.5 dB",

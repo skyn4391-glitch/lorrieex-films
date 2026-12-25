@@ -24,6 +24,8 @@ jobs:
     if: ${{ github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[final]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,19 +39,12 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install system dependencies
-        run: |
-          sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get install -y -qq \
-            -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" \
-            ffmpeg espeak-ng libnss3 libatk-bridge2.0-0t64 libgbm1 libasound2t64 libxkbcommon0 \
-            libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libpango-1.0-0 libcairo2 fonts-noto-color-emoji
-
       - name: Install Node and Python dependencies
         run: |
           npm install --no-audit --no-fund
           python3 -m pip install --quiet --upgrade pip
-          python3 -m pip install --quiet edge-tts numpy
+          python3 -m pip install --quiet edge-tts gtts numpy imageio-ffmpeg
+          echo "FFMPEG_BIN=$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" >> "$GITHUB_ENV"
 
       - name: Generate narration and test frames
         run: |

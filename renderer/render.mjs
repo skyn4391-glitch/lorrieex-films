@@ -49,6 +49,29 @@ function pickTestTimes(timing) {
   return times;
 }
 
+const FFMPEG = process.env.FFMPEG_BIN || 'ffmpeg';
+function chromePath() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
+    '/opt/google/chrome/google-chrome',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+  ].filter(Boolean);
+  for (const p of candidates) {
+    try { if (fs.existsSync(p)) return p; } catch (e) { /* ignore */ }
+  }
+  return null;
+}
+
+async function launchBrowser() {
+  const opts = { headless: true, args: browserArgs() };
+  const exe = chromePath();
+  if (exe) opts.executablePath = exe;
+  return puppeteer.launch(opts);
+}
+
 function browserArgs() {
   return [
     '--no-sandbox',
@@ -112,7 +135,7 @@ async function main() {
     report.push(`timing: ${timing.total.toFixed(2)} s, ${totalFrames} frames @ ${fps} fps`);
     report.push(`test frames: ${times.length}`);
     const { server, port } = await startServer(ROOT, 0);
-    const browser = await puppeteer.launch({ headless: true, args: browserArgs() });
+    const browser = await launchBrowser();
     let errors = [];
     try {
       const { page, errors: pageErrors, info } = await openFilmPage(browser, port, width, height, subframes);
@@ -131,7 +154,7 @@ async function main() {
 
       // contact sheet 5 x 3
       const contact = path.join(ROOT, 'output', 'test', 'contact-sheet.jpg');
-      const ff = spawnSync('ffmpeg', [
+      const ff = spawnSync(FFMPEG, [
         '-y', '-v', 'error', '-framerate', '1', '-i', path.join(outDir, 'test_%02d.png'),
         '-vf', 'tile=5x3:padding=6:margin=6:color=0x061a22', '-frames:v', '1', '-q:v', '2', contact,
       ], { encoding: 'utf8' });
@@ -175,7 +198,7 @@ async function main() {
   report.push(`LorrieEX final chunk — frames [${startFrame}, ${endFrame}) of ${totalFrames}`);
   report.push(`render: ${width}x${height}, ${subframes} sub-frames`);
   const { server, port } = await startServer(ROOT, 0);
-  const browser = await puppeteer.launch({ headless: true, args: browserArgs() });
+  const browser = await launchBrowser();
   let errors = [];
   try {
     const { page, errors: pageErrors } = await openFilmPage(browser, port, width, height, subframes);
