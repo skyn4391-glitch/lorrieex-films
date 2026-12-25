@@ -575,7 +575,7 @@ export function createLorrieOverlay(actor) {
     roughness: 0.38,
     metalness: 0.0,
     transparent: true,
-    opacity: 0.34,
+    opacity: 0.42,
     side: THREE.DoubleSide,
     depthWrite: false,
     envMapIntensity: 0.55,
@@ -593,6 +593,34 @@ export function createLorrieOverlay(actor) {
     stockings.push(m);
   }
 
+  // The Rocketbox avatar only carries head/hands in its Body mesh (the
+  // original outfit is long trousers), so bare legs are built on the leg
+  // bones under the sheer stockings.
+  const skinMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#c69472'),
+    roughness: 0.52,
+    metalness: 0.0,
+    envMapIntensity: 0.55,
+  });
+  skinMat.fog = false;
+  const skinThighGeo = new THREE.CylinderGeometry(0.076, 0.052, 1, 16, 1, true);
+  const skinShinGeo = new THREE.CylinderGeometry(0.052, 0.035, 1, 16, 1, true);
+  const skins = [];
+  for (let i = 0; i < 4; i++) {
+    const m = new THREE.Mesh(i % 2 === 0 ? skinThighGeo : skinShinGeo, skinMat);
+    m.castShadow = true;
+    m.receiveShadow = false;
+    group.add(m);
+    skins.push(m);
+  }
+  const knees = [];
+  for (let i = 0; i < 2; i++) {
+    const k = new THREE.Mesh(new THREE.SphereGeometry(0.052, 16, 12), skinMat);
+    k.castShadow = true;
+    group.add(k);
+    knees.push(k);
+  }
+
   // garter straps + thigh bands
   const straps = [makeStrapMesh(0.0055, crimson), makeStrapMesh(0.0055, crimson), makeStrapMesh(0.0055, crimson), makeStrapMesh(0.0055, crimson)];
   for (const s of straps) group.add(s);
@@ -603,7 +631,7 @@ export function createLorrieOverlay(actor) {
     bands.push(b);
   }
 
-  actor.overlay = { group, corset, heelL, heelR, straps, bands, stockings };
+  actor.overlay = { group, corset, heelL, heelR, straps, bands, stockings, skins, knees };
   return actor.overlay;
 }
 
@@ -654,27 +682,33 @@ export function updateLorrieOverlay(actor) {
 
   // stockings, thigh bands and garter straps
   const legs = [
-    { side: 'Left', band: o.bands[0], sF: o.straps[0], sB: o.straps[1], th: o.stockings[0], sh: o.stockings[1] },
-    { side: 'Right', band: o.bands[1], sF: o.straps[2], sB: o.straps[3], th: o.stockings[2], sh: o.stockings[3] },
+    { side: 'Left', band: o.bands[0], sF: o.straps[0], sB: o.straps[1], th: o.stockings[0], sh: o.stockings[1], skTh: o.skins[0], skSh: o.skins[1], knee: o.knees[0] },
+    { side: 'Right', band: o.bands[1], sF: o.straps[2], sB: o.straps[3], th: o.stockings[2], sh: o.stockings[3], skTh: o.skins[2], skSh: o.skins[3], knee: o.knees[1] },
   ];
   for (const L of legs) {
     localBone(actor, `${L.side}UpLeg`, _lh);
     localBone(actor, `${L.side}Leg`, _lk);
     localBone(actor, `${L.side}Foot`, _lf2);
 
-    // thigh: stocking from just under the shorts hem to past the knee
+    // thigh: skin leg from just under the shorts hem, stocking over it down past the knee
     _dir.copy(_lk).sub(_lh);
     const tlen = Math.max(0.05, _dir.length());
     _dir.normalize();
+    _segA.copy(_lh).addScaledVector(_dir, tlen * 0.40);
+    _segB.copy(_lh).addScaledVector(_dir, tlen * 1.03);
+    placeStrap(L.skTh, _segA, _segB);
     _segA.copy(_lh).addScaledVector(_dir, tlen * 0.39);
     _segB.copy(_lh).addScaledVector(_dir, tlen * 1.04);
     placeStrap(L.th, _segA, _segB);
+    L.knee.position.copy(_lk);
 
-    // shin: knee to above the ankle
+    // shin: knee to above the ankle, skin under sheer stocking
     _dir.copy(_lf2).sub(_lk);
     const slen = Math.max(0.05, _dir.length());
     _dir.normalize();
     _segA.copy(_lk);
+    _segB.copy(_lk).addScaledVector(_dir, slen * 0.98);
+    placeStrap(L.skSh, _segA, _segB);
     _segB.copy(_lk).addScaledVector(_dir, slen * 0.93);
     placeStrap(L.sh, _segA, _segB);
 
