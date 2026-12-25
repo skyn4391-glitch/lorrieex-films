@@ -2,7 +2,7 @@ LorrieEX test render — 360x640, 2 sub-frames
 timing: 60.55 s, 1817 frames @ 30 fps
 test frames: 15
 engine info: {"totalFrames":1817,"fps":30,"width":360,"height":640,"duration":60.55,"subframes":2}
-test 00: t=1.78s f=53 -> output/test/frames/test_00.png
+test 00: t=2.57s f=77 -> output/test/frames/test_00.png
 test 01: t=5.39s f=162 -> output/test/frames/test_01.png
 test 02: t=9.85s f=296 -> output/test/frames/test_02.png
 test 03: t=12.53s f=376 -> output/test/frames/test_03.png
@@ -21,4 +21,4 @@ contact sheet: output/test/contact-sheet.jpg
 hero: output/test/hero.jpg @ t=47.31s
 page errors:
 CONSOLE: Failed to load resource: the server responded with a status of 404 (Not Found)
-elapsed: 65.3 s
+elapsed: 51.3 s
