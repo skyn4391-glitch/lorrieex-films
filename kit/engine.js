@@ -203,7 +203,9 @@ function makeCardTexture() {
   ctx.fillText('LorrieEX', w / 2, h * 0.44);
   ctx.shadowBlur = 0;
   const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
+  // The card is drawn after the composite directly to the canvas, which our
+  // composite shader already writes in sRGB. Keep the texture bytes raw.
+  tex.colorSpace = THREE.NoColorSpace;
   return tex;
 }
 
@@ -405,6 +407,7 @@ export async function createEngine(options = {}) {
 
   // ---- reflection capture: studio + set, once per station ----
   const envTextures = {};
+  const envTargets = [];
   try {
     renderer.setClearColor(0x000000, 1);
     const oldBg = scene.background;
@@ -421,6 +424,7 @@ export async function createEngine(options = {}) {
       cubeCam.position.set(0, 1.5, 0.3);
       cubeCam.update(renderer, scene);
       envTextures[name] = rt.texture;
+      envTargets.push(rt);
     }
     scene.background = oldBg;
     castGroup.visible = true;

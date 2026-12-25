@@ -40,7 +40,7 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg libnss3 libatk-bridge2.0-0 libgbm1 libasound2 libxkbcommon0 \
+          sudo apt-get install -y -qq ffmpeg libnss3 libatk-bridge2.0-0t64 libgbm1 libasound2t64 libxkbcommon0 \
             libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libpango-1.0-0 libcairo2 fonts-noto-color-emoji
 
       - name: Install Node and Python dependencies
