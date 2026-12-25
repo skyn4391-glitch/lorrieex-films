@@ -15,7 +15,7 @@
       "text": "You see Mai hit every beat without missing.",
       "station": "studio",
       "move": "macroPush",
-      "on": "mai_face",
+      "on": "mai_body",
       "words": [
         {
           "w": "You",
