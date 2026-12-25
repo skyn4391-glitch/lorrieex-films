@@ -15,7 +15,7 @@ import {
 } from './sets.js';
 import {
   AVATAR_DEFS, EXPRESSIONS, loadAvatar, applyBlendedState, applyIsolationOverlay,
-  boneWorld, rootForward, blendExpression,
+  boneWorld, rootForward, blendExpression, updateLorrieOverlay,
 } from './avatars.js';
 import { makeSparkles, makeLogoTexture, makeGlowTexture, markNoEnv } from './props.js';
 
@@ -231,47 +231,53 @@ function makeFullscreenScene(material) {
 const P = (clip, expr = 'Confident', energy = 0.35, sway = 0.45, extra = {}) => ({
   clip, expr, energy, sway, ...extra,
 });
-const IDLE = P('Idle', 'Confident', 0.28, 0.42);
+// Held mocap poses: freeze a clip at a good dance frame and let the overlay
+// supply sway/bounce. Argue 0.35 = hands on hips, Cheer 0.35 = arm high,
+// Cheer 0.55 = arms open, Wave 0.35 = single arm raised, Idle 0.5 = relaxed.
+const H = (clip, hold, expr = 'Confident', energy = 0.35, sway = 0.45, extra = {}) => ({
+  clip, hold, expr, energy, sway, ...extra,
+});
+const IDLE = H('Idle', 0.5, 'Confident', 0.28, 0.42);
 
 const PERFORMANCE = [
   // 0 opening on Mai's outfit
-  { mai: P('Confident', 'Confident', 0.38, 0.5), lorrie: IDLE, nova: IDLE, xray: IDLE },
+  { mai: H('Argue', 0.15, 'Confident', 0.35, 0.55), lorrie: IDLE, nova: IDLE, xray: IDLE },
   // 1 It looks easy, right?
-  { mai: P('Confident', 'Smile', 0.32, 0.48), lorrie: P('Talk', 'Confident', 0.3, 0.5), nova: IDLE, xray: IDLE },
+  { mai: H('Argue', 0.15, 'Smile', 0.30, 0.50), lorrie: P('Talk', 'Confident', 0.35, 0.50, { rate: 0.85, offset: 0.2 }), nova: IDLE, xray: IDLE },
   // 2 But she doesn't just dance it.
-  { mai: P('Idle', 'Confident', 0.58, 0.55), lorrie: P('Idle', 'Confident', 0.38, 0.5), nova: IDLE, xray: IDLE },
+  { mai: H('Argue', 0.35, 'Confident', 0.70, 0.65), lorrie: IDLE, nova: IDLE, xray: IDLE },
   // 3 She breaks the move into pieces. (isolation)
-  { mai: IDLE, lorrie: IDLE, nova: IDLE, xray: P('Idle', 'Neutral', 0.12, 0.12) },
+  { mai: IDLE, lorrie: IDLE, nova: IDLE, xray: H('Idle', 0.5, 'Neutral', 0.12, 0.12) },
   // 4 Head. Shoulders. Hips. Knees.
-  { mai: IDLE, lorrie: IDLE, nova: IDLE, xray: P('Idle', 'Neutral', 0.08, 0.08) },
+  { mai: IDLE, lorrie: IDLE, nova: IDLE, xray: H('Idle', 0.5, 'Neutral', 0.08, 0.08) },
   // 5 Each part drilled...
-  { mai: IDLE, lorrie: IDLE, nova: IDLE, xray: P('Cheer', 'Neutral', 0.22, 0.2) },
+  { mai: IDLE, lorrie: IDLE, nova: IDLE, xray: H('Cheer', 0.35, 'Neutral', 0.20, 0.20) },
   // 6 Then she locks it to the count. (grid)
-  { mai: P('Clap', 'Confident', 0.7, 0.62), lorrie: IDLE, nova: IDLE, xray: IDLE },
+  { mai: P('Clap', 'Confident', 0.70, 0.65, { rate: 1.15 }), lorrie: IDLE, nova: IDLE, xray: IDLE },
   // 7 Eight counts. Half-time. Double-time.
-  { mai: P('Cheer', 'Excited', 0.8, 0.55), lorrie: IDLE, nova: IDLE, xray: IDLE },
+  { mai: H('Cheer', 0.35, 'Excited', 0.75, 0.60), lorrie: IDLE, nova: IDLE, xray: IDLE },
   // 8 Her face stays soft while her core does the work.
-  { mai: P('Confident', 'Confident', 0.25, 0.42), lorrie: IDLE, nova: IDLE, xray: IDLE },
+  { mai: H('Argue', 0.15, 'Confident', 0.30, 0.50), lorrie: IDLE, nova: IDLE, xray: IDLE },
   // 9 That's the trick.
-  { mai: P('Idle', 'Confident', 0.25, 0.38), lorrie: P('Confident', 'Wink', 0.5, 0.95), nova: IDLE, xray: IDLE },
+  { mai: IDLE, lorrie: H('Argue', 0.35, 'Wink', 0.55, 1.00), nova: IDLE, xray: IDLE },
   // 10 The hard part hides in the practice room.
-  { mai: P('Talk', 'Smile', 0.38, 0.38), lorrie: P('Talk', 'Confident', 0.35, 0.5), nova: P('Idle', 'Confident', 0.3, 0.45), xray: IDLE },
+  { mai: P('Talk', 'Smile', 0.40, 0.40, { rate: 0.85, offset: 0.1 }), lorrie: P('Talk', 'Confident', 0.38, 0.55, { rate: 0.8, offset: 0.45 }), nova: IDLE, xray: IDLE },
   // 11 Record it. Rewind it. Fix the angle...
-  { mai: P('Idle', 'Confident', 0.32, 0.42), lorrie: P('Talk', 'Smile', 0.35, 0.5), nova: IDLE, xray: IDLE },
+  { mai: H('Argue', 0.15, 'Confident', 0.30, 0.45), lorrie: P('Talk', 'Smile', 0.38, 0.55, { rate: 0.8, offset: 0.25 }), nova: IDLE, xray: IDLE },
   // 12 Then run the whole thing again.
-  { mai: P('Clap', 'Confident', 0.68, 0.62), lorrie: P('Confident', 'Smile', 0.56, 0.72), nova: P('Idle', 'Confident', 0.38, 0.48), xray: IDLE },
+  { mai: P('Clap', 'Confident', 0.70, 0.65, { rate: 1.15 }), lorrie: H('Argue', 0.35, 'Smile', 0.60, 0.80), nova: IDLE, xray: IDLE },
   // 13 And again.
-  { mai: P('Idle', 'Confident', 0.36, 0.42), lorrie: P('Talk', 'Confident', 0.4, 0.5, { turn: 1.0 }), nova: P('Idle', 'Smile', 0.3, 0.42), xray: IDLE },
+  { mai: H('Argue', 0.35, 'Confident', 0.42, 0.50), lorrie: H('Argue', 0.15, 'Confident', 0.42, 0.50, { turn: 1.0 }), nova: IDLE, xray: IDLE },
   // 14 ILLIT. KATSEYE. IVE. NewJeans.
-  { mai: P('Wave', 'Confident', 0.46, 0.52), lorrie: P('Confident', 'Smile', 0.52, 0.74), nova: P('Confident', 'Smile', 0.46, 0.56), xray: IDLE },
+  { mai: H('Wave', 0.35, 'Confident', 0.50, 0.55), lorrie: H('Argue', 0.35, 'Smile', 0.58, 0.82), nova: H('Cheer', 0.55, 'Smile', 0.48, 0.58), xray: IDLE },
   // 15 Every cover hides the same routine.
-  { mai: P('Cheer', 'Smile', 0.62, 0.55), lorrie: P('Cheer', 'Smile', 0.56, 0.66), nova: P('Cheer', 'Smile', 0.56, 0.62), xray: IDLE },
+  { mai: H('Cheer', 0.35, 'Smile', 0.65, 0.60), lorrie: H('Argue', 0.35, 'Smile', 0.60, 0.82), nova: H('Cheer', 0.55, 'Smile', 0.58, 0.62), xray: IDLE },
   // 16 By the time the camera rolls...
-  { mai: P('Confident', 'Confident', 0.42, 0.48), lorrie: P('Confident', 'Smile', 0.46, 0.6), nova: P('Confident', 'Confident', 0.4, 0.5), xray: IDLE },
+  { mai: H('Argue', 0.15, 'Confident', 0.40, 0.50), lorrie: H('Argue', 0.35, 'Smile', 0.48, 0.65), nova: H('Cheer', 0.55, 'Confident', 0.42, 0.52), xray: IDLE },
   // 17 So when Mai smiles and makes it look easy...
-  { mai: P('Cheer', 'Excited', 0.72, 0.52), lorrie: P('Cheer', 'Smile', 0.56, 0.66), nova: P('Cheer', 'Excited', 0.62, 0.62), xray: IDLE },
+  { mai: H('Cheer', 0.35, 'Excited', 0.75, 0.56), lorrie: H('Argue', 0.35, 'Smile', 0.60, 0.82), nova: H('Cheer', 0.55, 'Excited', 0.62, 0.64), xray: IDLE },
   // 18 The effort was always there.
-  { mai: P('Cheer', 'Excited', 0.78, 0.56), lorrie: P('Cheer', 'Smile', 0.6, 0.68), nova: P('Cheer', 'Excited', 0.66, 0.64), xray: IDLE },
+  { mai: H('Cheer', 0.35, 'Excited', 0.80, 0.60), lorrie: H('Argue', 0.35, 'Smile', 0.62, 0.84), nova: H('Cheer', 0.55, 'Excited', 0.66, 0.66), xray: IDLE },
 ];
 
 function perfFor(lineIndex, actorKey) {
@@ -509,7 +515,7 @@ export async function createEngine(options = {}) {
       const m = new THREE.SpriteMaterial({ map: logoMap, color: '#ffffff', transparent: true, opacity: 0.88, depthTest: false, depthWrite: false, toneMapped: false });
       m.fog = false; markNoEnv(m);
       const s = new THREE.Sprite(m);
-      s.scale.set(0.15, 0.047, 1);
+      s.scale.set(0.12, 0.038, 1);
       s.renderOrder = 9;
       s.visible = false;
       scene.add(s);
@@ -776,6 +782,7 @@ export async function createEngine(options = {}) {
         applyBlendedState(actors[key], b.prev, b.cur, b.u, t, phase);
       }
       updateLogos(visibleCast, lineIndex);
+      if (lorrie.root.visible) updateLorrieOverlay(lorrie);
     }
 
     // The visible core working through Mai's outfit (line 9).
@@ -790,10 +797,10 @@ export async function createEngine(options = {}) {
       p.y += 0.015;
       const cp = 0.55 + 0.45 * Math.sin(t * 5.0);
       coreFx.glow.position.copy(p); coreFx.ring.position.copy(p);
-      const gs = 0.26 * (0.92 + 0.22 * cp); coreFx.glow.scale.set(gs, gs, 1);
-      const rs = 0.36 * (0.92 + 0.22 * cp); coreFx.ring.scale.set(rs, rs, 1);
-      coreFx.glow.material.opacity = 0.85 + 0.15 * cp;
-      coreFx.ring.material.opacity = 0.55 + 0.40 * cp;
+      const gs = 0.18 * (0.92 + 0.22 * cp); coreFx.glow.scale.set(gs, gs, 1);
+      const rs = 0.27 * (0.92 + 0.22 * cp); coreFx.ring.scale.set(rs, rs, 1);
+      coreFx.glow.material.opacity = 0.80 + 0.18 * cp;
+      coreFx.ring.material.opacity = 0.48 + 0.38 * cp;
       coreFx.light.position.copy(p);
       coreFx.light.intensity = 1.2 + 1.1 * cp;
     } else {
