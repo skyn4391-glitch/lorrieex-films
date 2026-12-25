@@ -496,14 +496,32 @@ export function makeMirrorWall(width = 4.2, height = 3.2) {
   frame.position.y = height / 2;
   g.add(frame);
   const glassMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#143845'),
-    roughness: 0.06,
-    metalness: 0.9,
+    color: new THREE.Color('#2b7388'),
+    roughness: 0.08,
+    metalness: 0.72,
     envMapIntensity: 1.25,
   });
   const glass = new THREE.Mesh(new THREE.PlaneGeometry(width, height), glassMat);
   glass.position.set(0, height / 2, 0.044);
   g.add(glass);
+  // the mirror catches the locked cyan cyclorama wash so the studio stays bright
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  const grad = ctx.createRadialGradient(128, 118, 12, 128, 128, 176);
+  grad.addColorStop(0, '#98bfd0');
+  grad.addColorStop(0.55, '#74b7ca');
+  grad.addColorStop(1, '#58abc5');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 256, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const backGlow = new THREE.Mesh(
+    new THREE.PlaneGeometry(width, height),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.86, depthWrite: false })
+  );
+  backGlow.position.set(0, height / 2, 0.046);
+  g.add(backGlow);
   // a soft reflection smear of the studio light, so the mirror reads as glass
   const smear = makeSoftBox(width * 0.72, 0.5, '#bff2ff', 0.10);
   smear.position.set(-0.4, height * 0.62, 0.05);

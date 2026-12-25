@@ -44,8 +44,8 @@ export const AVATAR_DEFS = {
   lorrie: {
     url: 'assets/avatars/mei.glb', label: 'Lorrie', height: 1.71, seed: 11,
     recolor: 'crimson', outfitRoughness: 0.32, outfitMetalness: 0.02, outfitEnv: 0.95,
-    castShadow: true, xray: false, overlay: 'lorrie', hideShoes: true,
-    shape: { Hips: [1.07, 1, 1.10], Spine2: [1.03, 1, 1.06] },
+    castShadow: true, xray: false, overlay: 'lorrie', hideShoes: true, shorts: 0.43,
+    shape: { Hips: [1.08, 1, 1.12], Spine1: [0.97, 1, 0.96], Spine2: [1.03, 1, 1.10] },
   },
   nova: {
     url: 'assets/avatars/olivia.glb', label: 'Nova', height: 1.77, seed: 23,
@@ -155,6 +155,32 @@ function makeXrayMaterial() {
   return mat;
 }
 
+function trimMeshBelowFraction(mesh, frac) {
+  const geo = mesh.geometry;
+  if (!geo) return;
+  const pos = geo.attributes.position;
+  if (!pos) return;
+  if (!geo.boundingBox) geo.computeBoundingBox();
+  const bb = geo.boundingBox;
+  const cut = bb.min.y + (bb.max.y - bb.min.y) * frac;
+  let src;
+  if (geo.index) src = geo.index.array;
+  else {
+    src = new Uint32Array(pos.count);
+    for (let i = 0; i < pos.count; i++) src[i] = i;
+  }
+  const keep = [];
+  for (let i = 0; i < src.length; i += 3) {
+    const a = src[i], b = src[i + 1], c = src[i + 2];
+    const cy = (pos.getY(a) + pos.getY(b) + pos.getY(c)) / 3;
+    if (cy >= cut) keep.push(a, b, c);
+  }
+  if (keep.length) {
+    geo.setIndex(keep);
+    geo.computeBoundingSphere();
+  }
+}
+
 export async function loadAvatar(def) {
   const gltf = await loader.loadAsync(def.url);
   const model = gltf.scene;
@@ -208,6 +234,10 @@ export async function loadAvatar(def) {
       mat.metalness = def.outfitMetalness ?? 0.0;
       mat.envMapIntensity = def.outfitEnv ?? 0.75;
       if (mat.map) mat.map.anisotropy = 4;
+    }
+    if (def.shorts && mesh.name === 'Outfit_original') {
+      // cut the trousers into short shorts; the legs (Body) show underneath
+      trimMeshBelowFraction(mesh, def.shorts);
     }
     if (mesh.name === 'Shoes') {
       if (def.recolor === 'crimson') {
@@ -517,13 +547,15 @@ export function createLorrieOverlay(actor) {
   group.name = 'lorrie-overlay';
   root.add(group);
 
-  // waist corset
+  // fitted waist corset (deep black satin with crimson trim and gold buckle)
   const corset = new THREE.Group();
-  const band = addMesh(corset, new THREE.CylinderGeometry(0.142, 0.158, 0.20, 28, 1, true), black, [0, 0, 0], [0, 0, 0], [1, 1, 0.78]);
-  const bandMat = black.clone(); bandMat.side = THREE.DoubleSide; band.material = bandMat;
-  addMesh(corset, new THREE.TorusGeometry(0.143, 0.010, 8, 32), crimson, [0, 0.100, 0], [Math.PI / 2, 0, 0], [1, 1, 0.78]);
-  addMesh(corset, new THREE.TorusGeometry(0.158, 0.011, 8, 32), crimson, [0, -0.100, 0], [Math.PI / 2, 0, 0], [1, 1, 0.78]);
-  addMesh(corset, new THREE.SphereGeometry(0.014, 10, 8), metal, [0, 0.100, 0.113]);
+  const corsetH = 0.175;
+  const bandMat = black.clone(); bandMat.side = THREE.DoubleSide;
+  addMesh(corset, new THREE.CylinderGeometry(0.116, 0.132, corsetH, 28, 1, true), bandMat, [0, 0, 0], [0, 0, 0], [1, 1, 0.74]);
+  addMesh(corset, new THREE.TorusGeometry(0.116, 0.007, 8, 32), crimson, [0, corsetH / 2, 0], [Math.PI / 2, 0, 0], [1, 0.74, 1]);
+  addMesh(corset, new THREE.TorusGeometry(0.132, 0.008, 8, 32), crimson, [0, -corsetH / 2, 0], [Math.PI / 2, 0, 0], [1, 0.74, 1]);
+  addMesh(corset, new THREE.SphereGeometry(0.013, 10, 8), metal, [0, corsetH / 2 - 0.008, 0.088]);
+  addMesh(corset, new THREE.BoxGeometry(0.036, 0.012, 0.006), crimson, [0, corsetH / 2 - 0.008, 0.092]);
   group.add(corset);
 
   // stiletto heels
@@ -531,17 +563,41 @@ export function createLorrieOverlay(actor) {
   const heelR = makeHeelGroup(black, redSole, metal);
   group.add(heelL, heelR);
 
+  // sheer black stockings over the bare legs (cut shorts show the tops)
+  const stockingMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#0c0b10'),
+    roughness: 0.34,
+    metalness: 0.0,
+    transparent: true,
+    opacity: 0.56,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+    envMapIntensity: 0.6,
+  });
+  stockingMat.fog = false;
+  const stockingGeoThigh = new THREE.CylinderGeometry(0.083, 0.061, 1, 14, 1, true);
+  const stockingGeoShin = new THREE.CylinderGeometry(0.062, 0.041, 1, 14, 1, true);
+  const stockings = [];
+  for (let i = 0; i < 4; i++) {
+    const m = new THREE.Mesh(i % 2 === 0 ? stockingGeoThigh : stockingGeoShin, stockingMat);
+    m.castShadow = false;
+    m.receiveShadow = false;
+    m.renderOrder = 1;
+    group.add(m);
+    stockings.push(m);
+  }
+
   // garter straps + thigh bands
-  const straps = [makeStrapMesh(0.0065, crimson), makeStrapMesh(0.0065, crimson), makeStrapMesh(0.0065, crimson), makeStrapMesh(0.0065, crimson)];
+  const straps = [makeStrapMesh(0.0055, crimson), makeStrapMesh(0.0055, crimson), makeStrapMesh(0.0055, crimson), makeStrapMesh(0.0055, crimson)];
   for (const s of straps) group.add(s);
   const bands = [];
   for (let i = 0; i < 2; i++) {
-    const b = addMesh(group, new THREE.TorusGeometry(0.083, 0.010, 8, 30), crimson, [0, 0, 0], [0, 0, 0]);
-    addMesh(b, new THREE.SphereGeometry(0.010, 8, 6), metal, [0, 0.086, 0]);
+    const b = addMesh(group, new THREE.TorusGeometry(0.084, 0.0065, 8, 30), crimson, [0, 0, 0], [0, 0, 0]);
+    addMesh(b, new THREE.SphereGeometry(0.009, 8, 6), metal, [0, 0.086, 0]);
     bands.push(b);
   }
 
-  actor.overlay = { group, corset, heelL, heelR, straps, bands };
+  actor.overlay = { group, corset, heelL, heelR, straps, bands, stockings };
   return actor.overlay;
 }
 
@@ -554,6 +610,12 @@ const _topF = new THREE.Vector3();
 const _topB = new THREE.Vector3();
 const _botF = new THREE.Vector3();
 const _botB = new THREE.Vector3();
+const _bp = new THREE.Vector3();
+const _dir = new THREE.Vector3();
+const _segA = new THREE.Vector3();
+const _segB = new THREE.Vector3();
+const _spineDir = new THREE.Vector3();
+const _cb = new THREE.Vector3();
 
 function localBone(actor, key, target) {
   boneWorld(actor, key, target);
@@ -566,14 +628,17 @@ export function updateLorrieOverlay(actor) {
   const root = actor.root;
   root.updateMatrixWorld(true);
 
-  // waist centre between hips and lower spine
+  // corset hugs the natural waist and leans with the torso
   localBone(actor, 'Hips', _lh);
   localBone(actor, 'Spine1', _ls);
-  const cx = (_lh.x + _ls.x) / 2, cy = _lh.y + (_ls.y - _lh.y) * 0.58, cz = (_lh.z + _ls.z) / 2;
+  _spineDir.copy(_ls).sub(_lh);
+  const cx = _lh.x + _spineDir.x * 0.72, cy = _lh.y + _spineDir.y * 0.72, cz = _lh.z + _spineDir.z * 0.72;
   o.corset.position.set(cx, cy, cz);
-  // slight lean following the spine, capped so it never leaves the body
-  const yaw = Math.atan2(_ls.x - _lh.x, Math.max(0.05, (_ls.z - _lh.z) + 0.15));
-  o.corset.rotation.set(0, 0, (cx - _ls.x) * -0.6);
+  if (_spineDir.lengthSq() > 1e-5) {
+    _q.setFromUnitVectors(new THREE.Vector3(0, 1, 0), _v.copy(_spineDir).normalize());
+    o.corset.quaternion.copy(_q);
+  }
+  _cb.copy(_lh).addScaledVector(_spineDir, 0.62);
 
   // heels follow the feet in local space
   localBone(actor, 'LeftFoot', _lv);
@@ -581,25 +646,43 @@ export function updateLorrieOverlay(actor) {
   localBone(actor, 'RightFoot', _lv);
   o.heelR.position.set(_lv.x, Math.max(0, _lv.y - 0.090), _lv.z);
 
-  // thigh bands + straps
+  // stockings, thigh bands and garter straps
   const legs = [
-    { side: 'Left', band: o.bands[0], sF: o.straps[0], sB: o.straps[1] },
-    { side: 'Right', band: o.bands[1], sF: o.straps[2], sB: o.straps[3] },
+    { side: 'Left', band: o.bands[0], sF: o.straps[0], sB: o.straps[1], th: o.stockings[0], sh: o.stockings[1] },
+    { side: 'Right', band: o.bands[1], sF: o.straps[2], sB: o.straps[3], th: o.stockings[2], sh: o.stockings[3] },
   ];
   for (const L of legs) {
     localBone(actor, `${L.side}UpLeg`, _lh);
     localBone(actor, `${L.side}Leg`, _lk);
-    const dir = _ls.copy(_lk).sub(_lh);
-    const len = Math.max(0.05, dir.length());
-    dir.normalize();
-    const bandPos = _lf2.copy(_lh).addScaledVector(dir, len * 0.36);
-    L.band.position.copy(bandPos);
-    _q.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
+    localBone(actor, `${L.side}Foot`, _lf2);
+
+    // thigh: stocking from just under the shorts hem to past the knee
+    _dir.copy(_lk).sub(_lh);
+    const tlen = Math.max(0.05, _dir.length());
+    _dir.normalize();
+    _segA.copy(_lh).addScaledVector(_dir, tlen * 0.39);
+    _segB.copy(_lh).addScaledVector(_dir, tlen * 1.04);
+    placeStrap(L.th, _segA, _segB);
+
+    // shin: knee to above the ankle
+    _dir.copy(_lf2).sub(_lk);
+    const slen = Math.max(0.05, _dir.length());
+    _dir.normalize();
+    _segA.copy(_lk);
+    _segB.copy(_lk).addScaledVector(_dir, slen * 0.93);
+    placeStrap(L.sh, _segA, _segB);
+
+    // thigh band sits on the stocking top
+    _dir.copy(_lk).sub(_lh).normalize();
+    _bp.copy(_lh).addScaledVector(_dir, tlen * 0.58);
+    L.band.position.copy(_bp);
+    _q.setFromUnitVectors(new THREE.Vector3(0, 0, 1), _dir);
     L.band.quaternion.copy(_q);
-    _topF.set(cx + (bandPos.x - cx) * 0.55, cy - 0.095, cz + 0.058);
-    _topB.set(cx + (bandPos.x - cx) * 0.55, cy - 0.095, cz - 0.058);
-    _botF.set(bandPos.x, bandPos.y, bandPos.z + 0.078);
-    _botB.set(bandPos.x, bandPos.y, bandPos.z - 0.078);
+
+    _topF.set(cx + (_bp.x - cx) * 0.62, _cb.y + 0.01, cz + 0.056);
+    _topB.set(cx + (_bp.x - cx) * 0.62, _cb.y + 0.01, cz - 0.056);
+    _botF.set(_bp.x, _bp.y, _bp.z + 0.074);
+    _botB.set(_bp.x, _bp.y, _bp.z - 0.074);
     placeStrap(L.sF, _topF, _botF);
     placeStrap(L.sB, _topB, _botB);
   }
