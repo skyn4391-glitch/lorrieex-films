@@ -1,0 +1,118 @@
+import bpy
+import sys
+import os
+import json
+import time
+import math
+from mathutils import Vector
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import (clear_scene, configure_render, add_camera, add_area_light, get_coll, link_obj)
+from characters import build_character, CAST_SPECS, CAST_BY_ID
+from env import build_studio, build_stage
+from choreo import (ORDER, FPS, STAGE_X, bake_frame, make_actions_linear, JiggleSim)
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EP = os.path.join(ROOT, "blender", "episode")
+os.makedirs(EP, exist_ok=True)
+
+
+def load_timing():
+    for p in (os.path.join(EP, "audio", "timing.json"), os.path.join(ROOT, "output", "v2", "timing.json")):
+        if os.path.exists(p):
+            with open(p, "r", encoding="utf-8") as f:
+                return json.load(f)
+    raise RuntimeError("timing.json missing; run blender/audio_v2.py first")
+
+
+def main():
+    t0 = time.time()
+    clear_scene()
+    scene = bpy.context.scene
+    configure_render(scene, 1080, 1920, FPS, 'BLENDER_EEVEE_NEXT', samples=16)
+    # dark studio world; studio and stage have their own motivated lights
+    w = bpy.data.worlds.new("LorrieEX_World")
+    w.use_nodes = True
+    bg = w.node_tree.nodes.get('Background')
+    bg.inputs['Color'].default_value = (0.020, 0.024, 0.032, 1.0)
+    bg.inputs['Strength'].default_value = 0.22
+    scene.world = w
+
+    studio = build_studio()
+    stage = build_stage(offset=(STAGE_X, 0.0, 0.0))
+    print("SETS_DONE", round(time.time() - t0, 1))
+
+    chars = {}
+    for spec in CAST_SPECS:
+        c = build_character(spec)
+        chars[spec["id"]] = c
+        print("CHAR", spec["id"], round(time.time() - t0, 1), "verts", len(c["mesh"].data.vertices))
+    print("CAST_DONE", round(time.time() - t0, 1))
+
+    # film camera
+    cam = add_camera("CAM_Film", (0.0, -4.0, 1.20), (0.0, 0.1, 1.0), lens=40.0)
+    scene.camera = cam
+    cam.rotation_mode = 'XYZ'
+    cam.data.dof.use_dof = True
+
+    timing = load_timing()
+    lines = timing["lines"]
+    total = float(timing["total"])
+    fps = int(timing.get("fps", 30))
+    nframes = max(1, int(round(total * fps)))
+    scene.render.fps = fps
+    scene.render.fps_base = 1.0
+    scene.frame_start = 0
+    scene.frame_end = nframes - 1
+
+    jiggles = {}
+    for key in ORDER:
+        ch = chars[key]
+        lorrie = key == "lorrie"
+        jiggles[key] = JiggleSim(ch["jiggle_keys"], fps=fps,
+                                 soft=1.35 if lorrie else 1.0,
+                                 amp=1.22 if lorrie else 0.78)
+
+    print("BAKE_START", nframes, "frames")
+    # precompute line boundaries for lookup
+    for f in range(nframes):
+        t = f / float(fps)
+        li = 0
+        for i in range(len(lines)):
+            if t >= lines[i]["start"] - 1e-6:
+                li = i
+        line = lines[li]
+        bake_frame(chars, cam, li, t, line, timing, jiggles, f)
+        if f % 120 == 0:
+            print("BAKED", f, "/", nframes, "line", li, round(time.time() - t0, 1))
+    make_actions_linear()
+    print("BAKE_DONE", round(time.time() - t0, 1))
+
+    # manifest / delivery metadata inside the blend text block
+    manifest = {
+        "production": "LorrieEX Blender First Production Bible v2",
+        "episode": "How Mai Linhi and Other K-pop Cover Dancers Make Dancing Look So Effortless",
+        "fps": fps, "frames": nframes, "duration": total,
+        "resolution": [1080, 1920], "render_engine": "BLENDER_EEVEE_NEXT",
+        "cast": [{"id": s["id"], "name": s["name"], "age": s["age"], "height": s["height"],
+                  "personality": s["personality"]} for s in CAST_SPECS],
+        "note": "All performers are fictional adults. Choreography is original.",
+        "collections": [c.name for c in bpy.data.collections],
+    }
+    with open(os.path.join(EP, "episode_manifest.json"), "w", encoding="utf-8") as fh:
+        json.dump(manifest, fh, indent=2)
+    txt = bpy.data.texts.new("LorrieEX_Delivery_Manifest")
+    txt.write(json.dumps(manifest, indent=2))
+
+    # studio + stage collection organization
+    for c in bpy.data.collections:
+        print("COLLECTION", c.name, len(c.objects))
+
+    blend_path = os.path.join(EP, "project_master.blend")
+    bpy.ops.wm.save_as_mainfile(filepath=blend_path, compress=True)
+    print("SAVED", blend_path, os.path.getsize(blend_path))
+    print("BUILD_TOTAL", round(time.time() - t0, 1))
+
+
+if __name__ == "__main__":
+    main()

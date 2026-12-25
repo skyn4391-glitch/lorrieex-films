@@ -5,3 +5,6 @@ out/
 .DS_Store
 *.log
 output/test/frames/
+output/v2/premix.wav
+output/v2/narration.wav
+output/blender-v2-frames/
