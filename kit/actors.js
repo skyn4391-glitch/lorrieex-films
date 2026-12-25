@@ -191,17 +191,17 @@ function buildFace(headGroup, outfit, mats) {
     const group = new THREE.Group();
     group.position.set(sx * 0.040, 0.022, 0.081);
     headGroup.add(group);
-    const white = add(group, new THREE.SphereGeometry(0.021, 18, 12), mats.eyeWhite,
-      [0, 0, 0], [0, 0, 0], [1.02, 0.6, 0.55], false);
-    const iris = add(group, new THREE.SphereGeometry(0.0092, 16, 12), mats.iris,
-      [0, 0, 0.0122], [0, 0, 0], [1, 1, 0.55], false);
-    const highlight = add(group, new THREE.SphereGeometry(0.0024, 8, 6), mats.whiteGlow,
-      [0.0032, 0.0030, 0.0165], [0, 0, 0], [1, 1, 1], false);
-    const lash = add(group, new THREE.CapsuleGeometry(0.0032, 0.034, 4, 8), mats.lash,
-      [sx * 0.002, 0.013, 0.011], [0, 0, Math.PI / 2 + sx * 0.10], [1, 1, 1], false);
+    const white = add(group, new THREE.SphereGeometry(0.0215, 18, 12), mats.eyeWhite,
+      [0, 0, 0], [0, 0, 0], [1.12, 0.68, 0.58], false);
+    const iris = add(group, new THREE.SphereGeometry(0.0100, 16, 12), mats.iris,
+      [0, 0, 0.0130], [0, 0, 0], [1, 1, 0.55], false);
+    const highlight = add(group, new THREE.SphereGeometry(0.0027, 8, 6), mats.whiteGlow,
+      [0.0036, 0.0034, 0.0174], [0, 0, 0], [1, 1, 1], false);
+    const lash = add(group, new THREE.CapsuleGeometry(0.0036, 0.038, 4, 8), mats.lash,
+      [sx * 0.002, 0.014, 0.0115], [0, 0, Math.PI / 2 + sx * 0.10], [1, 1, 1], false);
     // soft eyeshadow
     add(group, new THREE.SphereGeometry(0.018, 12, 8), mats.shadowMat,
-      [sx * 0.002, 0.010, 0.003], [0, 0, 0], [1.15, 0.62, 0.24], false);
+      [sx * 0.002, 0.010, 0.003], [0, 0, 0], [1.22, 0.72, 0.26], false);
     group.userData = { iris, highlight, white, lash, irisBase: iris.position.clone() };
     parts.eyes[name] = group;
   }
@@ -274,7 +274,7 @@ export function makeDancer(opts = {}) {
   const browMat = matte('#241715');
   const shadowMat = markNoEnv(new THREE.MeshBasicMaterial({
     color: new THREE.Color(outfit === OUTFITS.lorrie ? '#7d2b63' : outfit === OUTFITS.nova ? '#5a3c8c' : '#b45a6f'),
-    transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide,
+    transparent: true, opacity: 0.24, depthWrite: false, side: THREE.DoubleSide,
   }));
   const blushMat = markNoEnv(new THREE.MeshBasicMaterial({
     color: new THREE.Color('#ff8fa3'), transparent: true, opacity: 0.16, depthWrite: false,
@@ -817,7 +817,7 @@ export function applyTarget(d, T, t, opts = {}) {
     const iris = e.userData.iris;
     const ib = e.userData.irisBase;
     iris.position.set(ib.x + T.eyeX * 0.0042, ib.y + T.eyeY * 0.0032, ib.z);
-    e.userData.highlight.position.set(0.0032 + T.eyeX * 0.0042, 0.0030 + T.eyeY * 0.0032, 0.0165);
+    e.userData.highlight.position.set(0.0036 + T.eyeX * 0.0042, 0.0034 + T.eyeY * 0.0032, 0.0174);
 
     const brow = d.face.brows[side];
     brow.position.y = brow.userData.baseY + 0.008 * browRaise + 0.002 * Math.sin(t * 1.1 + seed);

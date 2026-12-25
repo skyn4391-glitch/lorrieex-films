@@ -300,14 +300,14 @@ export function buildIsolation() {
   // dark lab backdrop, so the translucent X-ray shell and joint rings read
   // against the same cyan world without turning into a white mannequin
   const labBackMat = new THREE.MeshBasicMaterial({
-    color: new THREE.Color('#0a2e3b'), transparent: true, opacity: 0.62,
+    color: new THREE.Color('#082731'), transparent: true, opacity: 0.74,
     depthWrite: false, toneMapped: false, fog: false,
   });
   markNoEnv(labBackMat);
   const labBack = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), labBackMat);
   labBack.position.set(0, 2.4, -3.2);
   group.add(labBack);
-  const labHalo = halo('#7fe6ff', [5.4, 4.6, 1], 0.20, [0, 1.9, -2.85]);
+  const labHalo = halo('#7fe6ff', [5.4, 4.6, 1], 0.15, [0, 1.9, -2.85]);
   group.add(labHalo);
 
   // pedestal

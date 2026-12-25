@@ -145,8 +145,8 @@ export function fresnelMaterial(baseColor = '#2fb8e8', rimColor = '#9ef3ff', opa
       void main() {
         float f = pow(1.0 - clamp(dot(normalize(vN), normalize(vV)), 0.0, 1.0), 3.0);
         float rim = smoothstep(0.34, 0.96, f + pulse * 0.16);
-        vec3 col = mix(baseColor, rimColor, rim) * (0.62 + 0.78 * rim + pulse * 0.85);
-        float a = clamp(opacity + rim * 0.46 + pulse * 0.12, 0.0, 0.88);
+        vec3 col = mix(baseColor, rimColor, rim) * (0.42 + 0.64 * rim + pulse * 0.78);
+        float a = clamp(opacity + rim * 0.34 + pulse * 0.08, 0.0, 0.82);
         gl_FragColor = vec4(col, a);
       }
     `,
