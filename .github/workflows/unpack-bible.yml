@@ -1,0 +1,39 @@
+name: Unpack production bible
+
+on:
+  push:
+    paths:
+      - '.github/workflows/unpack-bible.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unzip bible
+        run: |
+          rm -rf _bible_v2
+          mkdir -p _bible_v2
+          unzip -o "LorrieEX_Blender_First_Production_Bible_v2.zip" -d _bible_v2
+          find _bible_v2 -maxdepth 3 -type f | sort
+      - name: Commit unpacked bible
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A _bible_v2
+          if git diff --cached --quiet; then
+            echo "Nothing new"
+            exit 0
+          fi
+          git commit -m "Unpack LorrieEX Blender bible v2 [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 3
+          done
+          exit 1
