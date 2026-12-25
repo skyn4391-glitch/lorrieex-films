@@ -1,0 +1,143 @@
+{
+  "info": [
+    {
+      "url": "assets/avatars/mei.glb",
+      "meshes": [
+        "Body",
+        "Hair",
+        "Outfit_formal",
+        "Outfit_original",
+        "Shoes",
+        "Skin_formal",
+        "Skin_original",
+        "Skin_shirt",
+        "Skin_tee",
+        "Top_shirt",
+        "Top_tee",
+        "Trousers"
+      ],
+      "bbox": [
+        0.48454155977157753,
+        1.747971542020937,
+        0.30489920563474315
+      ],
+      "scale": 0.97255587927623,
+      "used": [
+        "Body",
+        "Hair",
+        "Skin_original"
+      ]
+    },
+    {
+      "url": "assets/avatars/priya.glb",
+      "meshes": [
+        "Body",
+        "Hair",
+        "Outfit_formal",
+        "Outfit_original",
+        "Shoes",
+        "Skin_formal",
+        "Skin_original",
+        "Skin_shirt",
+        "Skin_tee",
+        "Top_shirt",
+        "Top_tee",
+        "Trousers"
+      ],
+      "bbox": [
+        0.4845419640567976,
+        1.743877032568701,
+        0.3210367520185431
+      ],
+      "scale": 0.9748393770035088,
+      "used": [
+        "Body",
+        "Hair",
+        "Skin_original"
+      ]
+    },
+    {
+      "url": "assets/avatars/hannah.glb",
+      "meshes": [
+        "Body",
+        "Hair",
+        "Outfit_formal",
+        "Outfit_original",
+        "Shoes",
+        "Skin_formal",
+        "Skin_original",
+        "Skin_shirt",
+        "Skin_tee",
+        "Top_shirt",
+        "Top_tee",
+        "Trousers"
+      ],
+      "bbox": [
+        0.48454185802673,
+        1.7701123519056996,
+        0.29543327233928995
+      ],
+      "scale": 0.9603910159543168,
+      "used": [
+        "Body",
+        "Hair",
+        "Skin_original"
+      ]
+    },
+    {
+      "url": "assets/avatars/sophia.glb",
+      "meshes": [
+        "Body",
+        "Hair",
+        "Outfit_original",
+        "Shoes",
+        "Skin_original",
+        "Skin_shirt",
+        "Skin_tee",
+        "Top_shirt",
+        "Top_tee",
+        "Trousers"
+      ],
+      "bbox": [
+        0.4845414086138652,
+        1.7372806243321954,
+        0.29322427552286656
+      ],
+      "scale": 0.9785408161410157,
+      "used": [
+        "Body",
+        "Hair",
+        "Skin_original"
+      ]
+    },
+    {
+      "url": "assets/avatars/olivia.glb",
+      "meshes": [
+        "Body",
+        "Hair",
+        "Outfit_formal",
+        "Outfit_original",
+        "Shoes",
+        "Skin_formal",
+        "Skin_original",
+        "Skin_shirt",
+        "Skin_tee",
+        "Top_shirt",
+        "Top_tee",
+        "Trousers"
+      ],
+      "bbox": [
+        0.4845425494712552,
+        1.7478488621539063,
+        0.3496411834845916
+      ],
+      "scale": 0.9726241420582891,
+      "used": [
+        "Body",
+        "Hair",
+        "Skin_original"
+      ]
+    }
+  ],
+  "errors": []
+}
