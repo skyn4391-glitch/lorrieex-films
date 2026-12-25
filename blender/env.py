@@ -370,11 +370,11 @@ def build_stage(offset=(22.0, 0.0, 0.0)):
     floor_inset.parent = root
 
     # LED wall: 5 x 3 modular panels at back y=+2.7
-    led_colors = [hex_rgb("#ff3fa4")[:3], hex_rgb("#4fc8ff")[:3], hex_rgb("#7c5cff")[:3],
-                  hex_rgb("#ffb45c")[:3], hex_rgb("#45e0c0")[:3]]
+    led_colors = [hex_rgb("#a3135a")[:3], hex_rgb("#0b5d85")[:3], hex_rgb("#3d2494")[:3],
+                  hex_rgb("#9c4c10")[:3], hex_rgb("#0c7565")[:3]]
     led_mats = []
     for i, c in enumerate(led_colors):
-        m = flat_mat(f"Stage_LED_{i}", c, rough=0.25, emission=c, strength=3.2)
+        m = flat_mat(f"Stage_LED_{i}", c, rough=0.25, emission=c, strength=1.6)
         led_mats.append(m)
     panels = []
     for row in range(3):
@@ -461,6 +461,13 @@ def build_stage(offset=(22.0, 0.0, 0.0)):
     back = add_area_light("LIGHT_Stage_BackWash", (0, 2.0, 3.6), (0, 0, 0.9), 260, color=(0.7, 0.75, 1.0), size=2.0)
     for l in (key, fill, rim_p, rim_c, back):
         l.parent = root
+    # motivated beams from the truss for floor colour pools
+    spot_p = add_spot_light("LIGHT_Stage_SpotPink", (-2.6, -1.6, 3.2), (-0.4, 0.2, 0.0), 700, color=(1.0, 0.38, 0.62), angle=34, blend=0.55)
+    spot_c = add_spot_light("LIGHT_Stage_SpotCyan", (2.6, -1.6, 3.2), (0.4, 0.2, 0.0), 700, color=(0.35, 0.78, 1.0), angle=34, blend=0.55)
+    spot_p.parent = root
+    spot_c.parent = root
+    # fix rotations because parenting translated them with the stage root
+    stage_lights = [key, fill, rim_p, rim_c, back, spot_p, spot_c]
     # redirect parent transform does not update rotation target; lights already oriented at local positions before offset:
     # fix rotation explicitly after offset (target in local coords already included in rotation)
     return {

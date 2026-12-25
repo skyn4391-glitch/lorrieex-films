@@ -332,12 +332,6 @@ def _outfit_parts(spec, mats):
             trims.append(band)
             trims.append(add_sphere(f"TRIM_stockcharm_{side}", (top_p.x + sx * 0.081 * S, top_p.y - 0.010 * S, top_p.z),
                                     (0.010 * S, 0.010 * S, 0.010 * S), mats["bottom_accent"], 12, 8))
-            # garter straps from the brief to the stocking band
-            for yy, label in ((-0.060, 'front'), (0.065, 'back')):
-                trims.extend(add_capsule(f"TRIM_garter_{side}_{label}",
-                                         sk(spec, sx * 0.108, yy * 0.95, 0.995),
-                                         (top_p.x, top_p.y + yy, top_p.z + 0.008),
-                                         0.0042 * S, 0.0042 * S, mats["bottom_trim"], vertices=8, sphere_ends=False))
         ring("TRIM_thong_waist", sk(spec, 0, 0.005, 1.020), 0.146 * S, 0.007 * S, mats["bottom_trim"], 0.78)
         trims.append(add_cube("TRIM_thong_buckle", sk(spec, 0, -0.128, 1.020), (0.036 * S, 0.009 * S, 0.034 * S),
                               mats["bottom_accent"], bevel=0.005 * S))
@@ -682,6 +676,47 @@ def _add_jiggle_shape_keys(mesh_obj, spec):
     return keys
 
 
+def prune_hidden_body(body_obj, spec):
+    """Delete body skin faces that are always covered by garments, so they never poke through."""
+    import bmesh
+    S = spec["height"] / 1.68
+    bm = bmesh.new()
+    bm.from_mesh(body_obj.data)
+    kill = []
+    top = spec["top"]
+    bottom = spec["bottom"]
+    for f in bm.faces:
+        c = f.calc_center_median()
+        x = abs(c.x) / S
+        y = c.y / S
+        z = c.z / S
+        hide = False
+        if top == "lingerie_corset":
+            if 0.98 < z < 1.216 and x < 0.20:
+                hide = True
+            if z < 0.660:
+                hide = True
+            if 0.885 < z < 1.065 and x < 0.158 and y < -0.002:
+                hide = True
+            if 0.88 < z < 1.05 and x < 0.026 and y > 0.018:
+                hide = True
+        else:
+            waist = 1.055 if bottom in ("leggings", "track") else 1.035
+            if z < waist and x < 0.20:
+                hide = True
+            hem = 1.10 if top == "crop_jacket" else 1.0
+            if hem < z < 1.425 and x < 0.185 and abs(y) < 0.14:
+                hide = True
+        if hide:
+            kill.append(f)
+    if kill:
+        bmesh.ops.delete(bm, geom=kill, context='FACES')
+        bm.to_mesh(body_obj.data)
+    bm.free()
+    for p in body_obj.data.polygons:
+        p.use_smooth = True
+
+
 def build_character(spec, collection="01_CHARACTERS_HERO"):
     """Build one complete dancer: body, clothing, sneakers, face details, hair, rig."""
     mats = build_materials(spec)
@@ -701,6 +736,7 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
     body.data.materials.append(mats["skin"])
     for p in body.data.polygons:
         p.use_smooth = True
+    prune_hidden_body(body, spec)
 
     top_parts, bot_parts, shoes, trims = _outfit_parts(spec, mats)
     top = voxel_union(top_parts, f"CHR_{spec['id']}_Top",
