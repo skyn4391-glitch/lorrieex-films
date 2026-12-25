@@ -128,26 +128,31 @@ function tubeMesh(points, radius, mat, parent, segments = 24, radial = 8) {
 
 function buildHair(headGroup, hairMat, accentMat, outfit, metalMat) {
   const parts = {};
-  // skull cap
-  const cap = add(headGroup, new THREE.SphereGeometry(0.107, 28, 20), hairMat,
-    [0, 0.016, -0.028], [0, 0, 0], [0.98, 1.05, 1.02], false);
+  // skull cap — fitted to the slimmer head, not a helmet
+  const cap = add(headGroup, new THREE.SphereGeometry(0.102, 28, 20), hairMat,
+    [0, 0.018, -0.028], [0, 0, 0], [0.92, 1.04, 0.98], false);
   parts.cap = cap;
 
   if (outfit.hairStyle === 'ponytail') {
     // face-framing fringe / bangs
     if (outfit === OUTFITS.mai) {
-      add(headGroup, new THREE.SphereGeometry(0.07, 18, 12), hairMat,
-        [0, 0.078, 0.060], [0.1, 0, 0], [1.22, 0.42, 0.58], false);
-      tubeMesh([[0.078, 0.062, 0.052], [0.089, -0.005, 0.060], [0.086, -0.085, 0.050]], 0.016, hairMat, headGroup, 12, 6);
-      tubeMesh([[-0.078, 0.062, 0.052], [-0.089, -0.005, 0.060], [-0.086, -0.085, 0.050]], 0.016, hairMat, headGroup, 12, 6);
+      // curtain bangs with a centre part
+      add(headGroup, new THREE.SphereGeometry(0.052, 16, 12), hairMat,
+        [0.034, 0.083, 0.056], [0.1, 0, -0.30], [0.92, 0.38, 0.46], false);
+      add(headGroup, new THREE.SphereGeometry(0.052, 16, 12), hairMat,
+        [-0.034, 0.083, 0.056], [0.1, 0, 0.30], [0.92, 0.38, 0.46], false);
+      add(headGroup, new THREE.SphereGeometry(0.022, 12, 8), hairMat,
+        [0.0, 0.092, 0.060], [0.1, 0, 0], [0.75, 0.55, 0.5], false);
+      tubeMesh([[0.070, 0.060, 0.050], [0.081, -0.005, 0.058], [0.078, -0.085, 0.048]], 0.014, hairMat, headGroup, 12, 6);
+      tubeMesh([[-0.070, 0.060, 0.050], [-0.081, -0.005, 0.058], [-0.078, -0.085, 0.048]], 0.014, hairMat, headGroup, 12, 6);
     } else {
       // Lorrie: side-swept fringe and a long lock over one shoulder
-      add(headGroup, new THREE.SphereGeometry(0.072, 18, 12), hairMat,
-        [0.025, 0.080, 0.060], [0.08, 0, 0.32], [1.25, 0.38, 0.52], false);
-      const lock = tubeMesh([[0.070, 0.045, 0.050], [0.090, -0.06, 0.070], [0.085, -0.20, 0.085], [0.060, -0.35, 0.070], [0.045, -0.46, 0.045]], 0.024, hairMat, headGroup, 22, 8);
+      add(headGroup, new THREE.SphereGeometry(0.060, 18, 12), hairMat,
+        [0.028, 0.082, 0.058], [0.08, 0, 0.32], [1.05, 0.36, 0.48], false);
+      const lock = tubeMesh([[0.064, 0.045, 0.048], [0.083, -0.06, 0.068], [0.078, -0.20, 0.082], [0.056, -0.35, 0.068], [0.042, -0.46, 0.044]], 0.022, hairMat, headGroup, 22, 8);
       lock.castShadow = true;
       parts.lock = lock;
-      tubeMesh([[-0.080, 0.050, 0.035], [-0.094, -0.03, 0.045], [-0.092, -0.115, 0.035]], 0.014, hairMat, headGroup, 12, 6);
+      tubeMesh([[-0.072, 0.052, 0.035], [-0.085, -0.03, 0.045], [-0.083, -0.115, 0.035]], 0.013, hairMat, headGroup, 12, 6);
     }
     // high ponytail
     const pivot = new THREE.Group();
@@ -176,70 +181,76 @@ function buildFace(headGroup, outfit, mats) {
   const parts = { eyes: {}, brows: {}, mouth: null };
   const { skin, skinDeep, hairMat, lipMat, jewelryMat, blushMat } = mats;
 
-  // oval chin
-  add(headGroup, new THREE.SphereGeometry(0.048, 16, 12), skin, [0, -0.074, 0.026], [0, 0, 0], [0.92, 0.78, 0.9], false);
+  // slim V-line chin
+  add(headGroup, new THREE.SphereGeometry(0.048, 16, 12), skin, [0, -0.076, 0.030], [0, 0, 0], [0.80, 0.72, 0.86], false);
   // ears + hoops
   for (const sx of [-1, 1]) {
-    add(headGroup, new THREE.SphereGeometry(0.018, 10, 8), skin, [sx * 0.092, 0.0, 0.0], [0, 0, 0], [0.8, 1.3, 1.0], false);
-    const hoop = add(headGroup, new THREE.TorusGeometry(0.019, 0.0045, 8, 22), jewelryMat,
-      [sx * 0.108, -0.036, 0.012], [0, 0, 0], [1, 1.18, 1], false);
+    add(headGroup, new THREE.SphereGeometry(0.017, 10, 8), skin, [sx * 0.084, 0.0, 0.0], [0, 0, 0], [0.8, 1.3, 1.0], false);
+    const hoop = add(headGroup, new THREE.TorusGeometry(0.018, 0.0042, 8, 22), jewelryMat,
+      [sx * 0.100, -0.036, 0.012], [0, 0, 0], [1, 1.18, 1], false);
     parts[`earring${sx < 0 ? 'L' : 'R'}`] = hoop;
   }
 
   // eyes (groups so they can blink and widen)
   for (const [name, sx] of [['L', -1], ['R', 1]]) {
     const group = new THREE.Group();
-    group.position.set(sx * 0.040, 0.022, 0.081);
+    group.position.set(sx * 0.036, 0.022, 0.079);
     headGroup.add(group);
-    const white = add(group, new THREE.SphereGeometry(0.0215, 18, 12), mats.eyeWhite,
-      [0, 0, 0], [0, 0, 0], [1.12, 0.68, 0.58], false);
-    const iris = add(group, new THREE.SphereGeometry(0.0100, 16, 12), mats.iris,
-      [0, 0, 0.0130], [0, 0, 0], [1, 1, 0.55], false);
-    const highlight = add(group, new THREE.SphereGeometry(0.0027, 8, 6), mats.whiteGlow,
-      [0.0036, 0.0034, 0.0174], [0, 0, 0], [1, 1, 1], false);
-    const lash = add(group, new THREE.CapsuleGeometry(0.0036, 0.038, 4, 8), mats.lash,
-      [sx * 0.002, 0.014, 0.0115], [0, 0, Math.PI / 2 + sx * 0.10], [1, 1, 1], false);
+    const white = add(group, new THREE.SphereGeometry(0.020, 18, 12), mats.eyeWhite,
+      [0, 0, 0], [0, 0, 0], [1.08, 0.64, 0.55], false);
+    const iris = add(group, new THREE.SphereGeometry(0.0095, 16, 12), mats.iris,
+      [0, 0, 0.0075], [0, 0, 0], [1, 1, 0.55], false);
+    const highlight = add(group, new THREE.SphereGeometry(0.0025, 8, 6), mats.whiteGlow,
+      [0.0035, 0.0018, 0.0142], [0, 0, 0], [1, 1, 1], false);
+    const lash = add(group, new THREE.CapsuleGeometry(0.0032, 0.036, 4, 8), mats.lash,
+      [sx * 0.002, 0.0150, 0.0160], [0, 0, Math.PI / 2 + sx * 0.10], [1, 1, 1], false);
+    // upper and lower lids make an almond eye instead of a round ball
+    add(group, new THREE.SphereGeometry(0.0205, 16, 10), mats.skin,
+      [sx * 0.002, 0.0115, 0.0035], [0, 0, 0], [1.10, 0.38, 0.58], false);
+    add(group, new THREE.SphereGeometry(0.0200, 16, 10), mats.skin,
+      [sx * 0.002, -0.0132, 0.0025], [0, 0, 0], [1.04, 0.22, 0.54], false);
     // soft eyeshadow
     add(group, new THREE.SphereGeometry(0.018, 12, 8), mats.shadowMat,
-      [sx * 0.002, 0.010, 0.003], [0, 0, 0], [1.22, 0.72, 0.26], false);
+      [sx * 0.002, 0.010, 0.003], [0, 0, 0], [1.16, 0.66, 0.24], false);
     group.userData = { iris, highlight, white, lash, irisBase: iris.position.clone() };
     parts.eyes[name] = group;
   }
 
   // brows
   for (const [name, sx] of [['L', -1], ['R', 1]]) {
-    const brow = add(headGroup, new THREE.CapsuleGeometry(0.0036, 0.030, 4, 8), mats.brow,
-      [sx * 0.041, 0.060, 0.087], [0, 0, Math.PI / 2 - sx * 0.14], [1, 1, 0.8], false);
+    const brow = add(headGroup, new THREE.CapsuleGeometry(0.0034, 0.031, 4, 8), mats.brow,
+      [sx * 0.037, 0.052, 0.080], [0, 0, Math.PI / 2 - sx * 0.12], [1, 1, 0.8], false);
     brow.userData = { baseY: brow.position.y, baseX: brow.position.x, baseRot: brow.rotation.z, sx };
     parts.brows[name] = brow;
   }
 
-  // nose
-  add(headGroup, new THREE.SphereGeometry(0.014, 14, 10), skin, [0, 0.001, 0.099], [0, 0, 0], [0.82, 1.2, 0.9], false);
+  // nose bridge + slim tip
+  add(headGroup, new THREE.CapsuleGeometry(0.006, 0.028, 4, 8), skin, [0, 0.030, 0.084], [0, 0, 0], [1, 1, 0.8], false);
+  add(headGroup, new THREE.SphereGeometry(0.012, 14, 10), skin, [0, 0.000, 0.090], [0, 0, 0], [0.72, 1.15, 0.82], false);
 
   // mouth with corners that lift on a smile
   const mouth = new THREE.Group();
-  mouth.position.set(0, -0.044, 0.093);
+  mouth.position.set(0, -0.043, 0.083);
   headGroup.add(mouth);
-  add(mouth, new THREE.SphereGeometry(0.022, 14, 10), lipMat, [0, 0.003, 0], [0, 0, 0], [1.04, 0.26, 0.45], false);
-  add(mouth, new THREE.SphereGeometry(0.021, 14, 10), lipMat, [0, -0.003, 0.002], [0, 0, 0], [1.0, 0.36, 0.48], false);
+  add(mouth, new THREE.SphereGeometry(0.021, 14, 10), lipMat, [0, 0.003, 0], [0, 0, 0], [0.96, 0.23, 0.42], false);
+  add(mouth, new THREE.SphereGeometry(0.020, 14, 10), lipMat, [0, -0.003, 0.002], [0, 0, 0], [0.92, 0.30, 0.45], false);
   parts.mouth = mouth;
   parts.corners = [];
   for (const sx of [-1, 1]) {
-    const c = add(mouth, new THREE.SphereGeometry(0.0042, 8, 6), lipMat, [sx * 0.023, 0.000, 0.004], [0, 0, 0], [1, 0.7, 0.8], false);
+    const c = add(mouth, new THREE.SphereGeometry(0.0038, 8, 6), lipMat, [sx * 0.021, 0.000, 0.004], [0, 0, 0], [1, 0.7, 0.8], false);
     c.userData = { baseX: c.position.x, baseY: c.position.y, sx };
     parts.corners.push(c);
   }
 
-  // blush
+  // blush — small and soft, not painted circles
   for (const sx of [-1, 1]) {
-    add(headGroup, new THREE.SphereGeometry(0.026, 12, 8), blushMat, [sx * 0.058, -0.012, 0.074], [0, 0, 0], [1.0, 0.62, 0.16], false);
+    add(headGroup, new THREE.SphereGeometry(0.018, 12, 8), blushMat, [sx * 0.051, -0.012, 0.070], [0, 0, 0], [1.0, 0.60, 0.14], false);
   }
 
-  // lashes / eye corners: subtle makeup dots at the outer corners
+  // eyeliner wings at the outer corners
   for (const sx of [-1, 1]) {
-    add(headGroup, new THREE.ConeGeometry(0.004, 0.013, 6), mats.lash,
-      [sx * 0.064, 0.030, 0.082], [0, 0, sx * -0.9], [1, 1, 1], false);
+    add(headGroup, new THREE.ConeGeometry(0.0035, 0.012, 6), mats.lash,
+      [sx * 0.057, 0.034, 0.094], [0, 0, sx * -0.9], [1, 1, 1], false);
   }
   return parts;
 }
@@ -277,7 +288,7 @@ export function makeDancer(opts = {}) {
     transparent: true, opacity: 0.24, depthWrite: false, side: THREE.DoubleSide,
   }));
   const blushMat = markNoEnv(new THREE.MeshBasicMaterial({
-    color: new THREE.Color('#ff8fa3'), transparent: true, opacity: 0.16, depthWrite: false,
+    color: new THREE.Color('#ff8fa3'), transparent: true, opacity: 0.11, depthWrite: false,
   }));
   const mats = { skin, skinDeep, mainMat, trimMat, accentMat, metalMat, goldMat, shoeMat, soleMat, hairMat, lipMat, stocking, eyeWhite, iris, whiteGlow, lash, browMat, shadowMat, blushMat, brow: browMat, jewelryMat: goldMat };
   // The cast stays crisp in front of the fogged sets.
@@ -434,7 +445,7 @@ export function makeDancer(opts = {}) {
   const head = new THREE.Group();
   head.position.y = 0.46;
   torso.add(head);
-  add(head, new THREE.SphereGeometry(DIM.headR, 28, 22), skin, [0, 0, 0], [0, 0, 0], [0.92, 1.08, 0.95], true);
+  add(head, new THREE.SphereGeometry(DIM.headR, 28, 22), skin, [0, 0, 0], [0, 0, 0], [0.86, 1.10, 0.94], true);
   const face = buildFace(head, outfit, mats);
   const hair = buildHair(head, hairMat, accentMat, outfit, metalMat);
 
@@ -817,7 +828,7 @@ export function applyTarget(d, T, t, opts = {}) {
     const iris = e.userData.iris;
     const ib = e.userData.irisBase;
     iris.position.set(ib.x + T.eyeX * 0.0042, ib.y + T.eyeY * 0.0032, ib.z);
-    e.userData.highlight.position.set(0.0036 + T.eyeX * 0.0042, 0.0034 + T.eyeY * 0.0032, 0.0174);
+    e.userData.highlight.position.set(0.0035 + T.eyeX * 0.0042, 0.0018 + T.eyeY * 0.0032, 0.0142);
 
     const brow = d.face.brows[side];
     brow.position.y = brow.userData.baseY + 0.008 * browRaise + 0.002 * Math.sin(t * 1.1 + seed);
