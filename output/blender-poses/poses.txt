@@ -1,8 +1,42 @@
 Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
-Traceback (most recent call last):
-  File "/home/runner/work/lorrieex-films/lorrieex-films/blender/pose_proof.py", line 8, in <module>
-    from common import (clear_scene, configure_render, add_camera, apply_pose)
-ImportError: cannot import name 'apply_pose' from 'common' (/home/runner/work/lorrieex-films/lorrieex-films/blender/common.py)
+Fra:1 Mem:90.38M (Peak 96.38M) | Time:00:26.06 | Rendering 1 / 12 samples
+Fra:1 Mem:90.38M (Peak 96.38M) | Time:00:28.80 | Rendering 12 / 12 samples
+Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-poses/pose_01_neutral.png'
+Time: 00:28.92 (Saving: 00:00.12)
+
+Fra:1 Mem:90.38M (Peak 96.48M) | Time:00:00.65 | Rendering 1 / 12 samples
+Fra:1 Mem:90.38M (Peak 96.48M) | Time:00:03.02 | Rendering 12 / 12 samples
+Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-poses/pose_02_hip_pop.png'
+Time: 00:03.06 (Saving: 00:00.04)
+
+Fra:1 Mem:90.38M (Peak 96.48M) | Time:00:00.65 | Rendering 1 / 12 samples
+Fra:1 Mem:90.38M (Peak 96.48M) | Time:00:03.02 | Rendering 12 / 12 samples
+Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-poses/pose_03_reach_up.png'
+Time: 00:03.06 (Saving: 00:00.04)
+
+Fra:1 Mem:90.38M (Peak 96.48M) | Time:00:00.65 | Rendering 1 / 12 samples
+Fra:1 Mem:90.38M (Peak 96.48M) | Time:00:03.00 | Rendering 12 / 12 samples
+Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-poses/pose_04_hands_face.png'
+Time: 00:03.05 (Saving: 00:00.04)
+
+Fra:1 Mem:90.38M (Peak 96.48M) | Time:00:00.65 | Rendering 1 / 12 samples
+Fra:1 Mem:90.38M (Peak 96.48M) | Time:00:03.07 | Rendering 12 / 12 samples
+Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-poses/pose_05_hair_stroke.png'
+Time: 00:03.11 (Saving: 00:00.04)
+
+Fra:1 Mem:90.38M (Peak 96.48M) | Time:00:00.66 | Rendering 1 / 12 samples
+Fra:1 Mem:90.38M (Peak 96.48M) | Time:00:03.07 | Rendering 12 / 12 samples
+Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-poses/pose_06_flirty_kick.png'
+Time: 00:03.11 (Saving: 00:00.04)
+
+AUTO_WEIGHTS CHR_lorrie_Body groups 21 ok True
+POSED pose_01_neutral 28.9
+POSED pose_02_hip_pop 3.1
+POSED pose_03_reach_up 3.1
+POSED pose_04_hands_face 3.1
+POSED pose_05_hair_stroke 3.1
+POSED pose_06_flirty_kick 3.1
+DONE
 
 Blender quit
 POSES_STATUS=0
