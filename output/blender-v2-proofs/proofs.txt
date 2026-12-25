@@ -1,84 +1,84 @@
 Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
 Read blend: "/home/runner/work/lorrieex-films/lorrieex-films/blender/episode/project_master.blend"
-Fra:67 Mem:330.13M (Peak 347.94M) | Time:00:45.92 | Rendering 1 / 8 samples
-Fra:67 Mem:330.13M (Peak 347.94M) | Time:00:48.73 | Rendering 8 / 8 samples
+Fra:67 Mem:330.02M (Peak 347.83M) | Time:00:28.96 | Rendering 1 / 8 samples
+Fra:67 Mem:330.02M (Peak 347.83M) | Time:00:30.90 | Rendering 8 / 8 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-v2-proofs/01_hook_master.png'
-Time: 00:48.89 (Saving: 00:00.15)
+Time: 00:31.01 (Saving: 00:00.11)
 
-Fra:129 Mem:330.13M (Peak 348.04M) | Time:00:00.90 | Rendering 1 / 8 samples
-Fra:129 Mem:330.13M (Peak 348.04M) | Time:00:03.08 | Rendering 8 / 8 samples
+Fra:129 Mem:330.02M (Peak 347.93M) | Time:00:00.71 | Rendering 1 / 8 samples
+Fra:129 Mem:330.02M (Peak 347.93M) | Time:00:02.25 | Rendering 8 / 8 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-v2-proofs/02_split_feet.png'
-Time: 00:03.13 (Saving: 00:00.04)
+Time: 00:02.28 (Saving: 00:00.03)
 
-Fra:171 Mem:330.13M (Peak 348.04M) | Time:00:01.06 | Rendering 1 / 8 samples
-Fra:171 Mem:330.13M (Peak 348.04M) | Time:00:03.64 | Rendering 8 / 8 samples
+Fra:171 Mem:330.02M (Peak 347.93M) | Time:00:00.81 | Rendering 1 / 8 samples
+Fra:171 Mem:330.02M (Peak 347.93M) | Time:00:02.64 | Rendering 8 / 8 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-v2-proofs/03_split_torso.png'
-Time: 00:03.69 (Saving: 00:00.04)
+Time: 00:02.67 (Saving: 00:00.03)
 
-Fra:210 Mem:330.13M (Peak 348.04M) | Time:00:00.94 | Rendering 1 / 8 samples
-Fra:210 Mem:330.13M (Peak 348.04M) | Time:00:03.46 | Rendering 8 / 8 samples
+Fra:210 Mem:330.02M (Peak 347.93M) | Time:00:00.75 | Rendering 1 / 8 samples
+Fra:210 Mem:330.02M (Peak 347.93M) | Time:00:02.55 | Rendering 8 / 8 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-v2-proofs/04_split_arms.png'
-Time: 00:03.51 (Saving: 00:00.04)
+Time: 00:02.59 (Saving: 00:00.03)
 
-Fra:308 Mem:330.13M (Peak 348.04M) | Time:00:00.90 | Rendering 1 / 8 samples
-Fra:308 Mem:330.13M (Peak 348.04M) | Time:00:03.18 | Rendering 8 / 8 samples
+Fra:308 Mem:330.02M (Peak 347.93M) | Time:00:00.74 | Rendering 1 / 8 samples
+Fra:308 Mem:330.02M (Peak 347.93M) | Time:00:02.31 | Rendering 8 / 8 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-v2-proofs/05_weight_feet.png'
-Time: 00:03.22 (Saving: 00:00.04)
+Time: 00:02.35 (Saving: 00:00.03)
 
-Fra:420 Mem:330.13M (Peak 348.04M) | Time:00:05.91 | Rendering 1 / 8 samples
-Fra:420 Mem:330.13M (Peak 348.04M) | Time:00:07.96 | Rendering 8 / 8 samples
+Fra:420 Mem:330.02M (Peak 347.93M) | Time:00:02.83 | Rendering 1 / 8 samples
+Fra:420 Mem:330.02M (Peak 347.93M) | Time:00:04.23 | Rendering 8 / 8 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-v2-proofs/06_weight_profile.png'
-Time: 00:08.01 (Saving: 00:00.04)
+Time: 00:04.27 (Saving: 00:00.03)
 
-Fra:544 Mem:330.13M (Peak 348.04M) | Time:00:00.97 | Rendering 1 / 8 samples
-Fra:544 Mem:330.13M (Peak 348.04M) | Time:00:03.65 | Rendering 8 / 8 samples
+Fra:544 Mem:330.02M (Peak 347.93M) | Time:00:00.76 | Rendering 1 / 8 samples
+Fra:544 Mem:330.02M (Peak 347.93M) | Time:00:02.64 | Rendering 8 / 8 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-v2-proofs/07_iso_medium.png'
-Time: 00:03.70 (Saving: 00:00.04)
+Time: 00:02.68 (Saving: 00:00.03)
 
-Fra:652 Mem:330.13M (Peak 348.04M) | Time:00:00.97 | Rendering 1 / 8 samples
-Fra:652 Mem:330.13M (Peak 348.04M) | Time:00:03.52 | Rendering 8 / 8 samples
+Fra:652 Mem:330.02M (Peak 347.93M) | Time:00:00.78 | Rendering 1 / 8 samples
+Fra:652 Mem:330.02M (Peak 347.93M) | Time:00:02.60 | Rendering 8 / 8 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-v2-proofs/08_iso_close.png'
-Time: 00:03.57 (Saving: 00:00.04)
+Time: 00:02.64 (Saving: 00:00.03)
 
-Fra:791 Mem:330.13M (Peak 348.04M) | Time:00:00.94 | Rendering 1 / 8 samples
-Fra:791 Mem:330.13M (Peak 348.04M) | Time:00:03.46 | Rendering 8 / 8 samples
+Fra:791 Mem:330.02M (Peak 347.93M) | Time:00:00.74 | Rendering 1 / 8 samples
+Fra:791 Mem:330.02M (Peak 347.93M) | Time:00:02.47 | Rendering 8 / 8 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-v2-proofs/09_repeat_pass.png'
-Time: 00:03.51 (Saving: 00:00.04)
+Time: 00:02.51 (Saving: 00:00.03)
 
-Fra:895 Mem:330.13M (Peak 348.04M) | Time:00:01.14 | Rendering 1 / 8 samples
-Fra:895 Mem:330.13M (Peak 348.04M) | Time:00:03.80 | Rendering 8 / 8 samples
+Fra:895 Mem:330.02M (Peak 347.93M) | Time:00:00.75 | Rendering 1 / 8 samples
+Fra:895 Mem:330.02M (Peak 347.93M) | Time:00:02.49 | Rendering 8 / 8 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-v2-proofs/10_repeat_pass3.png'
-Time: 00:03.85 (Saving: 00:00.04)
+Time: 00:02.52 (Saving: 00:00.03)
 
-Fra:965 Mem:330.13M (Peak 348.04M) | Time:00:00.81 | Rendering 1 / 8 samples
-Fra:965 Mem:330.13M (Peak 348.04M) | Time:00:02.52 | Rendering 8 / 8 samples
+Fra:965 Mem:330.02M (Peak 347.93M) | Time:00:00.74 | Rendering 1 / 8 samples
+Fra:965 Mem:330.02M (Peak 347.93M) | Time:00:02.37 | Rendering 8 / 8 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-v2-proofs/11_sync_overhead.png'
-Time: 00:02.57 (Saving: 00:00.04)
+Time: 00:02.41 (Saving: 00:00.03)
 
-Fra:1096 Mem:330.13M (Peak 348.04M) | Time:00:00.96 | Rendering 1 / 8 samples
-Fra:1096 Mem:330.13M (Peak 348.04M) | Time:00:03.37 | Rendering 8 / 8 samples
+Fra:1096 Mem:330.02M (Peak 347.93M) | Time:00:00.75 | Rendering 1 / 8 samples
+Fra:1096 Mem:330.02M (Peak 347.93M) | Time:00:02.42 | Rendering 8 / 8 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-v2-proofs/12_sync_wide.png'
-Time: 00:03.42 (Saving: 00:00.04)
+Time: 00:02.46 (Saving: 00:00.03)
 
-Fra:1231 Mem:330.13M (Peak 348.04M) | Time:00:01.10 | Rendering 1 / 8 samples
-Fra:1231 Mem:330.13M (Peak 348.04M) | Time:00:03.46 | Rendering 8 / 8 samples
+Fra:1231 Mem:330.02M (Peak 347.93M) | Time:00:00.75 | Rendering 1 / 8 samples
+Fra:1231 Mem:330.02M (Peak 347.93M) | Time:00:02.42 | Rendering 8 / 8 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-v2-proofs/13_stage_track.png'
-Time: 00:03.51 (Saving: 00:00.04)
+Time: 00:02.46 (Saving: 00:00.03)
 
-Fra:1381 Mem:330.13M (Peak 348.04M) | Time:00:00.90 | Rendering 1 / 8 samples
-Fra:1381 Mem:330.13M (Peak 348.04M) | Time:00:03.22 | Rendering 8 / 8 samples
+Fra:1381 Mem:330.02M (Peak 347.93M) | Time:00:00.72 | Rendering 1 / 8 samples
+Fra:1381 Mem:330.02M (Peak 347.93M) | Time:00:02.32 | Rendering 8 / 8 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-v2-proofs/14_stage_pose.png'
-Time: 00:03.27 (Saving: 00:00.04)
+Time: 00:02.36 (Saving: 00:00.03)
 
-Fra:1454 Mem:330.13M (Peak 348.04M) | Time:00:00.92 | Rendering 1 / 8 samples
-Fra:1454 Mem:330.13M (Peak 348.04M) | Time:00:03.26 | Rendering 8 / 8 samples
+Fra:1454 Mem:330.02M (Peak 347.93M) | Time:00:00.73 | Rendering 1 / 8 samples
+Fra:1454 Mem:330.02M (Peak 347.93M) | Time:00:02.38 | Rendering 8 / 8 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-v2-proofs/15_final_hold.png'
-Time: 00:03.30 (Saving: 00:00.04)
+Time: 00:02.42 (Saving: 00:00.03)
 
-Fra:1299 Mem:330.13M (Peak 348.04M) | Time:00:00.91 | Rendering 1 / 8 samples
-Fra:1299 Mem:330.13M (Peak 348.04M) | Time:00:03.22 | Rendering 8 / 8 samples
+Fra:1299 Mem:330.02M (Peak 347.93M) | Time:00:00.72 | Rendering 1 / 8 samples
+Fra:1299 Mem:330.02M (Peak 347.93M) | Time:00:02.35 | Rendering 8 / 8 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-v2-proofs/16_stage_wide.png'
-Time: 00:03.27 (Saving: 00:00.04)
+Time: 00:02.38 (Saving: 00:00.03)
 
 PROOF_FRAME 01_hook_master frame 67 t 2.24
 PROOF_FRAME 02_split_feet frame 129 t 4.31
@@ -96,7 +96,7 @@ PROOF_FRAME 13_stage_track frame 1231 t 41.03
 PROOF_FRAME 14_stage_pose frame 1381 t 46.02
 PROOF_FRAME 15_final_hold frame 1454 t 48.47
 PROOF_FRAME 16_stage_wide frame 1299 t 43.28
-PROOFS_DONE 104.7
+PROOFS_DONE 70.3
 
 Blender quit
 PROOFS_STATUS=0
