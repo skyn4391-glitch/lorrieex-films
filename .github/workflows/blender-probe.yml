@@ -1,0 +1,53 @@
+name: Blender probe
+
+on:
+  push:
+    paths:
+      - 'blender/probe.py'
+      - '.github/workflows/blender-probe.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download Blender 4.2 LTS
+        run: |
+          set -e
+          curl -fsSL -o /tmp/blender.tar.xz "https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz"
+          mkdir -p /opt/blender
+          tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
+          /opt/blender/blender --version | head -n 3
+          echo "which xvfb-run: $(which xvfb-run || echo none)"
+
+      - name: Run probe
+        run: |
+          set +e
+          mkdir -p output/blender-probe
+          export PROBE_OUT="$PWD/output/blender-probe"
+          /opt/blender/blender -b --factory-startup --python blender/probe.py > output/blender-probe/probe.log 2>&1
+          STATUS=$?
+          echo "PROBE_STATUS=$STATUS" >> output/blender-probe/probe.log
+          tail -n 40 output/blender-probe/probe.log
+          exit 0
+
+      - name: Commit probe
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/blender-probe
+          if git diff --cached --quiet; then echo "nothing"; exit 0; fi
+          git commit -m "Record Blender probe [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 3
+          done
+          exit 1
