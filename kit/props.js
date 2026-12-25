@@ -24,10 +24,10 @@ export function std(color, roughness = 0.5, metalness = 0.0) {
 export function wet(color) {
   const mat = new THREE.MeshPhysicalMaterial({
     color: new THREE.Color(color),
-    roughness: 0.14,
+    roughness: 0.21,
     metalness: 0.0,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.08,
+    clearcoat: 0.9,
+    clearcoatRoughness: 0.16,
     envMapIntensity: ENV_INTENSITY,
   });
   return mat;
@@ -61,13 +61,13 @@ export function membrane(color, opacity = 0.32) {
 export function skinMat(color) {
   const mat = new THREE.MeshPhysicalMaterial({
     color: new THREE.Color(color),
-    roughness: 0.46,
+    roughness: 0.52,
     metalness: 0.0,
-    sheen: 0.55,
+    sheen: 0.38,
     sheenColor: new THREE.Color('#ffd9c8'),
-    sheenRoughness: 0.5,
-    clearcoat: 0.06,
-    clearcoatRoughness: 0.55,
+    sheenRoughness: 0.55,
+    clearcoat: 0.035,
+    clearcoatRoughness: 0.6,
     envMapIntensity: ENV_INTENSITY,
   });
   return mat;

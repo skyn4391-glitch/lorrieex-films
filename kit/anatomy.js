@@ -33,7 +33,7 @@ export const DIM = {
   waistY: 1.17,
   chestY: 1.34,
   shoulderY: 1.46,
-  shoulderX: 0.185,
+  shoulderX: 0.174,
   upperArm: 0.27,
   foreArm: 0.25,
   neckY: 1.50,
@@ -70,8 +70,8 @@ function jointRing(radius, tube, color, opacity = 0.28) {
 export function makeXrayDancer(opts = {}) {
   const root = new THREE.Group();
   root.name = opts.id || 'xray';
-  const shellMat = fresnelMaterial('#2fb8e8', '#9ef3ff', 0.15);
-  const rimMat = fresnelMaterial('#3fc8f0', '#c7f8ff', 0.21);
+  const shellMat = fresnelMaterial('#147fa8', '#8feaff', 0.075);
+  const rimMat = fresnelMaterial('#1c96bf', '#baf4ff', 0.11);
 
   const body = new THREE.Group();
   root.add(body);

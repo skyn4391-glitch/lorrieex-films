@@ -192,12 +192,12 @@ export function buildStudio() {
   group.add(coverWall);
 
   // softboxes and overhead ring
-  const softL = makeSoftBox(1.35, 2.3, '#eafcff', 0.58);
-  softL.position.set(-2.85, 2.25, -0.35);
+  const softL = makeSoftBox(1.2, 2.0, '#dff6ff', 0.34);
+  softL.position.set(-2.9, 2.25, -0.35);
   softL.rotation.y = 0.88;
   group.add(softL);
-  const softR = makeSoftBox(1.35, 2.3, '#eafcff', 0.58);
-  softR.position.set(2.85, 2.25, -0.35);
+  const softR = makeSoftBox(1.2, 2.0, '#dff6ff', 0.34);
+  softR.position.set(2.9, 2.25, -0.35);
   softR.rotation.y = -0.88;
   group.add(softR);
   const topRing = makeRing(1.45, 0.045, '#f4fdff', { segments: 64 });
@@ -297,8 +297,21 @@ export function buildIsolation() {
   floor.receiveShadow = true;
   group.add(floor);
 
+  // dark lab backdrop, so the translucent X-ray shell and joint rings read
+  // against the same cyan world without turning into a white mannequin
+  const labBackMat = new THREE.MeshBasicMaterial({
+    color: new THREE.Color('#0a2e3b'), transparent: true, opacity: 0.62,
+    depthWrite: false, toneMapped: false, fog: false,
+  });
+  markNoEnv(labBackMat);
+  const labBack = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), labBackMat);
+  labBack.position.set(0, 2.4, -3.2);
+  group.add(labBack);
+  const labHalo = halo('#7fe6ff', [5.4, 4.6, 1], 0.20, [0, 1.9, -2.85]);
+  group.add(labHalo);
+
   // pedestal
-  const pedMat = wet('#0f3544');
+  const pedMat = wet('#0c2b37');
   const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 1.36, 0.18, 64), pedMat);
   pedestal.position.y = 0.09;
   pedestal.receiveShadow = true;
@@ -505,26 +518,26 @@ export function buildStage() {
   const trussMat = std('#0b171f', 0.32, 0.85);
   trussMat.fog = false;
   for (const sx of [-2.15, 2.15]) {
-    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.085, 3.55, 12), trussMat);
-    col.position.set(sx, 1.775, -2.45);
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.085, 3.2, 12), trussMat);
+    col.position.set(sx, 1.6, -2.45);
     group.add(col);
     for (let k = 0; k < 5; k++) {
       const cross = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.03, 0.05), trussMat);
-      cross.position.set(sx, 0.55 + k * 0.62, -2.42);
+      cross.position.set(sx, 0.52 + k * 0.56, -2.42);
       cross.rotation.z = k % 2 ? 0.65 : -0.65;
       group.add(cross);
     }
   }
   const topTruss = new THREE.Mesh(new THREE.BoxGeometry(4.65, 0.09, 0.13), trussMat);
-  topTruss.position.set(0, 3.55, -2.45);
+  topTruss.position.set(0, 3.22, -2.45);
   group.add(topTruss);
 
   const billboard = makeLogoPlane('LorrieEX', 2.9, 0.88, {
     color: '#ffe6f3', glowColor: '#ff4fa3', glowBlur: 48, fontPx: 92, outline: 'rgba(255,79,163,.55)',
   });
-  billboard.position.set(0, 2.72, -2.28);
+  billboard.position.set(0, 2.55, -2.28);
   group.add(billboard);
-  const billboardHalo = halo('#ff4fa3', [5.8, 2.3, 1], 0.24, [0, 2.72, -2.34]);
+  const billboardHalo = halo('#ff4fa3', [5.6, 2.1, 1], 0.24, [0, 2.55, -2.34]);
   group.add(billboardHalo);
 
   // stage floor logo
@@ -538,12 +551,12 @@ export function buildStage() {
   // spot beams from a lighting truss
   const beams = [];
   const beamSpecs = [
-    { pos: [-1.55, 4.05, -1.55], color: '#ff78b7', aim: [-0.35, 0.0, 0.1], op: 0.062 },
-    { pos: [0.0, 4.2, -1.5], color: '#eafcff', aim: [0.0, 0.0, 0.15], op: 0.052 },
-    { pos: [1.55, 4.05, -1.55], color: '#7fe6ff', aim: [0.35, 0.0, 0.1], op: 0.062 },
+    { pos: [-1.5, 3.10, -1.55], color: '#ff78b7', aim: [-0.32, 0.0, 0.1], op: 0.058 },
+    { pos: [0.0, 3.20, -1.5], color: '#eafcff', aim: [0.0, 0.0, 0.15], op: 0.048 },
+    { pos: [1.5, 3.10, -1.55], color: '#7fe6ff', aim: [0.32, 0.0, 0.1], op: 0.058 },
   ];
   for (const sp of beamSpecs) {
-    const beam = makeSpotBeam(sp.color, sp.op, 0.40, 4.4);
+    const beam = makeSpotBeam(sp.color, sp.op, 0.36, 3.6);
     beam.position.set(...sp.pos);
     const target = new THREE.Vector3(...sp.aim);
     const dir = target.clone().sub(new THREE.Vector3(...sp.pos)).normalize();
@@ -557,9 +570,9 @@ export function buildStage() {
     housing.quaternion.copy(beam.quaternion);
     group.add(housing);
   }
-  const trussBar = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 4.2, 12), trussMat);
+  const trussBar = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 4.1, 12), trussMat);
   trussBar.rotation.z = Math.PI / 2;
-  trussBar.position.set(0, 4.25, -1.55);
+  trussBar.position.set(0, 3.20, -1.55);
   group.add(trussBar);
 
   // colored practicals near the neon

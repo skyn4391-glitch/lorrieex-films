@@ -5,6 +5,7 @@ import { MOVES } from './cam.js';
 
 export const SUBJECTS = {
   heel: { c: [0.10, 0.06, 0.06], r: 0.13, front: [0, 0, 1] },
+  mai_eye: { c: [0.038, 1.612, 0.084], r: 0.044, front: [0, 0, 1] },
   mai: { c: [0.0, 1.02, 0.02], r: 0.34, front: [0, 0, 1] },
   mai_core: { c: [0.0, 1.14, 0.02], r: 0.30, front: [0, 0, 1] },
   lorrie: { c: [0.80, 1.00, 0.12], r: 0.34, front: [0, 0, 1] },
@@ -14,9 +15,9 @@ export const SUBJECTS = {
   phone: { c: [0.94, 1.36, 1.20], r: 0.22, front: [0, 0, 1] },
   rep_stack: { c: [2.05, 0.95, -0.30], r: 0.44, front: [0, 0, 1] },
   cover_wall: { c: [0.0, 1.35, -1.48], r: 1.48, front: [0, 0, 1] },
-  trio: { c: [0.0, 1.15, 0.06], r: 0.95, front: [0, 0, 1] },
+  trio: { c: [0.0, 1.15, 0.06], r: 1.0, front: [0, 0, 1] },
   mai_stage: { c: [0.0, 1.00, 0.02], r: 0.36, front: [0, 0, 1] },
-  stage_wide: { c: [0.0, 1.20, 0.0], r: 0.95, front: [0, 0, 1] },
+  stage_wide: { c: [0.0, 1.18, 0.0], r: 0.95, front: [0, 0, 1] },
 };
 
 export function resolveSubject(name, t) {
