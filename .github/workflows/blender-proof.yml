@@ -38,6 +38,7 @@ jobs:
         run: |
           set +e
           mkdir -p output/blender-proofs
+          rm -f output/blender-proofs/*.png output/blender-proofs/*.txt output/blender-proofs/proof.blend
           export PROOF_OUT="$PWD/output/blender-proofs"
           /opt/blender/blender -b --factory-startup --python blender/proof_character.py > output/blender-proofs/proof.txt 2>&1
           STATUS=$?
