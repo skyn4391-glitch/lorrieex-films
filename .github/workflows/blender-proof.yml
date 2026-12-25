@@ -29,7 +29,15 @@ jobs:
       - name: Download Blender 4.2 LTS
         run: |
           set -e
-          curl -fsSL -o /tmp/blender.tar.xz "https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz"
+          rm -f /tmp/blender.tar.xz
+          for url in \
+            "https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz" \
+            "https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz" \
+            "https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz"; do
+            echo "trying $url"
+            if curl -fSL -A "Mozilla/5.0" --retry 3 --retry-delay 2 -o /tmp/blender.tar.xz "$url"; then break; fi
+          done
+          test -s /tmp/blender.tar.xz
           mkdir -p /opt/blender
           tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
           /opt/blender/blender --version | head -n 2
