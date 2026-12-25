@@ -1,0 +1,31 @@
+name: Unpack cinema kit
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/unzip-kit.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip kit
+        run: |
+          rm -rf _kit_unpacked
+          mkdir -p _kit_unpacked
+          unzip -o cinema-skill.zip -d _kit_unpacked
+          find _kit_unpacked -maxdepth 4 -type f | sort
+      - name: Commit unpacked kit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _kit_unpacked
+          if git diff --cached --quiet; then echo "Nothing to commit"; else
+            git commit -m "Unpack cinema skill kit"
+            git push
+          fi
