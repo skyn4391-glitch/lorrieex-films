@@ -159,6 +159,8 @@ export function buildStudio() {
   tripod.position.set(0.94, 0, 1.20);
   tripod.rotation.y = -0.15;
   group.add(tripod);
+  const phone = tripod.userData.phone;
+  const ringLight = tripod.userData.ringLight;
 
   const repStack = makeRepStack(18);
   repStack.position.set(2.05, 0, -0.30);
@@ -202,8 +204,8 @@ export function buildStudio() {
   group.add(motes);
 
   const refs = {
-    group, floor, mirror, neon, neonHalo, tripod, phone: tripod.userData.phone,
-    ringLight: tripod.userData.ringLight, repStack, coverWall, speakerL, speakerR,
+    group, floor, mirror, neon, neonHalo, tripod, phone, ringLight,
+    repStack, coverWall, speakerL, speakerR,
     bottle, bottle2, softL, softR, topRing, floorLogo, motes,
   };
   return {

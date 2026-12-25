@@ -54,6 +54,7 @@ jobs:
       - name: Generate narration and test frames
         run: |
           set +e
+          rm -f output/test/error.txt
           python3 tts.py > tts.log 2>&1
           TTS_STATUS=$?
           RENDER_STATUS=99
@@ -82,10 +83,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in output/timing.json output/preview-audio.m4a output/tts-report.txt \
-                   output/test/contact-sheet.jpg output/test/hero.jpg output/test/report.txt output/test/error.txt; do
-            if [ -e "$f" ]; then git add "$f"; fi
-          done
+          git add -A output/test output/timing.json output/preview-audio.m4a output/tts-report.txt 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "Nothing new to commit"
             exit 0

@@ -26,9 +26,9 @@ OUT.mkdir(exist_ok=True)
 STORY_PATH = ROOT / "story.json"
 SR = 48000
 VOICE = os.environ.get("TTS_VOICE", "en-US-ChristopherNeural")
-RATE = os.environ.get("TTS_RATE", "-3%")
+RATE = os.environ.get("TTS_RATE", "+12%")
 PITCH = os.environ.get("TTS_PITCH", "-2Hz")
-FINAL_TAIL = float(os.environ.get("FINAL_TAIL", "0.8"))
+FINAL_TAIL = float(os.environ.get("FINAL_TAIL", "0.5"))
 
 
 def run(cmd, **kw):
@@ -153,7 +153,7 @@ def add_whoosh(buf, t0, dur=0.30, amp=0.085, lp=0.18, pan=0.0):
     kernel = np.ones(k, dtype=np.float32) / k
     noise = np.convolve(noise, kernel, mode="same")
     u = np.linspace(0, 1, n, dtype=np.float32)
-    env = np.sin(np.pi * u) ** 1.3 * np.exp(-u * 1.4)
+    env = np.clip(np.sin(np.pi * u), 0.0, None) ** 1.3 * np.exp(-u * 1.4)
     # add a soft falling tone so it reads as a card / camera whip
     freq = 780.0 * (1.0 - 0.55 * u) + 180.0
     tone = np.sin(2 * np.pi * np.cumsum(freq) / SR).astype(np.float32) * 0.18
@@ -189,7 +189,7 @@ def add_shimmer(buf, t0, dur=1.6, amp=0.035, seed=3):
         return
     rng = np.random.default_rng(seed)
     u = np.linspace(0, 1, n, dtype=np.float32)
-    env = np.sin(np.pi * u) ** 1.4 * np.exp(-u * 1.2)
+    env = np.clip(np.sin(np.pi * u), 0.0, None) ** 1.4 * np.exp(-u * 1.2)
     sig = np.zeros(n, dtype=np.float32)
     for k in range(9):
         f = 1300.0 + rng.random() * 2600.0

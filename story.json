@@ -26,6 +26,7 @@
     },
     {
       "text": "Head. Shoulders. Hips. Knees.",
+      "say": "Head, shoulders, hips, knees.",
       "station": "isolation", "move": "orbit", "on": "body", "gap": 0.14,
       "cam": { "from": { "az": -26, "el": 11, "fill": 0.72 }, "to": { "az": 26, "el": 11, "fill": 0.76 } }
     },
@@ -41,6 +42,7 @@
     },
     {
       "text": "Eight counts. Half-time. Double-time.",
+      "say": "Eight counts, half-time, double-time.",
       "station": "grid", "move": "topDown", "on": "grid", "gap": 0.14,
       "cam": { "from": { "az": 0, "el": 58, "fill": 0.74 }, "to": { "az": 6, "el": 76, "fill": 0.86 } }
     },
@@ -61,6 +63,7 @@
     },
     {
       "text": "Record it. Rewind it. Fix the angle of one wrist.",
+      "say": "Record it, rewind it, fix the angle of one wrist.",
       "station": "studio", "move": "pushIn", "on": "phone", "gap": 0.14,
       "cam": { "from": { "az": 0, "el": 9, "fill": 0.48 }, "to": { "az": 2, "el": 7, "fill": 0.88 } }
     },
@@ -76,7 +79,7 @@
     },
     {
       "text": "ILLIT. KATSEYE. IVE. NewJeans.",
-      "say": "Ill it. Cat eye. Eye vee. New jeans.",
+      "say": "Ill it, cat eye, eye vee, new jeans.",
       "station": "studio", "move": "whip", "on": "cover_wall", "gap": 0.14,
       "cam": { "from": { "az": 4, "el": 7, "fill": 0.82 }, "to": { "az": -2, "el": 6, "fill": 0.92 } }
     },
@@ -98,7 +101,7 @@
     },
     {
       "text": "The effort was always there. You just can't see it.",
-      "station": "stage", "move": "pullBack", "on": "stage_wide", "gap": 0.16, "post": 1.7,
+      "station": "stage", "move": "pullBack", "on": "stage_wide", "gap": 0.14, "post": 1.15,
       "cam": { "from": { "az": 4, "el": 8, "fill": 1.35 }, "to": { "az": 0, "el": 9, "fill": 0.70 } }
     }
   ]
