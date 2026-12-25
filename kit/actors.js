@@ -218,8 +218,8 @@ function buildFace(headGroup, outfit, mats) {
 
   // brows — softly arched, friendly rather than stern
   for (const [name, sx] of [['L', -1], ['R', 1]]) {
-    const brow = add(headGroup, new THREE.CapsuleGeometry(0.0030, 0.029, 4, 8), mats.brow,
-      [sx * 0.037, 0.050, 0.080], [0, 0, Math.PI / 2 + sx * 0.10], [1, 1, 0.8], false);
+    const brow = add(headGroup, new THREE.CapsuleGeometry(0.0027, 0.028, 4, 8), mats.brow,
+      [sx * 0.037, 0.050, 0.080], [0, 0, Math.PI / 2 + sx * 0.14], [1, 1, 0.8], false);
     brow.userData = { baseY: brow.position.y, baseX: brow.position.x, baseRot: brow.rotation.z, sx };
     parts.brows[name] = brow;
   }
@@ -754,8 +754,8 @@ export function computePose(poseName, t, opts = {}) {
   T.headRot[0] += 0.012 * Math.sin(t * 1.3 + (opts.phase || 0));
   T.headRot[1] += 0.020 * Math.sin(t * 0.85 + (opts.phase || 0) * 1.7);
   T.torsoPos[1] += 0.0025 * Math.sin(t * 2.1 + (opts.phase || 0) * 2.2);
-  T.eyeX = 0.25 * Math.sin(t * 0.65 + (opts.phase || 0)) + (opts.eyeX || 0);
-  T.eyeY = 0.12 * Math.sin(t * 0.9 + (opts.phase || 0) * 1.3) + (opts.eyeY || 0);
+  T.eyeX = 0.10 * Math.sin(t * 0.65 + (opts.phase || 0)) + (opts.eyeX || 0);
+  T.eyeY = 0.06 * Math.sin(t * 0.9 + (opts.phase || 0) * 1.3) + (opts.eyeY || 0);
   return T;
 }
 
