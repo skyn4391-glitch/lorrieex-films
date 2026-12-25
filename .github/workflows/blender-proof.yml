@@ -1,0 +1,61 @@
+name: Blender character proof
+
+on:
+  push:
+    paths:
+      - 'blender/**'
+      - '.github/workflows/blender-proof.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Blender runtime libraries
+        run: |
+          set -e
+          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get install -y -qq --no-install-recommends \
+            libegl1 libgl1 libgles2 libxkbcommon0 libsm6 libice6 libxi6 libxrender1 libxxf86vm1 libxfixes3
+
+      - name: Download Blender 4.2 LTS
+        run: |
+          set -e
+          curl -fsSL -o /tmp/blender.tar.xz "https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz"
+          mkdir -p /opt/blender
+          tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
+          /opt/blender/blender --version | head -n 2
+
+      - name: Build and render picture proofs
+        run: |
+          set +e
+          mkdir -p output/blender-proofs
+          export PROOF_OUT="$PWD/output/blender-proofs"
+          /opt/blender/blender -b --factory-startup --python blender/proof_character.py > output/blender-proofs/proof.txt 2>&1
+          STATUS=$?
+          echo "PROOFS_STATUS=$STATUS" >> output/blender-proofs/proof.txt
+          tail -n 60 output/blender-proofs/proof.txt
+          # drop the large temporary blend from git
+          rm -f output/blender-proofs/proof.blend
+          exit 0
+
+      - name: Commit proofs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/blender-proofs
+          if git diff --cached --quiet; then echo "nothing"; exit 0; fi
+          git commit -m "Update Blender character proofs [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 3
+          done
+          exit 1
