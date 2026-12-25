@@ -1,5 +1,8 @@
 name: Render final film
 
+# Full cloud render: prepare -> parallel 150-frame chunks -> ffmpeg encode + release.
+# Triggered automatically by a commit whose message contains [final], or manually.
+
 on:
   push:
     paths:
