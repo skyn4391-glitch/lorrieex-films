@@ -1,0 +1,37 @@
+name: Avatar lineup review
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'avatar-preview.html'
+      - 'renderer/avatar-sheet.mjs'
+      - 'assets/avatars/**'
+      - '.github/workflows/avatar-sheet.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sheet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - name: Render avatar lineup
+        run: node renderer/avatar-sheet.mjs
+      - name: Commit lineup
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A _assets_review/avatar-lineup.jpg _assets_review/avatar-info.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update avatar lineup [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 3; done
+          exit 1

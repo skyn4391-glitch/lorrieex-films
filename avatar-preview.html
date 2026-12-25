@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LorrieEX avatar lineup</title>
+<style>
+  html, body { margin: 0; background: #101820; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1800" height="1100"></canvas>
+<script type="module">
+  import * as THREE from './vendor/three/three.module.js';
+  import { GLTFLoader } from './vendor/three/GLTFLoader.js';
+
+  const params = new URLSearchParams(location.search);
+  const models = (params.get('models') || 'assets/avatars/mei.glb,assets/avatars/priya.glb,assets/avatars/hannah.glb,assets/avatars/sophia.glb,assets/avatars/olivia.glb').split(',');
+  const W = 1800, H = 1100;
+  const canvas = document.getElementById('c');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(W, H, false);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.setClearColor('#18222c', 1);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#18222c');
+  const cam = new THREE.PerspectiveCamera(28, W / H, 0.05, 100);
+  cam.position.set(0, 1.45, 11.2);
+  cam.lookAt(0, 1.0, 0);
+
+  scene.add(new THREE.HemisphereLight('#eaf6ff', '#2a2f36', 0.85));
+  const key = new THREE.DirectionalLight('#fff0dd', 2.4);
+  key.position.set(-3.5, 5.5, 5.5);
+  scene.add(key);
+  const fill = new THREE.DirectionalLight('#9bd8ff', 1.2);
+  fill.position.set(4, 3.5, -3);
+  scene.add(fill);
+  const rim = new THREE.DirectionalLight('#ffbadf', 1.0);
+  rim.position.set(2.5, 3.0, -5);
+  scene.add(rim);
+
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: '#27333d', roughness: 0.45, metalness: 0.05 }));
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -0.002;
+  scene.add(floor);
+
+  const loader = new GLTFLoader();
+  const infos = [];
+  const spacing = 1.55;
+  const total = models.length;
+  for (let i = 0; i < total; i++) {
+    const url = models[i];
+    const gltf = await loader.loadAsync(url);
+    const root = gltf.scene;
+    const names = [];
+    let outfit = null;
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      names.push(o.name);
+      if (o.morphTargetDictionary) o.morphTargetInfluences.fill(0);
+    });
+    const keepOrig = ['Body', 'Hair', 'Outfit_original', 'Skin_original', 'Shoes'];
+    const keepFormal = ['Body', 'Hair', 'Outfit_formal', 'Skin_formal', 'Shoes'];
+    const hasOrig = names.some((n) => n === 'Outfit_original');
+    const keep = hasOrig ? keepOrig : keepFormal;
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      o.visible = keep.includes(o.name);
+      if (o.material) {
+        o.material = o.material.clone();
+        o.material.fog = false;
+        o.material.envMapIntensity = 0.6;
+        if (o.name === 'Hair') {
+          o.material.transparent = true;
+          o.material.alphaTest = 0.35;
+          o.material.depthWrite = false;
+        }
+        o.frustumCulled = false;
+      }
+    });
+    // natural mocap Idle pose
+    const mixer = new THREE.AnimationMixer(root);
+    const clip = gltf.animations.find((c) => c.name === 'Idle') || gltf.animations[0];
+    if (clip) {
+      const action = mixer.clipAction(clip);
+      action.play();
+      mixer.setTime(1.0);
+      mixer.update(0);
+    }
+    root.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(root);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    // normalise height to ~1.7m and place on the floor
+    const s = 1.70 / Math.max(size.y, 0.01);
+    const holder = new THREE.Group();
+    holder.add(root);
+    root.scale.setScalar(s);
+    root.updateMatrixWorld(true);
+    const box2 = new THREE.Box3().setFromObject(root);
+    root.position.y -= box2.min.y;
+    root.position.x -= (box2.min.x + box2.max.x) / 2;
+    root.position.z -= (box2.min.z + box2.max.z) / 2;
+    holder.position.x = (i - (total - 1) / 2) * spacing;
+    scene.add(holder);
+    infos.push({ url, meshes: names, bbox: size.toArray(), scale: s, used: keep });
+    // name plate
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 96;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#eafcff';
+    ctx.font = '600 46px Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(url.split('/').pop().replace('.glb', ''), 256, 48);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+    label.scale.set(1.2, 0.225, 1);
+    label.position.set(holder.position.x, 0.02, 0.2);
+    scene.add(label);
+  }
+  window.__AVATAR_INFO__ = infos;
+  renderer.render(scene, cam);
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  window.__AVATAR_READY__ = true;
+</script>
+</body>
+</html>
