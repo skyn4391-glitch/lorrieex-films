@@ -1,0 +1,63 @@
+FILE /home/runner/work/lorrieex-films/lorrieex-films/blender/episode/project_master.blend
+OBJ CHR_lorrie_Body verts 8161 mods ['ARMATURE'] vgroups ['hips', 'spine', 'chest', 'neck', 'head', 'shoulder.L', 'upperarm.L', 'forearm.L', 'hand.L', 'shoulder.R', 'upperarm.R', 'forearm.R', 'hand.R', 'thigh.L', 'shin.L', 'foot.L', 'toe.L', 'thigh.R', 'shin.R', 'foot.R', 'toe.R']
+  MAT 0 lorrie_skin v 4360 x[-0.34,0.34] y[-0.17,0.17] z[0.60,1.76]
+  MAT 1 lorrie_top_main v 619 x[-0.17,0.17] y[-0.18,0.10] z[0.97,1.39]
+  MAT 2 lorrie_top_trim v 1023 x[-0.15,0.16] y[-0.16,0.12] z[1.00,1.46]
+  MAT 4 lorrie_bottom_main v 1148 x[-0.20,0.20] y[-0.13,0.15] z[0.64,1.03]
+  MAT 5 lorrie_bottom_trim v 226 x[-0.15,0.15] y[-0.12,0.15] z[1.01,1.07]
+  MAT 7 lorrie_stocking v 1097 x[-0.20,0.20] y[-0.08,0.08] z[0.05,0.66]
+OBJ CHR_lorrie_HeadDetails verts 14700 mods ['ARMATURE'] vgroups ['head']
+  MAT 0 lorrie_eye_white v 772 x[-3.13,3.13] y[-10.13,-7.85] z[144.71,146.71]
+  MAT 1 lorrie_iris v 444 x[-2.63,2.63] y[-10.04,-9.16] z[144.86,146.39]
+  MAT 2 lorrie_pupil v 292 x[-2.34,2.34] y[-10.06,-9.62] z[145.26,145.99]
+  MAT 3 lorrie_skin v 1180 x[-3.35,3.35] y[-10.30,-8.40] z[144.44,147.17]
+  MAT 4 lorrie_lash v 224 x[-3.69,3.69] y[-10.22,-9.36] z[146.10,146.87]
+  MAT 5 lorrie_brow v 160 x[-3.73,3.73] y[-9.93,-9.17] z[147.65,148.30]
+  MAT 6 lorrie_lip v 1098 x[-1.16,1.16] y[-10.98,-9.62] z[138.55,139.94]
+  MAT 7 lorrie_hair v 8322 x[-6.39,6.39] y[-9.00,30.47] z[98.93,156.88]
+  MAT 8 lorrie_top_accent v 384 x[-2.90,2.90] y[7.75,12.25] z[146.18,153.82]
+  MAT 9 lorrie_hair_hi v 1824 x[-3.42,4.06] y[7.67,30.16] z[98.94,149.88]
+OBJ CHR_lorrie_Shoes verts 3232 mods ['ARMATURE'] vgroups ['foot.L', 'foot.R']
+  MAT 0 lorrie_shoe_trim v 256 x[-0.16,0.16] y[-0.19,0.03] z[-0.00,0.02]
+  MAT 1 lorrie_shoe_main v 2976 x[-0.16,0.16] y[-0.23,0.08] z[0.00,0.12]
+OBJ CHR_lorrie_Trims verts 2124 mods ['ARMATURE'] vgroups ['spine', 'hips', 'thigh.L', 'thigh.R']
+  MAT 0 lorrie_top_main v 640 x[-0.16,0.16] y[-0.16,0.16] z[1.01,1.22]
+  MAT 1 lorrie_top_trim v 320 x[-0.16,0.16] y[-0.16,0.16] z[1.21,1.23]
+  MAT 2 lorrie_top_accent v 56 x[-0.02,0.02] y[-0.14,-0.13] z[1.10,1.15]
+  MAT 3 lorrie_bottom_trim v 880 x[-0.21,0.21] y[-0.15,0.16] z[0.62,1.04]
+  MAT 4 lorrie_bottom_accent v 228 x[-0.21,0.21] y[-0.17,0.00] z[0.62,1.05]
+OBJ CHR_mina_Body verts 8861 mods ['ARMATURE'] vgroups ['hips', 'spine', 'chest', 'neck', 'head', 'shoulder.L', 'upperarm.L', 'forearm.L', 'hand.L', 'shoulder.R', 'upperarm.R', 'forearm.R', 'hand.R', 'thigh.L', 'shin.L', 'foot.L', 'toe.L', 'thigh.R', 'shin.R', 'foot.R', 'toe.R']
+  MAT 0 mina_skin v 2427 x[-0.34,0.34] y[-0.15,0.09] z[0.67,1.73]
+  MAT 1 mina_top_main v 2338 x[-0.33,0.33] y[-0.16,0.17] z[0.80,1.50]
+  MAT 2 mina_top_trim v 491 x[-0.34,0.34] y[-0.12,0.12] z[0.80,1.06]
+  MAT 3 mina_top_accent v 67 x[-0.11,0.11] y[-0.16,-0.13] z[1.26,1.34]
+  MAT 4 mina_bottom_main v 2571 x[-0.20,0.20] y[-0.13,0.15] z[0.10,1.00]
+  MAT 5 mina_bottom_trim v 1314 x[-0.18,0.18] y[-0.13,0.14] z[0.03,1.10]
+OBJ CHR_mina_HeadDetails verts 8814 mods ['ARMATURE'] vgroups ['head']
+  MAT 0 mina_eye_white v 772 x[-3.13,3.13] y[-10.13,-7.85] z[144.71,146.71]
+  MAT 1 mina_iris v 444 x[-2.63,2.63] y[-10.04,-9.16] z[144.86,146.39]
+  MAT 2 mina_pupil v 292 x[-2.34,2.34] y[-10.06,-9.62] z[145.26,145.99]
+  MAT 3 mina_skin v 1180 x[-3.35,3.35] y[-10.30,-8.40] z[144.44,147.17]
+  MAT 4 mina_lash v 224 x[-3.69,3.69] y[-10.22,-9.36] z[146.10,146.87]
+  MAT 5 mina_brow v 160 x[-3.73,3.73] y[-9.93,-9.17] z[147.65,148.30]
+  MAT 6 mina_lip v 1098 x[-1.16,1.16] y[-10.98,-9.62] z[138.55,139.94]
+  MAT 7 mina_hair v 3668 x[-8.71,8.71] y[-10.80,17.54] z[94.59,156.88]
+  MAT 8 mina_hair_hi v 976 x[-8.06,8.06] y[-3.87,17.59] z[94.58,147.51]
+OBJ CHR_mina_Shoes verts 4016 mods ['ARMATURE'] vgroups ['foot.L', 'foot.R']
+  MAT 0 mina_sole v 112 x[-0.16,0.16] y[-0.23,0.06] z[0.00,0.03]
+  MAT 1 mina_shoe_trim v 940 x[-0.15,0.15] y[-0.22,0.05] z[0.01,0.12]
+  MAT 2 mina_shoe_main v 2232 x[-0.16,0.16] y[-0.19,0.08] z[0.01,0.14]
+  MAT 3 mina_shoe_accent v 732 x[-0.13,0.13] y[-0.10,0.01] z[0.07,0.13]
+OBJ CHR_mina_Trims verts 1728 mods ['ARMATURE'] vgroups ['forearm.L', 'forearm.R', 'chest', 'hips', 'shin.L', 'shin.R']
+  MAT 0 mina_top_trim v 1024 x[-0.14,0.14] y[-0.15,0.52] z[-1.42,-0.75]
+  MAT 1 mina_bottom_trim v 704 x[-0.13,0.13] y[-0.15,0.38] z[-1.04,-0.06]
+OTHER PROP_DanceBag_A_strap_-1 CURVE
+OTHER PROP_DanceBag_A_strap_1 CURVE
+OTHER PROP_DanceBag_A_zip CURVE
+OTHER PROP_DanceBag_B_strap_-1 CURVE
+OTHER PROP_DanceBag_B_strap_1 CURVE
+OTHER PROP_DanceBag_B_zip CURVE
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+Read blend: "/home/runner/work/lorrieex-films/lorrieex-films/blender/episode/project_master.blend"
+
+Blender quit
