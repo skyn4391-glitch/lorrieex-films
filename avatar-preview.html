@@ -15,6 +15,7 @@
   import { GLTFLoader } from './vendor/three/GLTFLoader.js';
 
   const params = new URLSearchParams(location.search);
+  const bare = params.get('bare') === '1';
   const models = (params.get('models') || 'assets/avatars/mei.glb,assets/avatars/priya.glb,assets/avatars/hannah.glb,assets/avatars/sophia.glb,assets/avatars/olivia.glb').split(',');
   const W = 1800, H = 1100;
   const canvas = document.getElementById('c');
@@ -28,9 +29,9 @@
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#18222c');
-  const cam = new THREE.PerspectiveCamera(28, W / H, 0.05, 100);
-  cam.position.set(0, 1.45, 11.2);
-  cam.lookAt(0, 1.0, 0);
+  const cam = new THREE.PerspectiveCamera(30, W / H, 0.05, 100);
+  cam.position.set(0, 1.05, 5.25);
+  cam.lookAt(0, 0.93, 0);
 
   scene.add(new THREE.HemisphereLight('#eaf6ff', '#2a2f36', 0.85));
   const key = new THREE.DirectionalLight('#fff0dd', 2.4);
@@ -50,7 +51,7 @@
 
   const loader = new GLTFLoader();
   const infos = [];
-  const spacing = 1.55;
+  const spacing = 0.98;
   const total = models.length;
   for (let i = 0; i < total; i++) {
     const url = models[i];
@@ -64,9 +65,10 @@
       if (o.morphTargetDictionary) o.morphTargetInfluences.fill(0);
     });
     const keepOrig = ['Body', 'Hair', 'Outfit_original', 'Skin_original', 'Shoes'];
+    const keepBare = ['Body', 'Hair', 'Skin_original'];
     const keepFormal = ['Body', 'Hair', 'Outfit_formal', 'Skin_formal', 'Shoes'];
     const hasOrig = names.some((n) => n === 'Outfit_original');
-    const keep = hasOrig ? keepOrig : keepFormal;
+    const keep = bare ? keepBare : (hasOrig ? keepOrig : keepFormal);
     root.traverse((o) => {
       if (!o.isMesh) return;
       o.visible = keep.includes(o.name);
@@ -120,8 +122,8 @@
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
     const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
-    label.scale.set(1.2, 0.225, 1);
-    label.position.set(holder.position.x, 0.02, 0.2);
+    label.scale.set(0.55, 0.103, 1);
+    label.position.set(holder.position.x, 0.04, 0.2);
     scene.add(label);
   }
   window.__AVATAR_INFO__ = infos;
