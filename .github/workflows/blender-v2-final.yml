@@ -1,0 +1,317 @@
+name: Blender v2 final film
+
+# Full bible-v2 cloud render: audio -> Blender project/bake -> parallel EEVEE
+# frame chunks -> FFmpeg encode with captions + release + commit.
+# Trigger with [v2final] in the commit message, or run manually.
+
+on:
+  push:
+    paths:
+      - 'blender/**'
+      - '.github/workflows/blender-v2-final.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blender-v2-final
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[v2final]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    outputs:
+      chunks: ${{ steps.plan.outputs.chunks }}
+      total_frames: ${{ steps.plan.outputs.total_frames }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Blender runtime libraries
+        run: |
+          set -e
+          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get install -y -qq --no-install-recommends \
+            libegl1 libgl1 libgles2 libxkbcommon0 libsm6 libice6 libxi6 libxrender1 libxxf86vm1 libxfixes3
+
+      - name: Download Blender 4.2 LTS
+        run: |
+          set -e
+          rm -f /tmp/blender.tar.xz
+          for url in \
+            "https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz" \
+            "https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz" \
+            "https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz"; do
+            echo "trying $url"
+            if curl -fSL -A "Mozilla/5.0" --retry 3 --retry-delay 2 -o /tmp/blender.tar.xz "$url"; then break; fi
+          done
+          test -s /tmp/blender.tar.xz
+          mkdir -p /opt/blender
+          tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
+          /opt/blender/blender --version | head -n 2
+
+      - name: Install audio tools
+        run: |
+          npm install --no-audit --no-fund
+          echo "FFMPEG_BIN=$(node --input-type=module -e "import ffmpeg from 'ffmpeg-static'; console.log(ffmpeg)")" >> "$GITHUB_ENV"
+          python3 -m pip install --quiet --upgrade pip
+          python3 -m pip install --quiet edge-tts gtts numpy
+          echo "ffmpeg filters:"; "$FFMPEG_BIN" -hide_banner -filters 2>/dev/null | grep -E " (ass|subtitles|drawtext) " || true
+
+      - name: Generate narration, original music and captions
+        run: |
+          python3 blender/audio_v2.py
+          ls -la output/v2/narration.wav output/v2/captions.ass output/v2/timing.json
+
+      - name: Build Blender project and bake full animation
+        run: |
+          /opt/blender/blender -b --factory-startup --python blender/build_episode.py > blender/episode/build.txt 2>&1
+          tail -n 40 blender/episode/build.txt
+          ls -la blender/episode/project_master.blend
+
+      - name: Plan frame chunks
+        id: plan
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, math
+          t = json.load(open('output/v2/timing.json'))
+          fps = t.get('fps', 30)
+          total = max(1, round(t['total'] * fps))
+          chunk_size = 120
+          chunks = []
+          for s in range(0, total, chunk_size):
+              e = min(total, s + chunk_size)
+              chunks.append({'index': len(chunks), 'start': s, 'end': e})
+          print(f'total_frames={total}')
+          print('chunks=' + json.dumps(chunks, separators=(',', ':')))
+          PY
+          echo "total frames: ${{ steps.plan.outputs.total_frames }}"
+
+      - name: Upload prepared project and audio
+        uses: actions/upload-artifact@v4
+        with:
+          name: v2prep
+          path: |
+            blender/episode/project_master.blend
+            blender/episode/episode_manifest.json
+            output/v2/timing.json
+            output/v2/narration.wav
+            output/v2/preview-audio.m4a
+            output/v2/captions.ass
+            output/v2/captions.srt
+            output/v2/audio-report.txt
+          retention-days: 3
+
+  render:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJson(needs.prepare.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Blender runtime libraries
+        run: |
+          set -e
+          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get install -y -qq --no-install-recommends \
+            libegl1 libgl1 libgles2 libxkbcommon0 libsm6 libice6 libxi6 libxrender1 libxxf86vm1 libxfixes3
+
+      - name: Download Blender 4.2 LTS
+        run: |
+          set -e
+          rm -f /tmp/blender.tar.xz
+          for url in \
+            "https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz" \
+            "https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz" \
+            "https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz"; do
+            echo "trying $url"
+            if curl -fSL -A "Mozilla/5.0" --retry 3 --retry-delay 2 -o /tmp/blender.tar.xz "$url"; then break; fi
+          done
+          test -s /tmp/blender.tar.xz
+          mkdir -p /opt/blender
+          tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
+          /opt/blender/blender --version | head -n 2
+
+      - name: Download prepared project
+        uses: actions/download-artifact@v4
+        with:
+          name: v2prep
+          path: prep
+
+      - name: Render chunk ${{ matrix.chunk.index }}
+        run: |
+          mkdir -p frames
+          cp prep/project_master.blend blender/episode/project_master.blend
+          /opt/blender/blender -b blender/episode/project_master.blend \
+            --python blender/render_chunk.py -- \
+            ${{ matrix.chunk.start }} ${{ matrix.chunk.end }} frames \
+            2>&1 | tee render-${{ matrix.chunk.index }}.log
+          COUNT=$(ls frames/frame_*.png 2>/dev/null | wc -l)
+          echo "Rendered $COUNT frames for chunk ${{ matrix.chunk.index }}"
+          test "$COUNT" -eq $((${{ matrix.chunk.end }} - ${{ matrix.chunk.start }}))
+
+      - name: Upload frame chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: v2frames-${{ matrix.chunk.index }}
+          path: frames/
+          retention-days: 3
+
+  finish:
+    needs: [prepare, render]
+    if: ${{ always() && needs.prepare.result == 'success' && needs.render.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install FFmpeg
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+        run: |
+          npm install --no-audit --no-fund
+          echo "FFMPEG_BIN=$(node --input-type=module -e "import ffmpeg from 'ffmpeg-static'; console.log(ffmpeg)")" >> "$GITHUB_ENV"
+          "$FFMPEG_BIN" -version | head -n 2
+          "$FFMPEG_BIN" -hide_banner -filters 2>/dev/null | grep -E " (ass|subtitles) " || true
+
+      - name: Download frames and prep
+        uses: actions/download-artifact@v4
+        with:
+          pattern: v2frames-*
+          path: frames_all
+          merge-multiple: true
+
+      - name: Download prepared project and audio
+        uses: actions/download-artifact@v4
+        with:
+          name: v2prep
+          path: prep
+
+      - name: Assemble, caption, encode and deliver
+        run: |
+          set -euo pipefail
+          mkdir -p output/v2/stills blender/episode
+          cp prep/blender/episode/project_master.blend blender/episode/project_master.blend
+          cp prep/blender/episode/episode_manifest.json blender/episode/episode_manifest.json 2>/dev/null || true
+          cp prep/output/v2/timing.json output/v2/timing.json
+          cp prep/output/v2/narration.wav output/v2/narration.wav
+          cp prep/output/v2/preview-audio.m4a output/v2/preview-audio.m4a
+          cp prep/output/v2/captions.ass output/v2/captions.ass
+          cp prep/output/v2/captions.srt output/v2/captions.srt
+          cp prep/output/v2/audio-report.txt output/v2/audio-report.txt
+          TOTAL=$(python3 -c "import json;t=json.load(open('output/v2/timing.json'));print(max(1,round(t['total']*t.get('fps',30))))")
+          COUNT=$(ls frames_all/frame_*.png | wc -l)
+          echo "Expected $TOTAL frames, downloaded $COUNT"
+          test "$COUNT" -eq "$TOTAL"
+          VF=""
+          if "$FFMPEG_BIN" -hide_banner -filters 2>/dev/null | grep -qE " (ass|subtitles) "; then
+            VF="ass=output/v2/captions.ass:fontsdir=assets/fonts"
+          fi
+          echo "Caption filter: $VF"
+          VF_ARGS=()
+          if [ -n "$VF" ]; then VF_ARGS=(-vf "$VF"); fi
+          # master (release): CRF 18
+          "$FFMPEG_BIN" -y -v error -framerate 30 -start_number 0 -i frames_all/frame_%05d.png \
+            -i output/v2/narration.wav "${VF_ARGS[@]}" \
+            -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -profile:v high -level 4.2 \
+            -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart \
+            -c:a aac -b:a 192k -ar 48000 -shortest output/v2/master_short.mp4
+          # repo / preview copy: lighter CRF 22
+          "$FFMPEG_BIN" -y -v error -framerate 30 -start_number 0 -i frames_all/frame_%05d.png \
+            -i output/v2/narration.wav "${VF_ARGS[@]}" \
+            -c:v libx264 -preset medium -crf 22 -pix_fmt yuv420p -profile:v high -level 4.2 \
+            -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart \
+            -c:a aac -b:a 160k -ar 48000 -shortest output/lorrieex-mai-linhi-short.mp4
+          cp output/v2/master_short.mp4 output/lorrieex-mai-linhi-short-master.mp4
+          # stills + poster from real frames
+          python3 - <<'PY' > still_plan.txt
+          import json
+          t = json.load(open('output/v2/timing.json'))
+          fps = t.get('fps', 30)
+          picks = [(0,0.62,'01-hook-master'),(1,0.14,'02-feet-detail'),(1,0.42,'03-torso-detail'),(1,0.68,'04-arms-detail'),
+                   (2,0.72,'05-weight-profile'),(3,0.78,'06-isolation'),(4,0.9,'07-repetition'),
+                   (5,0.2,'08-formation-overhead'),(5,0.74,'09-sync-wide'),(6,0.3,'10-stage-track'),
+                   (6,0.92,'11-stage-pose'),(7,0.7,'poster')]
+          for idx,u,name in picks:
+              ln = t['lines'][min(idx,len(t['lines'])-1)]
+              f = round((ln['start'] + (ln['end']-ln['start'])*u)*fps)
+              f = max(0, min(f, round(t['total']*fps)-1))
+              print(f'{f} {name}')
+          PY
+          while read -r FRAME NAME; do
+            SRC=$(printf "frames_all/frame_%05d.png" "$FRAME")
+            if [ "$NAME" = "poster" ]; then
+              "$FFMPEG_BIN" -y -v error -i "$SRC" -q:v 2 output/poster.jpg
+            else
+              "$FFMPEG_BIN" -y -v error -i "$SRC" -q:v 3 "output/v2/stills/${NAME}.jpg"
+            fi
+          done < still_plan.txt
+          "$FFMPEG_BIN" -hide_banner -i output/v2/master_short.mp4 2>&1 | head -n 24 > ffprobe.txt || true
+          {
+            echo "LorrieEX Blender v2 final render report"
+            echo "commit: ${GITHUB_SHA}"
+            echo "frames: ${TOTAL} @ 30 fps"
+            echo "master: $(du -h output/v2/master_short.mp4 | cut -f1)"
+            echo "preview copy: $(du -h output/lorrieex-mai-linhi-short.mp4 | cut -f1)"
+            echo "--- ffmpeg stream info ---"
+            cat ffprobe.txt
+            echo "--- audio report ---"
+            cat output/v2/audio-report.txt
+          } > output/v2/render-report.txt
+          cat output/v2/render-report.txt
+
+      - name: Publish GitHub release v2.0.0
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v2.0.0"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "LorrieEX — Blender v2 Remake" \
+              --notes "Blender-first remake: original cast, studio and stage, original music, 1080x1920 30fps H.264/AAC."
+          fi
+          gh release upload "$TAG" output/v2/master_short.mp4 output/poster.jpg output/v2/stills/*.jpg --clobber
+
+      - name: Commit v2 film and deliverables
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f output/lorrieex-mai-linhi-short-master.mp4 output/v2/master_short.mp4 output/v2/narration.wav output/v2/premix.wav
+          git add output/lorrieex-mai-linhi-short.mp4 output/poster.jpg output/v2 \
+                  blender/episode/project_master.blend blender/episode/episode_manifest.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Nothing new to commit"; exit 0; fi
+          git commit -m "Render Blender v2 final film [skip ci]"
+          git fetch origin main
+          git rebase -X theirs origin/main || true
+          for i in 1 2 3; do
+            git push && exit 0
+            sleep 4
+            git pull --rebase -X theirs origin main || true
+          done
+          exit 1
