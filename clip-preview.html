@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; background: #0e151b; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script type="module">
+  import * as THREE from './vendor/three/three.module.js';
+  import { AVATAR_DEFS, loadAvatar, setClipWeights, setExpression, EXPRESSIONS } from './kit/avatars.js';
+
+  const params = new URLSearchParams(location.search);
+  const sheetIdx = parseInt(params.get('sheet') || '0', 10);
+  const sheets = [
+    ['Idle', 'Wave', 'Talk', 'Confident', 'Clap', 'Cheer', 'Laugh'],
+    ['Argue', 'Think', 'Shrug', 'Phone', 'Drink', 'Walk', 'Idle'],
+  ];
+  const clips = sheets[sheetIdx] || sheets[0];
+  const times = [0.15, 0.35, 0.55, 0.75];
+  const CW = 300, CH = 540, COLS = times.length, ROWS = clips.length;
+  const W = CW * COLS, H = CH * ROWS;
+
+  const glCanvas = document.createElement('canvas');
+  glCanvas.width = CW; glCanvas.height = CH;
+  const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(CW, CH, false);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#1a2630');
+  const cam = new THREE.PerspectiveCamera(30, CW / CH, 0.05, 50);
+  cam.position.set(0.9, 1.05, 4.1);
+  cam.lookAt(0, 0.92, 0);
+  scene.add(new THREE.HemisphereLight('#eaf6ff', '#262c33', 0.9));
+  const key = new THREE.DirectionalLight('#fff0dd', 2.5); key.position.set(-3, 5, 4); scene.add(key);
+  const fill = new THREE.DirectionalLight('#9bd8ff', 1.1); fill.position.set(4, 3, -2); scene.add(fill);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({ color: '#22313c', roughness: 0.45 }));
+  floor.rotation.x = -Math.PI / 2; scene.add(floor);
+
+  // use the Mei model for all champions; body/wardrobe don't matter for pose review
+  const actor = await loadAvatar({ ...AVATAR_DEFS.lorrie, height: 1.7 });
+  actor.root.position.set(0, 0, 0);
+  scene.add(actor.root);
+
+  const out = document.createElement('canvas');
+  out.width = W; out.height = H;
+  const ctx = out.getContext('2d');
+  ctx.fillStyle = '#0e151b'; ctx.fillRect(0, 0, W, H);
+
+  const smile = EXPRESSIONS.Smile;
+  for (let r = 0; r < ROWS; r++) {
+    const clip = clips[r];
+    for (let c = 0; c < COLS; c++) {
+      const frac = times[c];
+      const dur = (actor.actions[clip] && actor.actions[clip].getClip().duration) || 1;
+      setClipWeights(actor, [{ name: clip, weight: 1, offset: frac * dur - 0.15, rate: 1 }], 0.15);
+      setExpression(actor, smile, 0.3);
+      actor.root.position.y = 0;
+      renderer.render(scene, cam);
+      ctx.drawImage(glCanvas, c * CW, r * CH, CW, CH);
+      ctx.fillStyle = 'rgba(0,0,0,.55)';
+      ctx.fillRect(c * CW, r * CH, CW, 30);
+      ctx.fillStyle = '#eafcff';
+      ctx.font = '600 17px Arial, sans-serif';
+      ctx.fillText(`${clip}  ${Math.round(frac * 100)}%`, c * CW + 8, r * CH + 21);
+    }
+  }
+  document.body.appendChild(out);
+  window.__CLIP_SHEET_INFO__ = { rows: clips, times };
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  window.__CLIP_SHEET_READY__ = true;
+</script>
+</body>
+</html>

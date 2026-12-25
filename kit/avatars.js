@@ -120,11 +120,15 @@ function recolourOutfitMap(material, kind) {
 }
 
 function findBone(root, key) {
+  const target = key.toLowerCase();
   let found = null;
   root.traverse((o) => {
     if (found || !o.isBone) return;
-    const n = o.name || '';
-    if (n === key || n === `mixamorig:${key}` || n === `mixamorig_${key}` || n.endsWith(`:${key}`) || n.endsWith(`_${key}`)) found = o;
+    const n = (o.name || '').toLowerCase();
+    // GLTFLoader strips colons from "mixamorig:Spine1" -> "mixamorigSpine1",
+    // and some exporters use underscores or spaces. Normalise both sides.
+    const norm = n.replace(/[^a-z0-9]/g, '');
+    if (norm === target || norm === `mixamorig${target}` || norm.endsWith(target)) found = o;
   });
   return found;
 }
