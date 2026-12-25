@@ -246,8 +246,13 @@ jobs:
           if [ -d output/stills ]; then git add output/stills; fi
           if git diff --cached --quiet; then echo "Nothing new to commit"; exit 0; fi
           git commit -m "Render final film [skip ci]"
+          git fetch origin main
+          # Prefer this job's freshly rendered outputs if a test job committed
+          # new timing/audio while the chunks were rendering.
+          git rebase -X theirs origin/main
           for i in 1 2 3; do
-            git pull --rebase origin main && git push && exit 0
+            git push && exit 0
             sleep 4
+            git pull --rebase -X theirs origin main || true
           done
           exit 1

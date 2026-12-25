@@ -1,0 +1,97 @@
+name: Sync final from release
+
+# The cloud final render uploads the MP4, poster and stills to the v1.0.0
+# release. This job copies them into the repo so the landing page and preview
+# serve the latest cut, and re-encodes a lighter repo copy if the site would
+# exceed the 100 MB preview limit.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Download release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          mkdir -p /tmp/rel output/stills
+          gh release download v1.0.0 --pattern 'lorrieex-mai-linhi-short.mp4' --dir /tmp/rel --clobber
+          gh release download v1.0.0 --pattern 'poster.jpg' --dir /tmp/rel --clobber
+          gh release download v1.0.0 --pattern '0*.jpg' --dir /tmp/rel/stills --clobber
+          cp /tmp/rel/poster.jpg output/poster.jpg
+          for f in 01-macro-heel.jpg 02-mai-linhi.jpg 03-isolation.jpg 04-beat-grid.jpg \
+                   05-cover-wall.jpg 06-stage-smile.jpg 07-stage-final.jpg; do
+            if [ -e "/tmp/rel/stills/$f" ]; then cp "/tmp/rel/stills/$f" "output/stills/$f"; fi
+          done
+          if [ -e /tmp/rel/stills/07-stage-final.jpg ]; then
+            cp /tmp/rel/stills/07-stage-final.jpg output/stills/06-stage-final.jpg
+          fi
+
+      - name: Choose repo MP4 size for preview
+        run: |
+          set -e
+          npm install --no-audit --no-fund
+          FFMPEG_BIN=$(node --input-type=module -e "import ffmpeg from 'ffmpeg-static'; console.log(ffmpeg)")
+          cp /tmp/rel/lorrieex-mai-linhi-short.mp4 /tmp/full.mp4
+          # Exclude node_modules and .git when estimating the published site.
+          SIZE=$(du -sb --exclude=.git --exclude=node_modules . | cut -f1)
+          echo "repo bytes before mp4: $SIZE"
+          # Replace the old 36 MB cut and measure with the full 60 MB render.
+          cp /tmp/full.mp4 output/lorrieex-mai-linhi-short.mp4
+          TOTAL=$(( $(du -sb --exclude=.git --exclude=node_modules . | cut -f1) ))
+          echo "repo bytes with full render: $TOTAL"
+          if [ "$TOTAL" -gt 96000000 ]; then
+            # keep the 60 MB master on the release; the repo/preview copy is CRF 21
+            "$FFMPEG_BIN" -y -v error -i /tmp/full.mp4 \
+              -c:v libx264 -preset medium -crf 21 -pix_fmt yuv420p -profile:v high -level 4.2 \
+              -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart \
+              -c:a aac -b:a 160k -ar 48000 -shortest output/lorrieex-mai-linhi-short.mp4
+          fi
+          "$FFMPEG_BIN" -hide_banner -i output/lorrieex-mai-linhi-short.mp4 2>&1 | head -n 16 > /tmp/ffprobe.txt || true
+          {
+            echo "LorrieEX final render report"
+            echo "source: release v1.0.0 assets from commit 3078e1a"
+            echo "mp4: $(du -h output/lorrieex-mai-linhi-short.mp4 | cut -f1)"
+            echo "--- ffmpeg stream info ---"
+            cat /tmp/ffprobe.txt
+          } > output/render-report.txt
+          du -sb --exclude=.git --exclude=node_modules output/lorrieex-mai-linhi-short.mp4
+
+      - name: Commit synced outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A output
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit"
+            exit 0
+          fi
+          git commit -m "Update final film from release [skip ci]"
+          git fetch origin main
+          git rebase origin/main || true
+          for i in 1 2 3; do
+            git push && exit 0
+            sleep 4
+            git pull --rebase origin main || true
+          done
+          exit 1
