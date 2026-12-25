@@ -1,125 +1,55 @@
 Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
-Fra:1 Mem:92.96M (Peak 98.66M) | Time:00:26.63 | Rendering 1 / 24 samples
-Fra:1 Mem:92.96M (Peak 98.66M) | Time:00:35.42 | Rendering 24 / 24 samples
+Fra:1 Mem:96.33M (Peak 102.38M) | Time:00:40.66 | Rendering 1 / 20 samples
+Fra:1 Mem:96.33M (Peak 102.38M) | Time:00:51.41 | Rendering 20 / 20 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-proofs/lorrie_front.png'
-Time: 00:35.61 (Saving: 00:00.18)
+Time: 00:51.62 (Saving: 00:00.20)
 
-Fra:1 Mem:92.97M (Peak 98.77M) | Time:00:00.83 | Rendering 1 / 24 samples
-Fra:1 Mem:92.97M (Peak 98.77M) | Time:00:09.74 | Rendering 24 / 24 samples
+Fra:1 Mem:96.35M (Peak 102.50M) | Time:00:01.10 | Rendering 1 / 20 samples
+Fra:1 Mem:96.35M (Peak 102.50M) | Time:00:11.67 | Rendering 20 / 20 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-proofs/lorrie_threequarter.png'
-Time: 00:09.82 (Saving: 00:00.07)
+Time: 00:11.77 (Saving: 00:00.09)
 
-Fra:1 Mem:92.99M (Peak 98.79M) | Time:00:00.96 | Rendering 1 / 24 samples
-Fra:1 Mem:92.99M (Peak 98.79M) | Time:00:12.06 | Rendering 24 / 24 samples
+Fra:1 Mem:96.36M (Peak 102.51M) | Time:00:01.21 | Rendering 1 / 20 samples
+Fra:1 Mem:96.36M (Peak 102.51M) | Time:00:14.00 | Rendering 20 / 20 samples
+Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-proofs/lorrie_back.png'
+Time: 00:14.10 (Saving: 00:00.09)
+
+Fra:1 Mem:96.38M (Peak 102.53M) | Time:00:01.35 | Rendering 1 / 20 samples
+Fra:1 Mem:96.38M (Peak 102.53M) | Time:00:15.27 | Rendering 20 / 20 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-proofs/lorrie_face.png'
-Time: 00:12.14 (Saving: 00:00.07)
+Time: 00:15.38 (Saving: 00:00.10)
 
-Fra:1 Mem:93.01M (Peak 98.81M) | Time:00:00.84 | Rendering 1 / 24 samples
-Fra:1 Mem:93.01M (Peak 98.81M) | Time:00:10.19 | Rendering 24 / 24 samples
-Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-proofs/lorrie_calves.png'
-Time: 00:10.27 (Saving: 00:00.08)
+Fra:1 Mem:96.40M (Peak 102.55M) | Time:00:01.31 | Rendering 1 / 20 samples
+Fra:1 Mem:96.40M (Peak 102.55M) | Time:00:13.41 | Rendering 20 / 20 samples
+Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-proofs/lorrie_legs.png'
+Time: 00:13.51 (Saving: 00:00.09)
 
-Fra:1 Mem:93.03M (Peak 98.82M) | Time:00:00.82 | Rendering 1 / 24 samples
-Fra:1 Mem:93.03M (Peak 98.82M) | Time:00:09.16 | Rendering 24 / 24 samples
-Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-proofs/studio_wide.png'
-Time: 00:09.25 (Saving: 00:00.07)
-
-Fra:1 Mem:46.14M (Peak 46.14M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENV_Studio_Floor
-Fra:1 Mem:46.15M (Peak 46.15M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENV_SubFloor
-Fra:1 Mem:46.54M (Peak 46.54M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PROP_WallClock
-Fra:1 Mem:46.59M (Peak 46.59M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PROP_Speaker_A
-Fra:1 Mem:46.59M (Peak 46.59M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PROP_Bench
-Fra:1 Mem:46.83M (Peak 46.83M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PROP_DanceBag_A
-Fra:1 Mem:46.83M (Peak 46.83M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PROP_DanceBag_A_zip
-Fra:1 Mem:46.92M (Peak 46.92M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PROP_DanceBag_A_strap_-1
-Fra:1 Mem:46.98M (Peak 46.98M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PROP_DanceBag_A_strap_1
-Fra:1 Mem:47.03M (Peak 47.03M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PROP_DanceBag_B_zip
-Fra:1 Mem:47.06M (Peak 47.06M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PROP_DanceBag_B
-Fra:1 Mem:47.05M (Peak 47.06M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PROP_DanceBag_B_strap_-1
-Fra:1 Mem:47.13M (Peak 47.13M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PROP_DanceBag_B_strap_1
-Fra:1 Mem:47.15M (Peak 47.15M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENV_Studio_TrackLights
-Fra:1 Mem:47.45M (Peak 47.45M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PROP_WaterBottle_A
-Fra:1 Mem:47.50M (Peak 47.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PROP_WaterBottle_B
-Fra:1 Mem:47.61M (Peak 47.61M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PROP_WaterBottle_C
-Fra:1 Mem:47.63M (Peak 47.63M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PROP_WaterBottle_D
-Fra:1 Mem:47.66M (Peak 47.66M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PROP_Towel_Folded
-Fra:1 Mem:47.66M (Peak 47.66M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PROP_Towel_Trim
-Fra:1 Mem:47.72M (Peak 47.72M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PROP_Towel_Floor
-Fra:1 Mem:47.72M (Peak 47.72M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PROP_FloorTape
-Fra:1 Mem:47.73M (Peak 47.73M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PROP_LorrieEX_Sign
-Fra:1 Mem:47.87M (Peak 47.87M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | CHR_lorrie_Body
-Fra:1 Mem:48.14M (Peak 48.14M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | CHR_lorrie_HeadDetails
-Fra:1 Mem:49.17M (Peak 49.17M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PROP_Outlets
-Fra:1 Mem:49.18M (Peak 49.18M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENV_Studio_Door
-Fra:1 Mem:49.39M (Peak 49.39M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENV_Studio_Window
-Fra:1 Mem:49.40M (Peak 49.40M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENV_MirrorWall_Main
-Fra:1 Mem:50.17M (Peak 50.17M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENV_Studio_BackWall
-Fra:1 Mem:50.17M (Peak 50.17M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENV_Studio_SideWall_-1
-Fra:1 Mem:50.17M (Peak 50.17M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENV_Studio_Baseboard_-1
-Fra:1 Mem:50.18M (Peak 50.18M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENV_Studio_SideWall_1
-Fra:1 Mem:50.18M (Peak 50.18M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENV_Studio_AcousticSlats
-Fra:1 Mem:50.20M (Peak 50.20M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENV_Studio_Baseboard_1
-Fra:1 Mem:50.21M (Peak 50.21M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENV_Studio_FrontWall
-Fra:1 Mem:50.22M (Peak 50.22M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENV_Studio_Ceiling
-Fra:1 Mem:51.88M (Peak 52.12M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
-Fra:1 Mem:43.75M (Peak 52.12M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
-Fra:1 Mem:43.75M (Peak 52.12M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
-Fra:1 Mem:43.75M (Peak 52.12M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
-Fra:1 Mem:43.75M (Peak 52.12M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
-Fra:1 Mem:43.89M (Peak 52.12M) | Time:00:00.01 | Mem:0.06M, Peak:0.06M | Scene, ViewLayer | Updating Procedurals
-Fra:1 Mem:43.89M (Peak 52.12M) | Time:00:00.01 | Mem:0.06M, Peak:0.06M | Scene, ViewLayer | Updating Background
-Fra:1 Mem:43.89M (Peak 52.12M) | Time:00:00.01 | Mem:0.06M, Peak:0.06M | Scene, ViewLayer | Updating Camera
-Fra:1 Mem:43.89M (Peak 52.12M) | Time:00:00.01 | Mem:0.06M, Peak:0.06M | Scene, ViewLayer | Updating Meshes Flags
-Fra:1 Mem:43.89M (Peak 52.12M) | Time:00:00.01 | Mem:0.06M, Peak:0.06M | Scene, ViewLayer | Updating Objects
-Fra:1 Mem:43.89M (Peak 52.12M) | Time:00:00.01 | Mem:0.06M, Peak:0.06M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
-Fra:1 Mem:43.90M (Peak 52.12M) | Time:00:00.01 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
-Fra:1 Mem:43.90M (Peak 52.12M) | Time:00:00.01 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Particle Systems
-Fra:1 Mem:43.90M (Peak 52.12M) | Time:00:00.01 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
-Fra:1 Mem:43.90M (Peak 52.12M) | Time:00:00.01 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Meshes
-Fra:1 Mem:45.23M (Peak 52.12M) | Time:00:00.01 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Mesh | Computing attributes
-Fra:1 Mem:45.76M (Peak 52.12M) | Time:00:00.01 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
-Fra:1 Mem:45.76M (Peak 52.12M) | Time:00:00.01 | Mem:0.60M, Peak:0.60M | Scene, ViewLayer | Updating Geometry BVH Sphere.125 2/2 | Building BVH
-Fra:1 Mem:45.76M (Peak 52.12M) | Time:00:00.01 | Mem:0.60M, Peak:0.60M | Scene, ViewLayer | Updating Geometry BVH Sphere.021 1/2 | Building BVH
-Fra:1 Mem:45.76M (Peak 52.12M) | Time:00:00.01 | Mem:2.34M, Peak:2.34M | Scene, ViewLayer | Updating Geometry BVH Sphere.021 1/2 | Building BVH 0%
-Fra:1 Mem:45.76M (Peak 52.12M) | Time:00:00.02 | Mem:4.23M, Peak:5.88M | Scene, ViewLayer | Updating Scene BVH | Building
-Fra:1 Mem:45.76M (Peak 52.12M) | Time:00:00.02 | Mem:4.23M, Peak:5.88M | Scene, ViewLayer | Updating Scene BVH | Building BVH
-Fra:1 Mem:45.76M (Peak 52.12M) | Time:00:00.02 | Mem:6.24M, Peak:7.16M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
-Fra:1 Mem:45.76M (Peak 52.12M) | Time:00:00.02 | Mem:6.24M, Peak:7.16M | Scene, ViewLayer | Updating Mesh | Computing normals
-Fra:1 Mem:48.82M (Peak 52.12M) | Time:00:00.02 | Mem:6.24M, Peak:7.16M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
-Fra:1 Mem:48.82M (Peak 52.12M) | Time:00:00.02 | Mem:9.31M, Peak:9.31M | Scene, ViewLayer | Updating Objects Flags
-Fra:1 Mem:48.82M (Peak 52.12M) | Time:00:00.02 | Mem:9.31M, Peak:9.31M | Scene, ViewLayer | Updating Primitive Offsets
-Fra:1 Mem:48.82M (Peak 52.12M) | Time:00:00.02 | Mem:9.31M, Peak:9.31M | Scene, ViewLayer | Updating Images
-Fra:1 Mem:48.82M (Peak 52.12M) | Time:00:00.02 | Mem:9.31M, Peak:9.31M | Scene, ViewLayer | Updating Camera Volume
-Fra:1 Mem:48.82M (Peak 52.12M) | Time:00:00.02 | Mem:9.31M, Peak:9.31M | Scene, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:48.82M (Peak 52.12M) | Time:00:00.02 | Mem:9.39M, Peak:9.39M | Scene, ViewLayer | Updating Lights
-Fra:1 Mem:48.82M (Peak 52.12M) | Time:00:00.02 | Mem:9.39M, Peak:9.39M | Scene, ViewLayer | Updating Lights | Computing tree
-Fra:1 Mem:49.83M (Peak 52.12M) | Time:00:00.05 | Mem:10.40M, Peak:10.40M | Scene, ViewLayer | Updating Integrator
-Fra:1 Mem:49.83M (Peak 52.12M) | Time:00:00.05 | Mem:10.40M, Peak:10.40M | Scene, ViewLayer | Updating Film
-Fra:1 Mem:49.83M (Peak 52.12M) | Time:00:00.05 | Mem:10.31M, Peak:10.40M | Scene, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:49.83M (Peak 52.12M) | Time:00:00.05 | Mem:10.40M, Peak:10.40M | Scene, ViewLayer | Updating Baking
-Fra:1 Mem:49.83M (Peak 52.12M) | Time:00:00.05 | Mem:10.40M, Peak:10.40M | Scene, ViewLayer | Updating Device | Writing constant memory
-Fra:1 Mem:49.84M (Peak 52.12M) | Time:00:00.05 | Mem:10.40M, Peak:10.40M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
-Fra:1 Mem:49.84M (Peak 52.12M) | Time:00:00.05 | Mem:10.40M, Peak:10.40M | Scene, ViewLayer | Sample 0/24
-Fra:1 Mem:87.43M (Peak 87.43M) | Time:00:01.31 | Remaining:00:28.81 | Mem:47.97M, Peak:47.97M | Scene, ViewLayer | Sample 1/24
-Fra:1 Mem:103.25M (Peak 126.98M) | Time:00:34.34 | Mem:47.97M, Peak:47.97M | Scene, ViewLayer | Sample 24/24
-Fra:1 Mem:103.25M (Peak 126.98M) | Time:00:34.34 | Mem:47.97M, Peak:47.97M | Scene, ViewLayer | Finished
-Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-proofs/lorrie_front_cycles.png'
-Time: 00:34.42 (Saving: 00:00.07)
+Fra:1 Mem:174.33M (Peak 193.83M) | Time:00:06.35 | Rendering 1 / 20 samples
+Fra:1 Mem:174.33M (Peak 193.83M) | Time:00:25.34 | Rendering 20 / 20 samples
+Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-proofs/lineup.png'
+Time: 00:25.51 (Saving: 00:00.17)
 
 Info: Total files 0 | Changed 0 | Failed 0
 BUILD_START
-STUDIO_DONE 4.2
+STUDIO_DONE 5.3
 AUTO_WEIGHTS CHR_lorrie_Body groups 21 ok True
-CHAR_DONE 6.5 verts 13159 headverts 16240
-RENDERED lorrie_front 35.6 s 574582
-RENDERED lorrie_threequarter 9.8 s 588324
-RENDERED lorrie_face 12.1 s 467871
-RENDERED lorrie_calves 10.3 s 571650
-RENDERED studio_wide 9.3 s 596264
-RENDERED lorrie_front_cycles 34.4 s 625224
+LORRIE_DONE 8.5 verts 16070 keys ['jiggle_bust', 'jiggle_bust_side', 'jiggle_glute', 'jiggle_glute_side'] headverts 15032
+RENDERED lorrie_front 51.6 s 568534
+RENDERED lorrie_threequarter 11.8 s 587337
+RENDERED lorrie_back 14.1 s 614072
+RENDERED lorrie_face 15.4 s 435845
+RENDERED lorrie_legs 13.5 s 564279
+AUTO_WEIGHTS CHR_mina_Body groups 21 ok True
+CHAR_DONE mina 118.4 verts 18526
+AUTO_WEIGHTS CHR_aeri_Body groups 21 ok True
+CHAR_DONE aeri 121.9 verts 17951
+AUTO_WEIGHTS CHR_nova_Body groups 21 ok True
+CHAR_DONE nova 125.7 verts 17838
+CAST_DONE 125.7
+RENDERED lineup 25.5 s 1116297
 Info: Saved "proof.blend"
-SAVED_BLEND 10162700
-TOTAL 118.1
+SAVED_BLEND 30660536
+TOTAL 151.2
 
 Blender quit
 PROOFS_STATUS=0
