@@ -113,7 +113,7 @@ export function emissive(color, intensity = 2.2) {
 }
 
 // Fresnel X-ray shell used for the isolation station and core pulses.
-export function fresnelMaterial(baseColor = '#5ad7ff', rimColor = '#d8fbff', opacity = 0.36) {
+export function fresnelMaterial(baseColor = '#2fb8e8', rimColor = '#9ef3ff', opacity = 0.16) {
   const mat = new THREE.ShaderMaterial({
     uniforms: {
       baseColor: { value: new THREE.Color(baseColor) },
@@ -143,10 +143,10 @@ export function fresnelMaterial(baseColor = '#5ad7ff', rimColor = '#d8fbff', opa
       varying vec3 vV;
       varying vec3 vWorld;
       void main() {
-        float f = pow(1.0 - clamp(dot(normalize(vN), normalize(vV)), 0.0, 1.0), 2.1);
-        float rim = smoothstep(0.18, 0.92, f + pulse * 0.25);
-        vec3 col = mix(baseColor, rimColor, rim) * (0.72 + 0.55 * rim + pulse * 0.8);
-        float a = clamp(opacity + rim * 0.58 + pulse * 0.15, 0.0, 0.92);
+        float f = pow(1.0 - clamp(dot(normalize(vN), normalize(vV)), 0.0, 1.0), 3.0);
+        float rim = smoothstep(0.34, 0.96, f + pulse * 0.16);
+        vec3 col = mix(baseColor, rimColor, rim) * (0.62 + 0.78 * rim + pulse * 0.85);
+        float a = clamp(opacity + rim * 0.46 + pulse * 0.12, 0.0, 0.88);
         gl_FragColor = vec4(col, a);
       }
     `,
@@ -665,7 +665,7 @@ export function makeSkylinePlane() {
     toneMapped: false,
     opacity: 0.9,
   });
-  mat.fog = true;
+  mat.fog = false;
   markNoEnv(mat);
   const m = new THREE.Mesh(new THREE.PlaneGeometry(11, 5.5), mat);
   m.position.set(0, 2.6, -5.4);

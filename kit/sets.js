@@ -96,6 +96,16 @@ function glassPanel(w, h, color, opacity = 0.16) {
   return g;
 }
 
+function noFog(obj) {
+  if (!obj) return obj;
+  obj.traverse((o) => {
+    if (!o.material) return;
+    const arr = Array.isArray(o.material) ? o.material : [o.material];
+    for (const m of arr) if (m && 'fog' in m) m.fog = false;
+  });
+  return obj;
+}
+
 // ---------------- STUDIO ----------------
 
 export function buildStudio() {
@@ -110,6 +120,7 @@ export function buildStudio() {
   // mirror wall
   const mirror = makeMirrorWall(4.9, 3.45);
   mirror.position.set(0, 0.02, -2.28);
+  noFog(mirror);
   group.add(mirror);
 
   // LorrieEX neon on the mirror
@@ -123,6 +134,7 @@ export function buildStudio() {
 
   // barre
   const chrome = std('#c9dce3', 0.16, 0.95);
+  chrome.fog = false;
   const barre = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 4.3, 16), chrome);
   barre.rotation.z = Math.PI / 2;
   barre.position.set(0, 0.98, -1.94);
@@ -140,24 +152,29 @@ export function buildStudio() {
   const speakerL = makeSpeaker();
   speakerL.position.set(-2.35, 0, -0.95);
   speakerL.rotation.y = 0.42;
+  noFog(speakerL);
   group.add(speakerL);
   const speakerR = makeSpeaker();
   speakerR.position.set(2.35, 0, -0.95);
   speakerR.rotation.y = -0.42;
+  noFog(speakerR);
   group.add(speakerR);
 
   const bottle = makeWaterBottle('#7fe6ff');
   bottle.position.set(1.18, 0, 0.26);
   bottle.rotation.y = -0.3;
+  noFog(bottle);
   group.add(bottle);
   const bottle2 = makeWaterBottle('#ff78b7');
   bottle2.position.set(-1.10, 0, 0.30);
   bottle2.rotation.y = 0.2;
+  noFog(bottle2);
   group.add(bottle2);
 
   const tripod = makeTripod(1.22);
   tripod.position.set(0.94, 0, 1.20);
   tripod.rotation.y = -0.15;
+  noFog(tripod);
   group.add(tripod);
   const phone = tripod.userData.phone;
   const ringLight = tripod.userData.ringLight;
@@ -165,11 +182,13 @@ export function buildStudio() {
   const repStack = makeRepStack(18);
   repStack.position.set(2.05, 0, -0.30);
   repStack.visible = false;
+  noFog(repStack);
   group.add(repStack);
 
   const coverWall = makeCoverWall();
   coverWall.position.set(0, 0.14, -1.48);
   coverWall.visible = false;
+  noFog(coverWall);
   group.add(coverWall);
 
   // softboxes and overhead ring
@@ -211,7 +230,11 @@ export function buildStudio() {
   return {
     ...refs,
     update(t, info = {}) {
-      // neon breathes a little
+      // keep the mirror neon for the studio / practice shots, hide it when the
+      // cover wall becomes the backdrop so the four arches stay readable
+      const showNeon = !info.showCovers;
+      neon.visible = showNeon;
+      neonHalo.visible = showNeon;
       neon.material.opacity = 0.90 + 0.08 * Math.sin(t * 2.2);
       neonHalo.material.opacity = 0.24 + 0.08 * Math.sin(t * 2.2 + 0.8);
       topHalo.material.opacity = 0.18 + 0.04 * Math.sin(t * 1.3);
@@ -280,10 +303,12 @@ export function buildIsolation() {
   pedestal.position.y = 0.09;
   pedestal.receiveShadow = true;
   pedestal.castShadow = true;
+  noFog(pedestal);
   group.add(pedestal);
   const pedTop = new THREE.Mesh(new THREE.CircleGeometry(1.17, 64), std('#1b5b70', 0.18, 0.2));
   pedTop.rotation.x = -Math.PI / 2;
   pedTop.position.y = 0.183;
+  noFog(pedTop);
   group.add(pedTop);
   const pedRing = makeRing(1.20, 0.022, '#7fe6ff', { segments: 72, opacity: 0.85 });
   pedRing.position.y = 0.19;
@@ -318,6 +343,7 @@ export function buildIsolation() {
     p.position.set(...sp.pos);
     p.rotation.set(...sp.rot);
     p.userData.baseY = sp.pos[1];
+    noFog(p);
     group.add(p);
     panels.push(p);
   }
@@ -376,6 +402,10 @@ export function buildBeatGridSet() {
 
   const grid = makeBeatGrid();
   grid.position.y = 0.012;
+  // Stretch the mat along z so a circular beat map fills the tall 9:16
+  // top-down frame instead of leaving a dark band at the bottom.
+  grid.scale.set(1, 1, 1.45);
+  noFog(grid);
   group.add(grid);
 
   // glowing count bars around the back semicircle
@@ -466,32 +496,35 @@ export function buildStage() {
 
   // city skyline backdrop
   const skyline = makeSkylinePlane();
-  skyline.position.set(0, 2.35, -5.6);
+  skyline.position.set(0, 2.25, -4.2);
+  skyline.material.opacity = 0.58;
   group.add(skyline);
 
-  // neon billboard + truss
+  // compact neon billboard + truss directly behind the stage (keeps the
+  // LorrieEX sign inside the 2.2–7.5 m fog range and inside the final frame)
   const trussMat = std('#0b171f', 0.32, 0.85);
-  for (const sx of [-2.65, 2.65]) {
-    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 5.25, 12), trussMat);
-    col.position.set(sx, 2.625, -4.75);
+  trussMat.fog = false;
+  for (const sx of [-2.15, 2.15]) {
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.085, 3.55, 12), trussMat);
+    col.position.set(sx, 1.775, -2.45);
     group.add(col);
-    for (let k = 0; k < 7; k++) {
-      const cross = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.035, 0.05), trussMat);
-      cross.position.set(sx, 0.6 + k * 0.72, -4.72);
+    for (let k = 0; k < 5; k++) {
+      const cross = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.03, 0.05), trussMat);
+      cross.position.set(sx, 0.55 + k * 0.62, -2.42);
       cross.rotation.z = k % 2 ? 0.65 : -0.65;
       group.add(cross);
     }
   }
-  const topTruss = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.10, 0.14), trussMat);
-  topTruss.position.set(0, 5.22, -4.75);
+  const topTruss = new THREE.Mesh(new THREE.BoxGeometry(4.65, 0.09, 0.13), trussMat);
+  topTruss.position.set(0, 3.55, -2.45);
   group.add(topTruss);
 
-  const billboard = makeLogoPlane('LorrieEX', 3.5, 1.08, {
-    color: '#ffe6f3', glowColor: '#ff4fa3', glowBlur: 52, fontPx: 92, outline: 'rgba(255,79,163,.55)',
+  const billboard = makeLogoPlane('LorrieEX', 2.9, 0.88, {
+    color: '#ffe6f3', glowColor: '#ff4fa3', glowBlur: 48, fontPx: 92, outline: 'rgba(255,79,163,.55)',
   });
-  billboard.position.set(0, 4.02, -4.55);
+  billboard.position.set(0, 2.72, -2.28);
   group.add(billboard);
-  const billboardHalo = halo('#ff4fa3', [7.2, 3.0, 1], 0.26, [0, 4.02, -4.62]);
+  const billboardHalo = halo('#ff4fa3', [5.8, 2.3, 1], 0.24, [0, 2.72, -2.34]);
   group.add(billboardHalo);
 
   // stage floor logo
@@ -505,12 +538,12 @@ export function buildStage() {
   // spot beams from a lighting truss
   const beams = [];
   const beamSpecs = [
-    { pos: [-2.35, 5.0, -3.25], color: '#ff78b7', aim: [-0.55, 0.0, 0.0], op: 0.10 },
-    { pos: [0.0, 5.15, -3.25], color: '#eafcff', aim: [0.0, 0.0, 0.1], op: 0.085 },
-    { pos: [2.35, 5.0, -3.25], color: '#7fe6ff', aim: [0.55, 0.0, 0.0], op: 0.10 },
+    { pos: [-1.55, 4.05, -1.55], color: '#ff78b7', aim: [-0.35, 0.0, 0.1], op: 0.062 },
+    { pos: [0.0, 4.2, -1.5], color: '#eafcff', aim: [0.0, 0.0, 0.15], op: 0.052 },
+    { pos: [1.55, 4.05, -1.55], color: '#7fe6ff', aim: [0.35, 0.0, 0.1], op: 0.062 },
   ];
   for (const sp of beamSpecs) {
-    const beam = makeSpotBeam(sp.color, sp.op, 0.52, 5.4);
+    const beam = makeSpotBeam(sp.color, sp.op, 0.40, 4.4);
     beam.position.set(...sp.pos);
     const target = new THREE.Vector3(...sp.aim);
     const dir = target.clone().sub(new THREE.Vector3(...sp.pos)).normalize();
@@ -524,26 +557,26 @@ export function buildStage() {
     housing.quaternion.copy(beam.quaternion);
     group.add(housing);
   }
-  const trussBar = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 5.4, 12), trussMat);
+  const trussBar = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 4.2, 12), trussMat);
   trussBar.rotation.z = Math.PI / 2;
-  trussBar.position.set(0, 5.25, -3.25);
+  trussBar.position.set(0, 4.25, -1.55);
   group.add(trussBar);
 
   // colored practicals near the neon
-  const neonLightPink = new THREE.PointLight('#ff5aa8', 14, 9, 2);
-  neonLightPink.position.set(-1.8, 3.9, -3.6);
+  const neonLightPink = new THREE.PointLight('#ff5aa8', 10, 7, 2);
+  neonLightPink.position.set(-1.5, 3.1, -1.6);
   group.add(neonLightPink);
-  const neonLightCyan = new THREE.PointLight('#7fe6ff', 12, 9, 2);
-  neonLightCyan.position.set(1.8, 3.9, -3.6);
+  const neonLightCyan = new THREE.PointLight('#7fe6ff', 9, 7, 2);
+  neonLightCyan.position.set(1.5, 3.1, -1.6);
   group.add(neonLightCyan);
 
   // crowd silhouettes with raised phones
   const crowd = new THREE.Group();
   let s = 4421;
   const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
-  for (let i = 0; i < 14; i++) {
-    const x = -3.3 + (i / 13) * 6.6 + (rnd() - 0.5) * 0.25;
-    const z = 2.35 + rnd() * 1.25;
+  for (let i = 0; i < 12; i++) {
+    const x = -2.9 + (i / 11) * 5.8 + (rnd() - 0.5) * 0.22;
+    const z = 2.05 + rnd() * 1.15;
     const h = 0.48 + rnd() * 0.24;
     const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, h * 0.75, 4, 10), matte('#0a2531'));
     body.position.set(x, h * 0.65, z);
@@ -593,10 +626,10 @@ export function buildStage() {
         _euler.set(0.025 * Math.sin(t * 1.1 + i * 1.4), 0, 0.065 * Math.sin(t * 0.75 + i * 1.8));
         _sway.setFromEuler(_euler);
         beam.quaternion.copy(beam.userData.baseQuat).multiply(_sway);
-        beam.material.opacity = (i === 1 ? 0.075 : 0.09) + 0.025 * Math.sin(t * 1.5 + i);
+        beam.material.opacity = (i === 1 ? 0.048 : 0.058) + 0.018 * Math.sin(t * 1.5 + i);
       });
-      neonLightPink.intensity = 12 + 4 * Math.sin(t * 1.6);
-      neonLightCyan.intensity = 10 + 4 * Math.sin(t * 1.4 + 1.2);
+      neonLightPink.intensity = 8 + 3 * Math.sin(t * 1.6);
+      neonLightCyan.intensity = 7 + 3 * Math.sin(t * 1.4 + 1.2);
 
       const finalK = info.finalK == null ? 0 : info.finalK;
       sparkles.material.opacity = 0.55 * finalK + 0.10 * Math.max(0, Math.sin(t * 1.2));

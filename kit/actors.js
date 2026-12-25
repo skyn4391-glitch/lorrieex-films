@@ -11,10 +11,10 @@ import {
 
 const OUTFITS = {
   lorrie: {
-    main: '#0b0a0f', trim: '#c21f3d', accent: '#ff4fa3', lip: '#c9203f',
+    main: '#7c1228', trim: '#140b10', accent: '#ff7ab8', lip: '#d02a47',
     hair: '#120c10', skin: '#e4ae8b', shoe: '#0a0a0d', sole: '#d11c2e',
-    metal: '#ffd36b', stocking: '#17131a', stockingOpacity: 0.5,
-    bust: 1.16, hip: 1.04, height: 1.0, coveredTorso: true, thong: true,
+    metal: '#ffd36b', stocking: '#17131a', stockingOpacity: 0.33,
+    bust: 1.10, hip: 1.04, height: 1.0, coveredTorso: true, thong: true,
     boots: 'stiletto', jewelry: 'gold', hairStyle: 'ponytail', logoColor: '#ffffff',
     fabric: 'gloss',
   },
@@ -22,15 +22,15 @@ const OUTFITS = {
     main: '#111217', trim: '#ff5fa2', accent: '#7fe6ff', lip: '#d94b6a',
     hair: '#2a1a18', skin: '#e6b594', shoe: '#0a0a0c', sole: '#121216',
     metal: '#e8eef5', stocking: '#17131a', stockingOpacity: 0.0,
-    bust: 1.02, hip: 1.0, height: 0.975, coveredTorso: false, thong: false,
+    bust: 1.0, hip: 0.98, height: 0.975, coveredTorso: false, thong: false,
     boots: 'knee', jewelry: 'silver', hairStyle: 'ponytail', logoColor: '#ffffff',
     fabric: 'weave',
   },
   nova: {
-    main: '#16244a', trim: '#b9a8ff', accent: '#5bcffa', lip: '#7a2a56',
+    main: '#1b3a8f', trim: '#c8b6ff', accent: '#5bcffa', lip: '#7a2a56',
     hair: '#100d14', skin: '#d9a181', shoe: '#090a10', sole: '#141522',
-    metal: '#e7e9f4', stocking: '#14121a', stockingOpacity: 0.42,
-    bust: 1.05, hip: 1.03, height: 1.015, coveredTorso: true, thong: false,
+    metal: '#e7e9f4', stocking: '#14121a', stockingOpacity: 0.30,
+    bust: 1.03, hip: 1.0, height: 1.015, coveredTorso: true, thong: false,
     boots: 'ankle', jewelry: 'silver', hairStyle: 'long', logoColor: '#ffffff',
     fabric: 'gloss',
   },
@@ -280,6 +280,10 @@ export function makeDancer(opts = {}) {
     color: new THREE.Color('#ff8fa3'), transparent: true, opacity: 0.16, depthWrite: false,
   }));
   const mats = { skin, skinDeep, mainMat, trimMat, accentMat, metalMat, goldMat, shoeMat, soleMat, hairMat, lipMat, stocking, eyeWhite, iris, whiteGlow, lash, browMat, shadowMat, blushMat, brow: browMat, jewelryMat: goldMat };
+  // The cast stays crisp in front of the fogged sets.
+  for (const m of Object.values(mats)) {
+    if (m && 'fog' in m) m.fog = false;
+  }
 
   // ---------- legs ----------
   const legs = {};
@@ -287,36 +291,36 @@ export function makeDancer(opts = {}) {
     const hip = new THREE.Group();
     hip.position.set(sx * DIM.hipX, DIM.hipY, 0);
     root.add(hip);
-    const thigh = add(hip, new THREE.CapsuleGeometry(0.070, DIM.thigh, 8, 16), skin,
+    const thigh = add(hip, new THREE.CapsuleGeometry(0.078, DIM.thigh, 8, 16), skin,
       [0, -DIM.thigh / 2, 0], [0, 0, 0], [1, 1, 1]);
     if (outfit.stockingOpacity > 0) {
-      add(hip, new THREE.CapsuleGeometry(0.074, DIM.thigh, 8, 16), stocking,
+      add(hip, new THREE.CapsuleGeometry(0.082, DIM.thigh, 8, 16), stocking,
         [0, -DIM.thigh / 2, 0], [0, 0, 0], [1, 1, 1], false);
     }
     const knee = new THREE.Group();
     knee.position.y = -DIM.thigh;
     hip.add(knee);
-    const shin = add(knee, new THREE.CapsuleGeometry(0.047, DIM.shin, 8, 16), skin,
+    const shin = add(knee, new THREE.CapsuleGeometry(0.052, DIM.shin, 8, 16), skin,
       [0, -DIM.shin / 2, 0], [0, 0, 0], [1, 1, 1]);
     if (outfit.stockingOpacity > 0 && outfit.boots !== 'knee') {
-      add(knee, new THREE.CapsuleGeometry(0.051, DIM.shin, 8, 16), stocking,
+      add(knee, new THREE.CapsuleGeometry(0.056, DIM.shin, 8, 16), stocking,
         [0, -DIM.shin / 2, 0], [0, 0, 0], [1, 1, 1], false);
     }
     if (outfit.boots === 'knee') {
-      add(knee, new THREE.CylinderGeometry(0.062, 0.050, 0.36, 18), shoeMat,
-        [0, -0.20, 0.0], [0, 0, 0], [1, 0.94, 1]);
-      add(knee, new THREE.TorusGeometry(0.060, 0.008, 8, 26), trimMat,
-        [0, -0.028, 0], [Math.PI / 2, 0, 0], [1, 1, 1], false);
+      add(knee, new THREE.CylinderGeometry(0.068, 0.055, 0.38, 18), shoeMat,
+        [0, -0.195, 0.0], [0, 0, 0], [1, 0.94, 1]);
+      add(knee, new THREE.TorusGeometry(0.066, 0.008, 8, 26), trimMat,
+        [0, -0.020, 0], [Math.PI / 2, 0, 0], [1, 1, 1], false);
     } else if (outfit.boots === 'ankle') {
-      add(knee, new THREE.CylinderGeometry(0.055, 0.048, 0.16, 16), shoeMat,
+      add(knee, new THREE.CylinderGeometry(0.058, 0.051, 0.16, 16), shoeMat,
         [0, -0.33, 0.0], [0, 0, 0], [1, 0.95, 1]);
     }
     if (outfit.stockingOpacity > 0 && outfit.boots === 'stiletto') {
-      add(hip, new THREE.TorusGeometry(0.072, 0.008, 8, 24), trimMat,
+      add(hip, new THREE.TorusGeometry(0.080, 0.008, 8, 24), trimMat,
         [0, -0.19, 0], [Math.PI / 2, 0, 0], [1, 1, 1], false);
       // garter straps from the hip to the stocking band
-      makeStrap([sx * 0.140, 0.075, 0.035], [sx * 0.085, -0.43, 0.020], 0.0065, trimMat, hip);
-      makeStrap([sx * 0.140, 0.075, -0.050], [sx * 0.082, -0.43, -0.040], 0.0065, trimMat, hip);
+      makeStrap([sx * 0.130, 0.075, 0.035], [sx * 0.090, -0.43, 0.020], 0.0065, trimMat, hip);
+      makeStrap([sx * 0.130, 0.075, -0.050], [sx * 0.088, -0.43, -0.040], 0.0065, trimMat, hip);
     }
     const foot = makeFoot(shoeMat, soleMat, outfit, sx);
     foot.position.y = -DIM.shin;
@@ -331,39 +335,39 @@ export function makeDancer(opts = {}) {
 
   const hipScale = outfit.hip;
   // front pelvis / bodysuit bottom
-  add(pelvis, new THREE.SphereGeometry(1, 26, 20), outfit.thong ? mainMat : mainMat,
-    [0, -0.012, 0.016], [0, 0, 0], [0.185 * hipScale, 0.135, 0.138], true);
+  add(pelvis, new THREE.SphereGeometry(1, 26, 20), mainMat,
+    [0, -0.012, 0.020], [0, 0, 0], [0.172 * hipScale, 0.125, 0.118], true);
   // glutes: Lorrie's are sheer-stockinged and exposed by the high-cut back
   for (const sx of [-1, 1]) {
-    const gx = sx * 0.080 * hipScale;
+    const gx = sx * 0.073 * hipScale;
     add(pelvis, new THREE.SphereGeometry(1, 22, 18), outfit.thong ? skin : mainMat,
-      [gx, -0.012, -0.082], [0, 0, 0], [0.118 * hipScale, 0.122, 0.122], true);
+      [gx, -0.014, -0.070], [0, 0, 0], [0.104 * hipScale, 0.108, 0.106], true);
     if (outfit.stockingOpacity > 0) {
       add(pelvis, new THREE.SphereGeometry(1, 22, 18), stocking,
-        [gx, -0.012, -0.086], [0, 0, 0], [0.123 * hipScale, 0.127, 0.127], false);
+        [gx, -0.014, -0.074], [0, 0, 0], [0.108 * hipScale, 0.112, 0.110], false);
     }
   }
   if (outfit.thong) {
     // high-cut thong straps + centre back strap
-    add(pelvis, new THREE.BoxGeometry(0.034, 0.155, 0.014), trimMat, [0, -0.022, -0.166], [0.08, 0, 0], [1, 1, 1], false);
-    makeStrap([0.155 * hipScale, 0.070, 0.020], [0.050, 0.030, -0.148], 0.010, trimMat, pelvis);
-    makeStrap([-0.155 * hipScale, 0.070, 0.020], [-0.050, 0.030, -0.148], 0.010, trimMat, pelvis);
-    makeStrap([0, 0.062, 0.148], [0, -0.075, 0.105], 0.009, trimMat, pelvis);
+    add(pelvis, new THREE.BoxGeometry(0.032, 0.145, 0.014), trimMat, [0, -0.020, -0.150], [0.08, 0, 0], [1, 1, 1], false);
+    makeStrap([0.145 * hipScale, 0.070, 0.020], [0.050, 0.028, -0.135], 0.010, trimMat, pelvis);
+    makeStrap([-0.145 * hipScale, 0.070, 0.020], [-0.050, 0.028, -0.135], 0.010, trimMat, pelvis);
+    makeStrap([0, 0.062, 0.132], [0, -0.070, 0.100], 0.009, trimMat, pelvis);
   } else {
     // waistband / belt
-    const belt = add(pelvis, new THREE.TorusGeometry(0.158, 0.014, 8, 36), trimMat,
+    add(pelvis, new THREE.TorusGeometry(0.150, 0.014, 8, 36), trimMat,
       [0, 0.122, 0.0], [Math.PI / 2, 0, 0], [1, 1, 0.72], false);
     if (outfit === OUTFITS.mai) {
-      add(pelvis, new THREE.BoxGeometry(0.050, 0.040, 0.020), metalMat, [0, 0.122, 0.128], [0, 0, 0], [1, 1, 1], false);
+      add(pelvis, new THREE.BoxGeometry(0.050, 0.040, 0.020), metalMat, [0, 0.122, 0.118], [0, 0, 0], [1, 1, 1], false);
     }
   }
   // waist ring always
-  add(pelvis, new THREE.TorusGeometry(0.148, 0.010, 8, 36), outfit === OUTFITS.lorrie ? trimMat : metalMat,
+  add(pelvis, new THREE.TorusGeometry(0.142, 0.010, 8, 36), outfit === OUTFITS.lorrie ? trimMat : metalMat,
     [0, 0.128, 0.0], [Math.PI / 2, 0, 0], [1, 1, 0.72], false);
 
   // small waist connector
-  add(pelvis, new THREE.CylinderGeometry(0.118, 0.145, 0.14, 20), outfit.coveredTorso ? mainMat : skin,
-    [0, 0.075, 0.0], [0, 0, 0], [1, 0.9, 0.76], true);
+  add(pelvis, new THREE.CylinderGeometry(0.110, 0.136, 0.14, 20), outfit.coveredTorso ? mainMat : skin,
+    [0, 0.075, 0.0], [0, 0, 0], [1, 0.9, 0.78], true);
 
   // ---------- torso ----------
   const torso = new THREE.Group();
@@ -383,18 +387,18 @@ export function makeDancer(opts = {}) {
       [0, 0.129, 0.0], [Math.PI / 2, 0, 0], [1, 1, 0.78], false);
   }
   // ribcage / bust
-  add(torso, new THREE.SphereGeometry(1, 24, 18), outfit.coveredTorso ? mainMat : mainMat,
-    [0, 0.205, 0.0], [0, 0, 0], [0.168, 0.155, 0.122], true);
+  add(torso, new THREE.SphereGeometry(1, 24, 18), mainMat,
+    [0, 0.205, 0.0], [0, 0, 0], [0.158, 0.148, 0.112], true);
   for (const sx of [-1, 1]) {
     add(torso, new THREE.SphereGeometry(1, 22, 16), mainMat,
-      [sx * 0.078, 0.228, 0.079], [0, 0, 0], [0.108 * outfit.bust, 0.112 * outfit.bust, 0.102 * outfit.bust], true);
+      [sx * 0.068, 0.225, 0.090], [0, 0, 0], [0.093 * outfit.bust, 0.100 * outfit.bust, 0.084 * outfit.bust], true);
   }
-  // neckline / cleavage wedge
+  // neckline / cleavage wedge (flat V, not a protruding piece)
   add(torso, new THREE.SphereGeometry(1, 14, 10), skin,
-    [0, 0.258, 0.146], [0, 0, 0], [0.030, 0.062, 0.030], false);
+    [0, 0.258, 0.128], [0, 0, 0], [0.028, 0.052, 0.014], false);
   // upper chest and bare shoulders
   add(torso, new THREE.SphereGeometry(1, 22, 14), skin,
-    [0, 0.335, 0.0], [0, 0, 0], [0.168, 0.060, 0.098], true);
+    [0, 0.335, 0.0], [0, 0, 0], [0.162, 0.055, 0.092], true);
   // thin straps
   for (const sx of [-1, 1]) {
     makeStrap([sx * 0.092, 0.318, 0.086], [sx * 0.070, 0.392, 0.022], 0.007, mainMat, torso);

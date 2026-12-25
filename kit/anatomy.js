@@ -70,8 +70,8 @@ function jointRing(radius, tube, color, opacity = 0.28) {
 export function makeXrayDancer(opts = {}) {
   const root = new THREE.Group();
   root.name = opts.id || 'xray';
-  const shellMat = fresnelMaterial('#63d9ff', '#e9fcff', 0.26);
-  const rimMat = fresnelMaterial('#8fe9ff', '#ffffff', 0.34);
+  const shellMat = fresnelMaterial('#2fb8e8', '#9ef3ff', 0.15);
+  const rimMat = fresnelMaterial('#3fc8f0', '#c7f8ff', 0.21);
 
   const body = new THREE.Group();
   root.add(body);

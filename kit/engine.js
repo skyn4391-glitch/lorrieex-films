@@ -274,9 +274,9 @@ function choreoFor(lineIndex, actorKey) {
 
 const ACTOR_KEYS = ['mai', 'lorrie', 'nova'];
 const STATION_CAST = {
-  studio: { mai: { pos: [0, 0, 0], baseTurn: 0 }, lorrie: { pos: [0.95, 0, 0.12], baseTurn: -0.18 }, nova: { pos: [-0.95, 0, 0.12], baseTurn: 0.18 } },
+  studio: { mai: { pos: [0, 0, 0], baseTurn: 0 }, lorrie: { pos: [0.80, 0, 0.12], baseTurn: -0.18 }, nova: { pos: [-0.80, 0, 0.12], baseTurn: 0.18 } },
   grid: { mai: { pos: [0, 0, 0.12], baseTurn: 0 } },
-  stage: { mai: { pos: [0, 0, 0], baseTurn: 0 }, lorrie: { pos: [-0.95, 0, 0.10], baseTurn: 0.18 }, nova: { pos: [0.95, 0, 0.10], baseTurn: -0.18 } },
+  stage: { mai: { pos: [0, 0, 0], baseTurn: 0 }, lorrie: { pos: [-0.80, 0, 0.10], baseTurn: 0.18 }, nova: { pos: [0.80, 0, 0.10], baseTurn: -0.18 } },
   isolation: {},
 };
 

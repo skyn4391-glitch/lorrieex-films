@@ -7,7 +7,7 @@
       "text": "You see Mai hit every beat without missing.",
       "say": "You see My Lin-hee hit every beat without missing.",
       "station": "studio", "move": "macroPush", "on": "heel", "gap": 0.05,
-      "cam": { "from": { "az": -10, "el": 6, "fill": 1.5 }, "to": { "az": -4, "el": 9, "fill": 1.7 } }
+      "cam": { "from": { "az": 40, "el": 4, "fill": 1.15 }, "to": { "az": 48, "el": 7, "fill": 1.45 } }
     },
     {
       "text": "It looks easy, right?",
@@ -54,7 +54,7 @@
     {
       "text": "That's the trick.",
       "station": "studio", "move": "whip", "on": "lorrie", "gap": 0.14, "post": 0.55,
-      "cam": { "from": { "az": 10, "el": 9, "fill": 0.68 }, "to": { "az": 4, "el": 8, "fill": 0.78 } }
+      "cam": { "from": { "az": 148, "el": 4, "fill": 0.60 }, "to": { "az": 138, "el": 6, "fill": 0.66 } }
     },
     {
       "text": "The hard part hides in the practice room.",
@@ -102,7 +102,7 @@
     {
       "text": "The effort was always there. You just can't see it.",
       "station": "stage", "move": "pullBack", "on": "stage_wide", "gap": 0.14, "post": 1.15,
-      "cam": { "from": { "az": 4, "el": 8, "fill": 1.35 }, "to": { "az": 0, "el": 9, "fill": 0.70 } }
+      "cam": { "from": { "az": 4, "el": 8, "fill": 1.30 }, "to": { "az": 0, "el": 9, "fill": 0.76 } }
     }
   ]
 }
