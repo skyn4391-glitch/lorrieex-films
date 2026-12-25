@@ -1,0 +1,51 @@
+name: Blender diagnose
+
+on:
+  push:
+    paths:
+      - 'blender/diagnose.py'
+      - '.github/workflows/blender-diag.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install Blender runtime libraries
+        run: |
+          set -e
+          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get install -y -qq --no-install-recommends \
+            libegl1 libgl1 libgles2 libxkbcommon0 libsm6 libice6 libxi6 libxrender1 libxxf86vm1 libxfixes3
+      - name: Download Blender
+        run: |
+          set -e
+          rm -f /tmp/blender.tar.xz
+          for url in \
+            "https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz" \
+            "https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz"; do
+            if curl -fSL -A "Mozilla/5.0" --retry 2 -o /tmp/blender.tar.xz "$url"; then break; fi
+          done
+          test -s /tmp/blender.tar.xz
+          mkdir -p /opt/blender && tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
+      - name: Diagnose
+        run: |
+          set +e
+          /opt/blender/blender -b blender/episode/project_master.blend --python blender/diagnose.py > output/v2/diagnose.txt 2>&1
+          cat output/v2/diagnose.txt
+          exit 0
+      - name: Commit diagnose
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/v2/diagnose.txt
+          git commit -m "Record Blender geometry diagnose [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 2; done
+          exit 1
