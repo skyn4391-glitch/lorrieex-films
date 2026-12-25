@@ -22,6 +22,9 @@ jobs:
       - name: Download Blender 4.2 LTS
         run: |
           set -e
+          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get install -y -qq --no-install-recommends \
+            libegl1 libgl1 libgles2 libxkbcommon0 libsm6 libice6 libxi6 libxrender1 libxxf86vm1 libxfixes3
           curl -fsSL -o /tmp/blender.tar.xz "https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz"
           mkdir -p /opt/blender
           tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
