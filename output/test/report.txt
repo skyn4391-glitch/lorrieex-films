@@ -1,0 +1,9 @@
+LorrieEX test render — 360x640, 2 sub-frames
+timing: 77.60 s, 2328 frames @ 30 fps
+test frames: 15
+ERROR: Error: Film page did not become ready: Waiting failed: 120000ms exceeded {"text":"Could not build the film: ringLight is not defined"} CONSOLE: JSHandle@error | PAGEERROR: ringLight is not defined
+Object.update (http://127.0.0.1:34253/kit/sets.js:216:7) | CONSOLE: Failed to load resource: the server responded with a status of 404 (Not Found)
+    at openFilmPage (file:///home/runner/work/lorrieex-films/lorrieex-films/renderer/render.mjs:90:11)
+    at async main (file:///home/runner/work/lorrieex-films/lorrieex-films/renderer/render.mjs:118:50)
+--- page errors ---
+elapsed: 120.7 s

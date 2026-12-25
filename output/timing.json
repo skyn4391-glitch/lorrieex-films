@@ -1,0 +1,902 @@
+{
+  "fps": 30,
+  "total": 77.596,
+  "voice": "en-US-ChristopherNeural",
+  "engine": "edge-tts",
+  "range": "-3%",
+  "pitch": "-2Hz",
+  "lines": [
+    {
+      "index": 0,
+      "start": 0.05,
+      "end": 3.674,
+      "speechStart": 0.05,
+      "speechEnd": 3.674,
+      "text": "You see Mai hit every beat without missing.",
+      "station": "studio",
+      "move": "macroPush",
+      "on": "heel",
+      "words": [
+        {
+          "w": "You",
+          "s": 0.09,
+          "e": 0.4022
+        },
+        {
+          "w": "see",
+          "s": 0.4122,
+          "e": 0.7244
+        },
+        {
+          "w": "Mai",
+          "s": 0.7344,
+          "e": 1.0465
+        },
+        {
+          "w": "hit",
+          "s": 1.0565,
+          "e": 1.3687
+        },
+        {
+          "w": "every",
+          "s": 1.3787,
+          "e": 1.852
+        },
+        {
+          "w": "beat",
+          "s": 1.862,
+          "e": 2.2547
+        },
+        {
+          "w": "without",
+          "s": 2.2647,
+          "e": 2.8991
+        },
+        {
+          "w": "missing.",
+          "s": 2.9091,
+          "e": 3.624
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "start": 3.814,
+      "end": 6.31,
+      "speechStart": 3.814,
+      "speechEnd": 6.31,
+      "text": "It looks easy, right?",
+      "station": "studio",
+      "move": "pullBack",
+      "on": "mai",
+      "words": [
+        {
+          "w": "It",
+          "s": 3.854,
+          "e": 4.1735
+        },
+        {
+          "w": "looks",
+          "s": 4.1835,
+          "e": 4.8324
+        },
+        {
+          "w": "easy,",
+          "s": 4.8424,
+          "e": 5.4913
+        },
+        {
+          "w": "right?",
+          "s": 5.5013,
+          "e": 6.26
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 6.45,
+      "end": 9.066,
+      "speechStart": 6.45,
+      "speechEnd": 9.066,
+      "text": "But she doesn't just dance it.",
+      "station": "studio",
+      "move": "slowPush",
+      "on": "mai",
+      "words": [
+        {
+          "w": "But",
+          "s": 6.49,
+          "e": 6.8072
+        },
+        {
+          "w": "she",
+          "s": 6.8172,
+          "e": 7.1345
+        },
+        {
+          "w": "doesn't",
+          "s": 7.1445,
+          "e": 7.7889
+        },
+        {
+          "w": "just",
+          "s": 7.7989,
+          "e": 8.1979
+        },
+        {
+          "w": "dance",
+          "s": 8.2079,
+          "e": 8.6888
+        },
+        {
+          "w": "it.",
+          "s": 8.6988,
+          "e": 9.016
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 9.226,
+      "end": 12.154,
+      "speechStart": 9.226,
+      "speechEnd": 12.154,
+      "text": "She breaks the move into pieces.",
+      "station": "isolation",
+      "move": "flip",
+      "on": "body",
+      "words": [
+        {
+          "w": "She",
+          "s": 9.266,
+          "e": 9.6012
+        },
+        {
+          "w": "breaks",
+          "s": 9.6112,
+          "e": 10.2053
+        },
+        {
+          "w": "the",
+          "s": 10.2153,
+          "e": 10.5505
+        },
+        {
+          "w": "move",
+          "s": 10.5605,
+          "e": 10.9821
+        },
+        {
+          "w": "into",
+          "s": 10.9921,
+          "e": 11.4136
+        },
+        {
+          "w": "pieces.",
+          "s": 11.4236,
+          "e": 12.104
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 12.294,
+      "end": 18.51,
+      "speechStart": 12.294,
+      "speechEnd": 18.51,
+      "text": "Head. Shoulders. Hips. Knees.",
+      "station": "isolation",
+      "move": "orbit",
+      "on": "body",
+      "words": [
+        {
+          "w": "Head.",
+          "s": 12.334,
+          "e": 13.5512
+        },
+        {
+          "w": "Shoulders.",
+          "s": 13.5612,
+          "e": 15.8011
+        },
+        {
+          "w": "Hips.",
+          "s": 15.8111,
+          "e": 17.0283
+        },
+        {
+          "w": "Knees.",
+          "s": 17.0383,
+          "e": 18.46
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 18.65,
+      "end": 23.042,
+      "speechStart": 18.65,
+      "speechEnd": 23.042,
+      "text": "Each part drilled on its own, until it fires on cue.",
+      "station": "isolation",
+      "move": "pushIn",
+      "on": "body",
+      "words": [
+        {
+          "w": "Each",
+          "s": 18.69,
+          "e": 19.0868
+        },
+        {
+          "w": "part",
+          "s": 19.0968,
+          "e": 19.4936
+        },
+        {
+          "w": "drilled",
+          "s": 19.5036,
+          "e": 20.1445
+        },
+        {
+          "w": "on",
+          "s": 20.1545,
+          "e": 20.3885
+        },
+        {
+          "w": "its",
+          "s": 20.3985,
+          "e": 20.714
+        },
+        {
+          "w": "own,",
+          "s": 20.724,
+          "e": 21.1208
+        },
+        {
+          "w": "until",
+          "s": 21.1308,
+          "e": 21.6089
+        },
+        {
+          "w": "it",
+          "s": 21.6189,
+          "e": 21.853
+        },
+        {
+          "w": "fires",
+          "s": 21.863,
+          "e": 22.3411
+        },
+        {
+          "w": "on",
+          "s": 22.3511,
+          "e": 22.5852
+        },
+        {
+          "w": "cue.",
+          "s": 22.5952,
+          "e": 22.992
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 23.202,
+      "end": 25.866,
+      "speechStart": 23.202,
+      "speechEnd": 25.866,
+      "text": "Then she locks it to the count.",
+      "station": "grid",
+      "move": "flip",
+      "on": "grid",
+      "words": [
+        {
+          "w": "Then",
+          "s": 23.242,
+          "e": 23.6357
+        },
+        {
+          "w": "she",
+          "s": 23.6457,
+          "e": 23.9587
+        },
+        {
+          "w": "locks",
+          "s": 23.9688,
+          "e": 24.4432
+        },
+        {
+          "w": "it",
+          "s": 24.4533,
+          "e": 24.6855
+        },
+        {
+          "w": "to",
+          "s": 24.6955,
+          "e": 24.9277
+        },
+        {
+          "w": "the",
+          "s": 24.9378,
+          "e": 25.2508
+        },
+        {
+          "w": "count.",
+          "s": 25.2608,
+          "e": 25.816
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 26.006,
+      "end": 31.214,
+      "speechStart": 26.006,
+      "speechEnd": 31.214,
+      "text": "Eight counts. Half-time. Double-time.",
+      "station": "grid",
+      "move": "topDown",
+      "on": "grid",
+      "words": [
+        {
+          "w": "Eight",
+          "s": 26.046,
+          "e": 26.8457
+        },
+        {
+          "w": "counts.",
+          "s": 26.8557,
+          "e": 27.9253
+        },
+        {
+          "w": "Half-time.",
+          "s": 27.9353,
+          "e": 29.4097
+        },
+        {
+          "w": "Double-time.",
+          "s": 29.4197,
+          "e": 31.164
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 31.374,
+      "end": 35.238,
+      "speechStart": 31.374,
+      "speechEnd": 35.238,
+      "text": "Her face stays soft while her core does the work.",
+      "station": "studio",
+      "move": "flip",
+      "on": "mai_core",
+      "words": [
+        {
+          "w": "Her",
+          "s": 31.414,
+          "e": 31.7067
+        },
+        {
+          "w": "face",
+          "s": 31.7167,
+          "e": 32.0851
+        },
+        {
+          "w": "stays",
+          "s": 32.0951,
+          "e": 32.5392
+        },
+        {
+          "w": "soft",
+          "s": 32.5492,
+          "e": 32.9176
+        },
+        {
+          "w": "while",
+          "s": 32.9276,
+          "e": 33.3717
+        },
+        {
+          "w": "her",
+          "s": 33.3817,
+          "e": 33.6744
+        },
+        {
+          "w": "core",
+          "s": 33.6844,
+          "e": 34.0528
+        },
+        {
+          "w": "does",
+          "s": 34.0628,
+          "e": 34.4312
+        },
+        {
+          "w": "the",
+          "s": 34.4412,
+          "e": 34.7339
+        },
+        {
+          "w": "work.",
+          "s": 34.7439,
+          "e": 35.188
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 35.378,
+      "end": 37.848,
+      "speechStart": 35.378,
+      "speechEnd": 37.298,
+      "text": "That's the trick.",
+      "station": "studio",
+      "move": "whip",
+      "on": "lorrie",
+      "words": [
+        {
+          "w": "That's",
+          "s": 35.418,
+          "e": 36.1236
+        },
+        {
+          "w": "the",
+          "s": 36.1336,
+          "e": 36.5324
+        },
+        {
+          "w": "trick.",
+          "s": 36.5424,
+          "e": 37.248
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 37.988,
+      "end": 41.204,
+      "speechStart": 37.988,
+      "speechEnd": 41.204,
+      "text": "The hard part hides in the practice room.",
+      "station": "studio",
+      "move": "pullBack",
+      "on": "studio_wide",
+      "words": [
+        {
+          "w": "The",
+          "s": 38.028,
+          "e": 38.3167
+        },
+        {
+          "w": "hard",
+          "s": 38.3267,
+          "e": 38.69
+        },
+        {
+          "w": "part",
+          "s": 38.7,
+          "e": 39.0633
+        },
+        {
+          "w": "hides",
+          "s": 39.0733,
+          "e": 39.5113
+        },
+        {
+          "w": "in",
+          "s": 39.5213,
+          "e": 39.7353
+        },
+        {
+          "w": "the",
+          "s": 39.7453,
+          "e": 40.034
+        },
+        {
+          "w": "practice",
+          "s": 40.044,
+          "e": 40.706
+        },
+        {
+          "w": "room.",
+          "s": 40.716,
+          "e": 41.154
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 41.344,
+      "end": 47.416,
+      "speechStart": 41.344,
+      "speechEnd": 47.416,
+      "text": "Record it. Rewind it. Fix the angle of one wrist.",
+      "station": "studio",
+      "move": "pushIn",
+      "on": "phone",
+      "words": [
+        {
+          "w": "Record",
+          "s": 41.384,
+          "e": 42.2129
+        },
+        {
+          "w": "it.",
+          "s": 42.2229,
+          "e": 42.6922
+        },
+        {
+          "w": "Rewind",
+          "s": 42.7022,
+          "e": 43.5311
+        },
+        {
+          "w": "it.",
+          "s": 43.5411,
+          "e": 44.0105
+        },
+        {
+          "w": "Fix",
+          "s": 44.0205,
+          "e": 44.4898
+        },
+        {
+          "w": "the",
+          "s": 44.4998,
+          "e": 44.9692
+        },
+        {
+          "w": "angle",
+          "s": 44.9792,
+          "e": 45.6882
+        },
+        {
+          "w": "of",
+          "s": 45.6982,
+          "e": 46.0478
+        },
+        {
+          "w": "one",
+          "s": 46.0578,
+          "e": 46.5271
+        },
+        {
+          "w": "wrist.",
+          "s": 46.5371,
+          "e": 47.366
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 47.556,
+      "end": 50.196,
+      "speechStart": 47.556,
+      "speechEnd": 50.196,
+      "text": "Then run the whole thing again.",
+      "station": "studio",
+      "move": "orbit",
+      "on": "mai",
+      "words": [
+        {
+          "w": "Then",
+          "s": 47.596,
+          "e": 47.986
+        },
+        {
+          "w": "run",
+          "s": 47.996,
+          "e": 48.306
+        },
+        {
+          "w": "the",
+          "s": 48.316,
+          "e": 48.626
+        },
+        {
+          "w": "whole",
+          "s": 48.636,
+          "e": 49.106
+        },
+        {
+          "w": "thing",
+          "s": 49.116,
+          "e": 49.586
+        },
+        {
+          "w": "again.",
+          "s": 49.596,
+          "e": 50.146
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 50.336,
+      "end": 52.208,
+      "speechStart": 50.336,
+      "speechEnd": 52.208,
+      "text": "And again.",
+      "station": "studio",
+      "move": "slowPush",
+      "on": "rep_stack",
+      "words": [
+        {
+          "w": "And",
+          "s": 50.376,
+          "e": 51.0176
+        },
+        {
+          "w": "again.",
+          "s": 51.0276,
+          "e": 52.158
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 52.348,
+      "end": 58.876,
+      "speechStart": 52.348,
+      "speechEnd": 58.876,
+      "text": "ILLIT. KATSEYE. IVE. NewJeans.",
+      "station": "studio",
+      "move": "whip",
+      "on": "cover_wall",
+      "words": [
+        {
+          "w": "ILLIT.",
+          "s": 52.388,
+          "e": 53.834
+        },
+        {
+          "w": "KATSEYE.",
+          "s": 53.844,
+          "e": 55.706
+        },
+        {
+          "w": "IVE.",
+          "s": 55.716,
+          "e": 56.746
+        },
+        {
+          "w": "NewJeans.",
+          "s": 56.756,
+          "e": 58.826
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 59.016,
+      "end": 62.16,
+      "speechStart": 59.016,
+      "speechEnd": 62.16,
+      "text": "Every cover hides the same routine.",
+      "station": "studio",
+      "move": "pullBack",
+      "on": "trio",
+      "words": [
+        {
+          "w": "Every",
+          "s": 59.056,
+          "e": 59.5567
+        },
+        {
+          "w": "cover",
+          "s": 59.5667,
+          "e": 60.0673
+        },
+        {
+          "w": "hides",
+          "s": 60.0773,
+          "e": 60.578
+        },
+        {
+          "w": "the",
+          "s": 60.588,
+          "e": 60.9184
+        },
+        {
+          "w": "same",
+          "s": 60.9284,
+          "e": 61.344
+        },
+        {
+          "w": "routine.",
+          "s": 61.354,
+          "e": 62.11
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "start": 62.34,
+      "end": 66.66,
+      "speechStart": 62.34,
+      "speechEnd": 66.66,
+      "text": "By the time the camera rolls, the move is muscle memory.",
+      "station": "stage",
+      "move": "flip",
+      "on": "mai_stage",
+      "words": [
+        {
+          "w": "By",
+          "s": 62.38,
+          "e": 62.5932
+        },
+        {
+          "w": "the",
+          "s": 62.6032,
+          "e": 62.8907
+        },
+        {
+          "w": "time",
+          "s": 62.9007,
+          "e": 63.2626
+        },
+        {
+          "w": "the",
+          "s": 63.2726,
+          "e": 63.5602
+        },
+        {
+          "w": "camera",
+          "s": 63.5702,
+          "e": 64.0809
+        },
+        {
+          "w": "rolls,",
+          "s": 64.0909,
+          "e": 64.6016
+        },
+        {
+          "w": "the",
+          "s": 64.6116,
+          "e": 64.8991
+        },
+        {
+          "w": "move",
+          "s": 64.9091,
+          "e": 65.2711
+        },
+        {
+          "w": "is",
+          "s": 65.2811,
+          "e": 65.4942
+        },
+        {
+          "w": "muscle",
+          "s": 65.5042,
+          "e": 66.0149
+        },
+        {
+          "w": "memory.",
+          "s": 66.0249,
+          "e": 66.61
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "start": 66.8,
+      "end": 70.232,
+      "speechStart": 66.8,
+      "speechEnd": 70.232,
+      "text": "So when Mai smiles and makes it look easy...",
+      "station": "stage",
+      "move": "orbit",
+      "on": "mai_stage",
+      "words": [
+        {
+          "w": "So",
+          "s": 66.84,
+          "e": 67.0535
+        },
+        {
+          "w": "when",
+          "s": 67.0635,
+          "e": 67.4259
+        },
+        {
+          "w": "Mai",
+          "s": 67.4359,
+          "e": 67.7239
+        },
+        {
+          "w": "smiles",
+          "s": 67.7339,
+          "e": 68.2453
+        },
+        {
+          "w": "and",
+          "s": 68.2553,
+          "e": 68.5432
+        },
+        {
+          "w": "makes",
+          "s": 68.5532,
+          "e": 68.9902
+        },
+        {
+          "w": "it",
+          "s": 69.0002,
+          "e": 69.2136
+        },
+        {
+          "w": "look",
+          "s": 69.2236,
+          "e": 69.5861
+        },
+        {
+          "w": "easy...",
+          "s": 69.5961,
+          "e": 70.182
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "start": 70.392,
+      "end": 76.796,
+      "speechStart": 70.392,
+      "speechEnd": 75.096,
+      "text": "The effort was always there. You just can't see it.",
+      "station": "stage",
+      "move": "pullBack",
+      "on": "stage_wide",
+      "words": [
+        {
+          "w": "The",
+          "s": 70.432,
+          "e": 70.7777
+        },
+        {
+          "w": "effort",
+          "s": 70.7877,
+          "e": 71.4002
+        },
+        {
+          "w": "was",
+          "s": 71.4102,
+          "e": 71.7558
+        },
+        {
+          "w": "always",
+          "s": 71.7658,
+          "e": 72.3783
+        },
+        {
+          "w": "there.",
+          "s": 72.3883,
+          "e": 73.0008
+        },
+        {
+          "w": "You",
+          "s": 73.0108,
+          "e": 73.3565
+        },
+        {
+          "w": "just",
+          "s": 73.3665,
+          "e": 73.8011
+        },
+        {
+          "w": "can't",
+          "s": 73.8111,
+          "e": 74.3346
+        },
+        {
+          "w": "see",
+          "s": 74.3446,
+          "e": 74.6903
+        },
+        {
+          "w": "it.",
+          "s": 74.7003,
+          "e": 75.046
+        }
+      ]
+    }
+  ]
+}

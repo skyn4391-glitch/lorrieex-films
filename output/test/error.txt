@@ -1,0 +1,48 @@
+TTS_STATUS=0 RENDER_STATUS=1
+--- tts.log ---
+[tts] 01/19 You see My Lin-hee hit every beat without missing.
+[tts] 02/19 It looks easy, right?
+[tts] 03/19 But she doesn't just dance it.
+[tts] 04/19 She breaks the move into pieces.
+[tts] 05/19 Head. Shoulders. Hips. Knees.
+[tts] 06/19 Each part drilled on its own, until it fires on cue.
+[tts] 07/19 Then she locks it to the count.
+[tts] 08/19 Eight counts. Half-time. Double-time.
+[tts] 09/19 Her face stays soft while her core does the work.
+[tts] 10/19 That's the trick.
+[tts] 11/19 The hard part hides in the practice room.
+[tts] 12/19 Record it. Rewind it. Fix the angle of one wrist.
+[tts] 13/19 Then run the whole thing again.
+[tts] 14/19 And again.
+[tts] 15/19 Ill it. Cat eye. Eye vee. New jeans.
+[tts] 16/19 Every cover hides the same routine.
+[tts] 17/19 By the time the camera rolls, the move is muscle memory.
+[tts] 18/19 So when My smiles and makes it look easy...
+[tts] 19/19 The effort was always there. You just can't see it.
+/home/runner/work/lorrieex-films/lorrieex-films/tts.py:156: RuntimeWarning: invalid value encountered in power
+  env = np.sin(np.pi * u) ** 1.3 * np.exp(-u * 1.4)
+/home/runner/work/lorrieex-films/lorrieex-films/tts.py:192: RuntimeWarning: invalid value encountered in power
+  env = np.sin(np.pi * u) ** 1.4 * np.exp(-u * 1.2)
+/home/runner/work/lorrieex-films/lorrieex-films/tts.py:351: RuntimeWarning: invalid value encountered in cast
+  mix16 = (np.clip(mix, -1.0, 1.0) * 32767.0).astype(np.int16)
+LorrieEX narration report
+engine: edge-tts  voice: en-US-ChristopherNeural  rate: -3%  pitch: -2Hz
+lines: 19
+total duration: 77.60 s  (2328 frames @ 30 fps)
+loudness target: -14 LUFS, true peak under -1.5 dB
+
+[tts] wrote output/timing.json, output/narration.wav, output/preview-audio.m4a
+--- render.log ---
+LorrieEX test render — 360x640, 2 sub-frames
+timing: 77.60 s, 2328 frames @ 30 fps
+test frames: 15
+ERROR: Error: Film page did not become ready: Waiting failed: 120000ms exceeded {"text":"Could not build the film: ringLight is not defined"} CONSOLE: JSHandle@error | PAGEERROR: ringLight is not defined
+Object.update (http://127.0.0.1:34253/kit/sets.js:216:7) | CONSOLE: Failed to load resource: the server responded with a status of 404 (Not Found)
+    at openFilmPage (file:///home/runner/work/lorrieex-films/lorrieex-films/renderer/render.mjs:90:11)
+    at async main (file:///home/runner/work/lorrieex-films/lorrieex-films/renderer/render.mjs:118:50)
+--- page errors ---
+elapsed: 120.7 s
+Error: Film page did not become ready: Waiting failed: 120000ms exceeded {"text":"Could not build the film: ringLight is not defined"} CONSOLE: JSHandle@error | PAGEERROR: ringLight is not defined
+Object.update (http://127.0.0.1:34253/kit/sets.js:216:7) | CONSOLE: Failed to load resource: the server responded with a status of 404 (Not Found)
+    at openFilmPage (file:///home/runner/work/lorrieex-films/lorrieex-films/renderer/render.mjs:90:11)
+    at async main (file:///home/runner/work/lorrieex-films/lorrieex-films/renderer/render.mjs:118:50)
