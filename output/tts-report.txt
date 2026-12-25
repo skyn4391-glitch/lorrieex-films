@@ -4,7 +4,7 @@ lines: 19
 total duration: 60.55 s  (1816 frames @ 30 fps)
 loudness target: -14 LUFS, true peak under -1.5 dB
 
-0x55636aea30c0] Guessed Channel Layout: stereo
+0x564f22f390c0] Guessed Channel Layout: stereo
 Input #0, wav, from '/home/runner/work/lorrieex-films/lorrieex-films/output/_premix.wav':
   Duration: 00:01:00.55, bitrate: 1536 kb/s
   Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s
@@ -17,5 +17,5 @@ Output #0, wav, to '/home/runner/work/lorrieex-films/lorrieex-films/output/narra
   Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s
     Metadata:
       encoder         : Lavc63.1.102 pcm_s16le
-[out#0/wav @ 0x55636af3cb00] video:0KiB audio:11353KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000671%
-size=   11353KiB time=00:01:00.60 bitrate=1534.7kbits/s speed=41.4x elapsed=0:00:01.46
+[out#0/wav @ 0x564f22fd2b00] video:0KiB audio:11353KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000671%
+size=   11353KiB time=00:01:00.60 bitrate=1534.7kbits/s speed=52.4x elapsed=0:00:01.15

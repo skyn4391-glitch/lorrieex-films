@@ -2,23 +2,23 @@ LorrieEX test render — 360x640, 2 sub-frames
 timing: 60.55 s, 1817 frames @ 30 fps
 test frames: 15
 engine info: {"totalFrames":1817,"fps":30,"width":360,"height":640,"duration":60.55,"subframes":2}
-test 00: t=1.46s f=44 -> output/test/frames/test_00.png
-test 01: t=4.67s f=140 -> output/test/frames/test_01.png
-test 02: t=9.65s f=290 -> output/test/frames/test_02.png
-test 03: t=12.30s f=369 -> output/test/frames/test_03.png
-test 04: t=16.48s f=494 -> output/test/frames/test_04.png
-test 05: t=19.52s f=586 -> output/test/frames/test_05.png
-test 06: t=22.54s f=676 -> output/test/frames/test_06.png
-test 07: t=26.08s f=783 -> output/test/frames/test_07.png
-test 08: t=28.84s f=865 -> output/test/frames/test_08.png
-test 09: t=35.81s f=1074 -> output/test/frames/test_09.png
-test 10: t=40.89s f=1227 -> output/test/frames/test_10.png
-test 11: t=43.25s f=1298 -> output/test/frames/test_11.png
-test 12: t=47.26s f=1418 -> output/test/frames/test_12.png
-test 13: t=50.14s f=1504 -> output/test/frames/test_13.png
-test 14: t=59.63s f=1789 -> output/test/frames/test_14.png
+test 00: t=1.78s f=53 -> output/test/frames/test_00.png
+test 01: t=5.39s f=162 -> output/test/frames/test_01.png
+test 02: t=9.85s f=296 -> output/test/frames/test_02.png
+test 03: t=12.53s f=376 -> output/test/frames/test_03.png
+test 04: t=17.55s f=526 -> output/test/frames/test_04.png
+test 05: t=20.28s f=608 -> output/test/frames/test_05.png
+test 06: t=22.96s f=689 -> output/test/frames/test_06.png
+test 07: t=27.03s f=811 -> output/test/frames/test_07.png
+test 08: t=29.25s f=878 -> output/test/frames/test_08.png
+test 09: t=36.52s f=1096 -> output/test/frames/test_09.png
+test 10: t=40.98s f=1229 -> output/test/frames/test_10.png
+test 11: t=43.42s f=1303 -> output/test/frames/test_11.png
+test 12: t=47.50s f=1425 -> output/test/frames/test_12.png
+test 13: t=50.82s f=1524 -> output/test/frames/test_13.png
+test 14: t=59.89s f=1797 -> output/test/frames/test_14.png
 contact sheet: output/test/contact-sheet.jpg
 hero: output/test/hero.jpg @ t=47.31s
 page errors:
 CONSOLE: Failed to load resource: the server responded with a status of 404 (Not Found)
-elapsed: 50.6 s
+elapsed: 30.8 s
