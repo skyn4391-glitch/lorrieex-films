@@ -111,10 +111,10 @@ jobs:
       - name: Place timing for the renderer
         run: |
           mkdir -p output
-          cp prep/output/timing.json output/timing.json
-          cp prep/output/narration.wav output/narration.wav
-          cp prep/output/preview-audio.m4a output/preview-audio.m4a
-          cp prep/output/tts-report.txt output/tts-report.txt
+          cp prep/timing.json output/timing.json
+          cp prep/narration.wav output/narration.wav
+          cp prep/preview-audio.m4a output/preview-audio.m4a
+          cp prep/tts-report.txt output/tts-report.txt
 
       - name: Render chunk ${{ matrix.chunk.index }}
         run: |
@@ -177,10 +177,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p output output/stills
-          cp prep/output/timing.json output/timing.json
-          cp prep/output/narration.wav output/narration.wav
-          cp prep/output/preview-audio.m4a output/preview-audio.m4a
-          cp prep/output/tts-report.txt output/tts-report.txt
+          cp prep/timing.json output/timing.json
+          cp prep/narration.wav output/narration.wav
+          cp prep/preview-audio.m4a output/preview-audio.m4a
+          cp prep/tts-report.txt output/tts-report.txt
           TOTAL=$(python3 -c "import json;t=json.load(open('output/timing.json'));print(max(1,round(t['total']*t.get('fps',30))))")
           COUNT=$(ls frames_all/frame_*.png | wc -l)
           echo "Expected $TOTAL frames, downloaded $COUNT"
