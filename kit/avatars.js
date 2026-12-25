@@ -571,18 +571,18 @@ export function createLorrieOverlay(actor) {
 
   // sheer black stockings over the bare legs (cut shorts show the tops)
   const stockingMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#17131b'),
+    color: new THREE.Color('#0d0b11'),
     roughness: 0.38,
     metalness: 0.0,
     transparent: true,
-    opacity: 0.42,
+    opacity: 0.62,
     side: THREE.DoubleSide,
     depthWrite: false,
     envMapIntensity: 0.55,
   });
   stockingMat.fog = false;
-  const stockingGeoThigh = new THREE.CylinderGeometry(0.080, 0.058, 1, 14, 1, true);
-  const stockingGeoShin = new THREE.CylinderGeometry(0.059, 0.039, 1, 14, 1, true);
+  const stockingGeoThigh = new THREE.CylinderGeometry(0.058, 0.082, 1, 14, 1, true);
+  const stockingGeoShin = new THREE.CylinderGeometry(0.039, 0.060, 1, 14, 1, true);
   const stockings = [];
   for (let i = 0; i < 4; i++) {
     const m = new THREE.Mesh(i % 2 === 0 ? stockingGeoThigh : stockingGeoShin, stockingMat);
@@ -597,14 +597,14 @@ export function createLorrieOverlay(actor) {
   // original outfit is long trousers), so bare legs are built on the leg
   // bones under the sheer stockings.
   const skinMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#c69472'),
-    roughness: 0.52,
+    color: new THREE.Color('#d8b29a'),
+    roughness: 0.5,
     metalness: 0.0,
-    envMapIntensity: 0.55,
+    envMapIntensity: 0.5,
   });
   skinMat.fog = false;
-  const skinThighGeo = new THREE.CylinderGeometry(0.076, 0.052, 1, 16, 1, true);
-  const skinShinGeo = new THREE.CylinderGeometry(0.052, 0.035, 1, 16, 1, true);
+  const skinThighGeo = new THREE.CylinderGeometry(0.052, 0.077, 1, 16, 1, true);
+  const skinShinGeo = new THREE.CylinderGeometry(0.035, 0.053, 1, 16, 1, true);
   const skins = [];
   for (let i = 0; i < 4; i++) {
     const m = new THREE.Mesh(i % 2 === 0 ? skinThighGeo : skinShinGeo, skinMat);
@@ -615,7 +615,7 @@ export function createLorrieOverlay(actor) {
   }
   const knees = [];
   for (let i = 0; i < 2; i++) {
-    const k = new THREE.Mesh(new THREE.SphereGeometry(0.052, 16, 12), skinMat);
+    const k = new THREE.Mesh(new THREE.SphereGeometry(0.054, 16, 12), skinMat);
     k.castShadow = true;
     group.add(k);
     knees.push(k);
@@ -695,10 +695,10 @@ export function updateLorrieOverlay(actor) {
     const tlen = Math.max(0.05, _dir.length());
     _dir.normalize();
     _segA.copy(_lh).addScaledVector(_dir, tlen * 0.40);
-    _segB.copy(_lh).addScaledVector(_dir, tlen * 1.03);
+    _segB.copy(_lh).addScaledVector(_dir, tlen * 1.05);
     placeStrap(L.skTh, _segA, _segB);
     _segA.copy(_lh).addScaledVector(_dir, tlen * 0.39);
-    _segB.copy(_lh).addScaledVector(_dir, tlen * 1.04);
+    _segB.copy(_lh).addScaledVector(_dir, tlen * 1.06);
     placeStrap(L.th, _segA, _segB);
     L.knee.position.copy(_lk);
 
@@ -706,7 +706,7 @@ export function updateLorrieOverlay(actor) {
     _dir.copy(_lf2).sub(_lk);
     const slen = Math.max(0.05, _dir.length());
     _dir.normalize();
-    _segA.copy(_lk);
+    _segA.copy(_lk).addScaledVector(_dir, -slen * 0.04);
     _segB.copy(_lk).addScaledVector(_dir, slen * 0.98);
     placeStrap(L.skSh, _segA, _segB);
     _segB.copy(_lk).addScaledVector(_dir, slen * 0.93);
