@@ -2,6 +2,7 @@ name: Render final film
 
 # Full cloud render: prepare -> parallel 150-frame chunks -> ffmpeg encode + release.
 # Triggered automatically by a commit whose message contains [final], or manually.
+# Output: output/lorrieex-mai-linhi-short.mp4 + poster + stills + report.
 
 on:
   push:
