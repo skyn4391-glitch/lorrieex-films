@@ -227,6 +227,9 @@ def _outfit_parts(spec, mats):
         for sx in (-1, 1):
             top_parts.append(add_sphere(f"cup_{sx}", sk(spec, sx * 0.090, -0.084, 1.276),
                                         (0.084 * S, 0.090 * S * (bust / 1.32), 0.082 * S * (bust / 1.32)), top_main))
+        # satin bridge joining the cups into a bustier (sweetheart neckline)
+        top_parts.append(add_sphere("cup_bridge", sk(spec, 0, -0.074, 1.238),
+                                    (0.118 * S, 0.062 * S, 0.048 * S), top_main))
         # fitted waist corset (black satin)
         top_parts.append(add_sphere("corset_mid", sk(spec, 0, 0.0, 1.10), (0.121 * S, 0.094 * S, 0.125 * S), mats["top_trim"]))
         top_parts.append(add_sphere("corset_low", sk(spec, 0, 0.0, 1.025), (0.138 * S, 0.104 * S, 0.070 * S), mats["top_trim"]))
@@ -394,8 +397,6 @@ def _outfit_parts(spec, mats):
             shoes.append(add_sphere(f"heel_counter_{side}", sk(spec, cx, 0.020, 0.080), (0.032 * S, 0.038 * S, 0.042 * S), mats["shoe_main"]))
             shoes.append(add_cone(f"heel_spike_{side}", sk(spec, cx, 0.022, 0.038), 0.0035 * S, 0.011 * S, 0.074 * S, mats["shoe_main"], vertices=12))
             shoes.append(add_sphere(f"heel_tip_{side}", sk(spec, cx, 0.022, 0.003), (0.006 * S, 0.006 * S, 0.004 * S), mats["shoe_trim"], 10, 8))
-            shoes.append(add_torus(f"heel_strap_{side}", sk(spec, cx, 0.004, 0.118), 0.040 * S, 0.005 * S, mats["shoe_main"], seg=24, ring=8))
-            shoes.append(add_sphere(f"heel_buckle_{side}", sk(spec, cx + sx * 0.039, 0.004, 0.118), (0.008 * S, 0.008 * S, 0.008 * S), mats["shoe_accent"], 10, 8))
         else:
             cy = -0.065
             shoes.append(add_cube(f"shoe_sole_{side}", sk(spec, cx, cy - 0.020, 0.016), (0.104 * S, 0.292 * S, 0.032 * S),
@@ -463,8 +464,8 @@ def _build_hair_and_face(spec, mats):
 
     # single scalp cap (shared base); hair is pulled back/side-parted per style
     if style != "bob":
-        cap = add_sphere("hair_cap", sk(spec, 0, 0.018, 1.652),
-                         (0.096 * S, 0.101 * S, 0.106 * S), hair, 32, 18)
+        cap = add_sphere("hair_cap", sk(spec, 0, 0.014, 1.648),
+                         (0.099 * S, 0.104 * S, 0.109 * S), hair, 32, 18)
         objs.append(cap)
 
     def strand(name, pts, r, m=None, res=3):
@@ -475,17 +476,6 @@ def _build_hair_and_face(spec, mats):
         tie = Vector(sk(spec, 0, 0.100, 1.680))
         objs.append(add_torus("hair_tie", tie, 0.034 * S, 0.011 * S, mats["top_accent"],
                               rot=(math.radians(70), 0, 0)))
-        # subtle centre part and swept surface strands
-        for k in range(5):
-            xk = (-0.045 + 0.090 * k / 4.0)
-            pts = []
-            for i in range(5):
-                u = i / 4.0
-                ang = math.radians(-28 + 92 * u)
-                yy = 0.018 + 0.103 * math.sin(ang)
-                zz = 1.652 + 0.108 * math.cos(ang) * math.cos((xk / 0.09) * 1.05)
-                pts.append(sk(spec, xk * (1.0 - 0.35 * u), yy, zz + 0.003))
-            strand(f"scalp_strand_{k}", pts, 0.0032, hair if k % 3 else hi)
         # ponytail: layered strands flowing from the tie
         for k in range(28):
             ang = k / 28.0 * math.pi * 2
@@ -508,11 +498,6 @@ def _build_hair_and_face(spec, mats):
                               0.108 + 0.060 * math.sin(u * math.pi * 0.9) + 0.150 * u,
                               1.670 - u * 0.54))
             strand(f"pony_core_{k}", pts, 0.023, hair, res=4)
-        # delicate sideburn wisps
-        for side in (1, -1):
-            strand(f"temple_{side}", [sk(spec, side * 0.086, -0.052, 1.660),
-                                      sk(spec, side * 0.088, -0.050, 1.615),
-                                      sk(spec, side * 0.084, -0.036, 1.575)], 0.0052, hair)
     elif style == "long_straight":
         # sleek long dark hair with curtain bangs
         objs.append(add_sphere("hair_back", sk(spec, 0, 0.105, 1.385),

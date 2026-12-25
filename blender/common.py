@@ -460,6 +460,99 @@ def reset_pose(arm):
         pb.scale = (1, 1, 1)
 
 
+def foot_rest(arm, side):
+    return arm.data.bones[f"foot.{side}"].head_local.copy()
+
+
+def leg_rest(arm, side):
+    th = arm.data.bones[f"thigh.{side}"]
+    sh = arm.data.bones[f"shin.{side}"]
+    return th.length, sh.length
+
+
+def solve_leg_ik(arm, side, ankle_target, yaw_deg=0.0, knee_out=0.35):
+    """Two-bone IK in armature space; sole stays flat like the rest pose."""
+    pb_th = arm.pose.bones[f"thigh.{side}"]
+    pb_sh = arm.pose.bones[f"shin.{side}"]
+    pb_ft = arm.pose.bones[f"foot.{side}"]
+    bpy.context.view_layer.update()
+    hip = pb_th.head.copy()
+    target = Vector(ankle_target)
+    l1 = pb_th.bone.length
+    l2 = pb_sh.bone.length
+    d = target - hip
+    dist = d.length
+    if dist < 1e-4:
+        return
+    dist = max(abs(l1 - l2) + 0.006, min(l1 + l2 - 0.006, dist))
+    dn = d.normalized()
+    a = (l1 * l1 - l2 * l2 + dist * dist) / (2.0 * dist)
+    h = math.sqrt(max(0.0, l1 * l1 - a * a))
+    sgn = 1.0 if side == "L" else -1.0
+    pole = Vector((sgn * knee_out, -1.0, 0.02))
+    pole = pole - dn * pole.dot(dn)
+    if pole.length < 1e-4:
+        pole = Vector((0, -1, 0))
+    pole.normalize()
+    knee = hip + dn * a + pole * h
+    # thigh matrix: bone Y along hip -> knee
+    y1 = (knee - hip).normalized()
+    q1 = y1.to_track_quat('Y', 'Z')
+    m1 = q1.to_matrix().to_4x4()
+    m1.translation = hip
+    pb_th.matrix = m1
+    bpy.context.view_layer.update()
+    knee_actual = pb_sh.head.copy()
+    y2 = (target - knee_actual).normalized()
+    q2 = y2.to_track_quat('Y', 'Z')
+    m2 = q2.to_matrix().to_4x4()
+    m2.translation = knee_actual
+    pb_sh.matrix = m2
+    bpy.context.view_layer.update()
+    # flat foot with yaw
+    rest_rot = pb_ft.bone.matrix_local.to_3x3()
+    Rz = Matrix.Rotation(math.radians(yaw_deg), 3, 'Z')
+    m3 = (Rz @ rest_rot).to_4x4()
+    m3.translation = pb_ft.head.copy()
+    pb_ft.matrix = m3
+    bpy.context.view_layer.update()
+
+
+def apply_pose(arm, pose):
+    """Apply an animation pose dict (degrees in armature axes, foot offsets in metres)."""
+    reset_pose(arm)
+    rot_keys = ("hips", "spine", "chest", "neck", "head",
+                "shoulder_L", "shoulder_R", "upperarm_L", "upperarm_R",
+                "forearm_L", "forearm_R", "hand_L", "hand_R",
+                "thigh_L", "thigh_R", "shin_L", "shin_R")
+    bone_map = {
+        "hips": "hips", "spine": "spine", "chest": "chest", "neck": "neck", "head": "head",
+        "shoulder_L": "shoulder.L", "shoulder_R": "shoulder.R",
+        "upperarm_L": "upperarm.L", "upperarm_R": "upperarm.R",
+        "forearm_L": "forearm.L", "forearm_R": "forearm.R",
+        "hand_L": "hand.L", "hand_R": "hand.R",
+        "thigh_L": "thigh.L", "thigh_R": "thigh.R",
+        "shin_L": "shin.L", "shin_R": "shin.R",
+    }
+    for key in rot_keys:
+        if key in pose:
+            pb = arm.pose.bones.get(bone_map[key])
+            if pb is not None:
+                pb.rotation_quaternion = world_rot_quat(pb, *pose[key])
+    if "hips_off" in pose:
+        pb = arm.pose.bones.get("hips")
+        rest = pb.bone.matrix_local.to_3x3()
+        pb.location = rest.inverted() @ Vector(pose["hips_off"])
+    bpy.context.view_layer.update()
+    feet = pose.get("feet") or {}
+    for side in ("L", "R"):
+        off = feet.get(side) or (0.0, 0.0, 0.0, 0.0)
+        rest = foot_rest(arm, side)
+        tgt = Vector((rest.x + off[0], rest.y + off[1], rest.z + off[2]))
+        solve_leg_ik(arm, side, tgt, yaw_deg=off[3] if len(off) > 3 else 0.0)
+    bpy.context.view_layer.update()
+
+
 # ----------------------------------------------------------------------------
 # lighting / camera / render
 # ----------------------------------------------------------------------------
