@@ -104,7 +104,7 @@ def build_studio():
     wall_dark = make_mat("Studio_Wall_Dark", hex_rgb("#232a2d")[:3], rough=0.72, cloth=True, bump_strength=0.05)
     wall_trim = make_mat("Studio_Wall_Trim", hex_rgb("#14181b")[:3], rough=0.48, metal=0.15)
     ceil_mat = flat_mat("Studio_Ceiling", (0.022, 0.024, 0.028), rough=0.85)
-    mirror_mat = make_mat("Studio_Mirror", (0.48, 0.55, 0.60), rough=0.10, metal=0.9, spec=0.7)
+    mirror_mat = make_mat("Studio_Mirror", (0.12, 0.16, 0.19), rough=0.16, metal=0.75, spec=0.6)
     mirror_frame = make_mat("Studio_MirrorFrame", hex_rgb("#171c20")[:3], rough=0.3, metal=0.7)
     window_light = flat_mat("Studio_Daylight", hex_rgb("#fff0d8")[:3], rough=0.3,
                             emission=hex_rgb("#ffe9ce")[:3], strength=3.2)
@@ -333,10 +333,10 @@ def build_studio():
     track.parent = root
 
     # studio lighting (motivated, warm key + cool fill + warm rim)
-    key = add_area_light("LIGHT_Studio_Key", (-2.4, -2.6, 3.15), (0, 0, 1.15), 420, color=(1.0, 0.86, 0.72), size=2.6)
-    fill = add_area_light("LIGHT_Studio_Fill", (3.4, -2.0, 2.2), (0, 0, 1.1), 120, color=(0.72, 0.86, 1.0), size=3.2)
-    rim = add_area_light("LIGHT_Studio_Rim", (0.6, 2.2, 2.9), (0, 0, 1.35), 220, color=(1.0, 0.78, 0.58), size=2.0)
-    bounce = add_area_light("LIGHT_Studio_WindowFill", (-4.1, 0.3, 2.0), (0, 0, 1.1), 190, color=(1.0, 0.92, 0.82), size=1.6)
+    key = add_area_light("LIGHT_Studio_Key", (-2.4, -2.6, 3.15), (0, 0, 1.15), 330, color=(1.0, 0.86, 0.72), size=2.6)
+    fill = add_area_light("LIGHT_Studio_Fill", (3.4, -2.0, 2.2), (0, 0, 1.1), 95, color=(0.72, 0.86, 1.0), size=3.2)
+    rim = add_area_light("LIGHT_Studio_Rim", (0.6, 2.2, 2.9), (0, 0, 1.35), 190, color=(1.0, 0.78, 0.58), size=2.0)
+    bounce = add_area_light("LIGHT_Studio_WindowFill", (-4.1, 0.3, 2.0), (0, 0, 1.1), 150, color=(1.0, 0.92, 0.82), size=1.6)
     for l in (key, fill, rim, bounce):
         l.parent = root
 
