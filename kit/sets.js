@@ -172,8 +172,8 @@ export function buildStudio() {
   group.add(bottle2);
 
   const tripod = makeTripod(1.22);
-  tripod.position.set(0.94, 0, 1.20);
-  tripod.rotation.y = -0.15;
+  tripod.position.set(1.38, 0, 0.86);
+  tripod.rotation.y = -0.45;
   noFog(tripod);
   group.add(tripod);
   const phone = tripod.userData.phone;

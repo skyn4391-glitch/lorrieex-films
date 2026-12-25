@@ -539,7 +539,7 @@ export function createLorrieOverlay(actor) {
   const crimson = std('#a31731', 0.24, 0.25);
   crimson.emissive = new THREE.Color('#31040b');
   crimson.emissiveIntensity = 0.35;
-  const redSole = std('#c91c2d', 0.35, 0.0);
+  const redSole = std('#b01824', 0.35, 0.0);
   const metal = std('#ffd36b', 0.18, 1.0);
   for (const m of [black, crimson, redSole, metal]) { if ('fog' in m) m.fog = false; }
 
@@ -565,18 +565,18 @@ export function createLorrieOverlay(actor) {
 
   // sheer black stockings over the bare legs (cut shorts show the tops)
   const stockingMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#0c0b10'),
-    roughness: 0.34,
+    color: new THREE.Color('#17131b'),
+    roughness: 0.38,
     metalness: 0.0,
     transparent: true,
-    opacity: 0.56,
+    opacity: 0.34,
     side: THREE.DoubleSide,
     depthWrite: false,
-    envMapIntensity: 0.6,
+    envMapIntensity: 0.55,
   });
   stockingMat.fog = false;
-  const stockingGeoThigh = new THREE.CylinderGeometry(0.083, 0.061, 1, 14, 1, true);
-  const stockingGeoShin = new THREE.CylinderGeometry(0.062, 0.041, 1, 14, 1, true);
+  const stockingGeoThigh = new THREE.CylinderGeometry(0.080, 0.058, 1, 14, 1, true);
+  const stockingGeoShin = new THREE.CylinderGeometry(0.059, 0.039, 1, 14, 1, true);
   const stockings = [];
   for (let i = 0; i < 4; i++) {
     const m = new THREE.Mesh(i % 2 === 0 ? stockingGeoThigh : stockingGeoShin, stockingMat);
