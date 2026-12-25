@@ -5,21 +5,21 @@ import { MOVES } from './cam.js';
 
 export const SUBJECTS = {
   heel: { c: [0.10, 0.06, 0.06], r: 0.13, front: [0, 0, 1] },
-  mai_body: { c: [0.0, 1.24, 0.03], r: 0.17, front: [0, 0, 1] },
-  mai_face: { c: [0.025, 1.59, 0.09], r: 0.085, front: [0, 0, 1] },
+  mai_body: { c: [0.0, 1.14, 0.03], r: 0.19, front: [0, 0, 1] },
+  mai_face: { c: [0.02, 1.50, 0.09], r: 0.09, front: [0, 0, 1] },
   mai_eye: { c: [0.056, 1.592, 0.100], r: 0.055, front: [0, 0, 1] },
-  mai: { c: [0.0, 1.02, 0.02], r: 0.34, front: [0, 0, 1] },
-  mai_core: { c: [0.0, 1.14, 0.02], r: 0.30, front: [0, 0, 1] },
-  lorrie: { c: [0.80, 1.00, 0.12], r: 0.34, front: [0, 0, 1] },
+  mai: { c: [0.0, 1.00, 0.02], r: 0.34, front: [0, 0, 1] },
+  mai_core: { c: [0.0, 1.04, 0.02], r: 0.33, front: [0, 0, 1] },
+  lorrie: { c: [0.82, 1.00, 0.12], r: 0.34, front: [0, 0, 1] },
   body: { c: [0.0, 1.18, 0.0], r: 0.62, front: [0, 0, 1] },
   grid: { c: [0.0, 0.40, 0.0], r: 1.12, front: [0, 0, 1] },
-  studio_wide: { c: [0.20, 1.09, 0.05], r: 0.92, front: [0, 0, 1] },
+  studio_wide: { c: [0.20, 1.04, 0.05], r: 0.92, front: [0, 0, 1] },
   phone: { c: [0.94, 1.36, 1.20], r: 0.22, front: [0, 0, 1] },
   rep_stack: { c: [2.05, 0.95, -0.30], r: 0.44, front: [0, 0, 1] },
   cover_wall: { c: [0.0, 1.35, -1.48], r: 1.48, front: [0, 0, 1] },
-  trio: { c: [0.0, 1.15, 0.06], r: 1.0, front: [0, 0, 1] },
-  mai_stage: { c: [0.0, 1.00, 0.02], r: 0.36, front: [0, 0, 1] },
-  stage_wide: { c: [0.0, 1.18, 0.0], r: 0.95, front: [0, 0, 1] },
+  trio: { c: [0.0, 1.03, 0.06], r: 1.0, front: [0, 0, 1] },
+  mai_stage: { c: [0.0, 0.98, 0.02], r: 0.36, front: [0, 0, 1] },
+  stage_wide: { c: [0.0, 1.13, 0.0], r: 1.0, front: [0, 0, 1] },
 };
 
 export function resolveSubject(name, t) {

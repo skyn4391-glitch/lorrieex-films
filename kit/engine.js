@@ -14,10 +14,10 @@ import {
   buildStudio, buildIsolation, buildBeatGridSet, buildStage,
 } from './sets.js';
 import {
-  makeDancer, computePose, blendTargets, applyTarget, applyXrayTarget,
-} from './actors.js';
-import { makeXrayDancer } from './anatomy.js';
-import { makeSparkles } from './props.js';
+  AVATAR_DEFS, EXPRESSIONS, loadAvatar, applyBlendedState, applyIsolationOverlay,
+  boneWorld, rootForward, blendExpression,
+} from './avatars.js';
+import { makeSparkles, makeLogoTexture, makeGlowTexture, markNoEnv } from './props.js';
 
 export { LOOK, MOVES, FRAME };
 
@@ -225,58 +225,65 @@ function makeFullscreenScene(material) {
 }
 
 // ---------- choreography / performance ----------
+// Each line selects a mocap clip + ARKit expression per visible character.
+// The rigs are real Rocketbox/Mixamo skeletons, so the mocap drives weight,
+// breathing, footwork and gestures while the engine adds a subtle beat sway.
+const P = (clip, expr = 'Confident', energy = 0.35, sway = 0.45, extra = {}) => ({
+  clip, expr, energy, sway, ...extra,
+});
+const IDLE = P('Idle', 'Confident', 0.28, 0.42);
 
-const CHOREO = [
-  // 0 macro heel
-  { mai: { pose: 'point', side: 1 }, lorrie: { pose: 'sultry', side: 1 }, nova: { pose: 'confident', side: -1 } },
+const PERFORMANCE = [
+  // 0 opening on Mai's outfit
+  { mai: P('Confident', 'Confident', 0.38, 0.5), lorrie: IDLE, nova: IDLE, xray: IDLE },
   // 1 It looks easy, right?
-  { mai: { pose: 'confident', side: 1 }, lorrie: { pose: 'listen', side: 1 }, nova: { pose: 'idle', side: -1 } },
+  { mai: P('Confident', 'Smile', 0.32, 0.48), lorrie: P('Talk', 'Confident', 0.3, 0.5), nova: IDLE, xray: IDLE },
   // 2 But she doesn't just dance it.
-  { mai: { pose: 'practice', side: 1 }, lorrie: { pose: 'listen', side: 1 }, nova: { pose: 'idle', side: -1 } },
+  { mai: P('Idle', 'Confident', 0.58, 0.55), lorrie: P('Idle', 'Confident', 0.38, 0.5), nova: IDLE, xray: IDLE },
   // 3 She breaks the move into pieces. (isolation)
-  { xray: { pose: 'point', side: 1 } },
+  { mai: IDLE, lorrie: IDLE, nova: IDLE, xray: P('Idle', 'Neutral', 0.12, 0.12) },
   // 4 Head. Shoulders. Hips. Knees.
-  { xray: { pose: 'confident', side: 1 } },
+  { mai: IDLE, lorrie: IDLE, nova: IDLE, xray: P('Idle', 'Neutral', 0.08, 0.08) },
   // 5 Each part drilled...
-  { xray: { pose: 'armsUp', side: 1 } },
+  { mai: IDLE, lorrie: IDLE, nova: IDLE, xray: P('Cheer', 'Neutral', 0.22, 0.2) },
   // 6 Then she locks it to the count. (grid)
-  { mai: { pose: 'practice', side: 1 } },
+  { mai: P('Clap', 'Confident', 0.7, 0.62), lorrie: IDLE, nova: IDLE, xray: IDLE },
   // 7 Eight counts. Half-time. Double-time.
-  { mai: { pose: 'armsUp', side: 1 } },
+  { mai: P('Cheer', 'Excited', 0.8, 0.55), lorrie: IDLE, nova: IDLE, xray: IDLE },
   // 8 Her face stays soft while her core does the work.
-  { mai: { pose: 'confident', side: 1, core: 1 }, lorrie: { pose: 'listen', side: 1 }, nova: { pose: 'idle', side: -1 } },
+  { mai: P('Confident', 'Confident', 0.25, 0.42), lorrie: IDLE, nova: IDLE, xray: IDLE },
   // 9 That's the trick.
-  { mai: { pose: 'confident', side: 1 }, lorrie: { pose: 'sultry', side: 1 }, nova: { pose: 'idle', side: -1 } },
+  { mai: P('Idle', 'Confident', 0.25, 0.38), lorrie: P('Confident', 'Wink', 0.5, 0.95), nova: IDLE, xray: IDLE },
   // 10 The hard part hides in the practice room.
-  { mai: { pose: 'practice', side: 1 }, lorrie: { pose: 'listen', side: 1 }, nova: { pose: 'confident', side: -1 } },
+  { mai: P('Talk', 'Smile', 0.38, 0.38), lorrie: P('Talk', 'Confident', 0.35, 0.5), nova: P('Idle', 'Confident', 0.3, 0.45), xray: IDLE },
   // 11 Record it. Rewind it. Fix the angle...
-  { mai: { pose: 'practice', side: 1 }, lorrie: { pose: 'listen', side: 1 }, nova: { pose: 'idle', side: -1 } },
+  { mai: P('Idle', 'Confident', 0.32, 0.42), lorrie: P('Talk', 'Smile', 0.35, 0.5), nova: IDLE, xray: IDLE },
   // 12 Then run the whole thing again.
-  { mai: { pose: 'point', side: 1 }, lorrie: { pose: 'sultry', side: 1 }, nova: { pose: 'confident', side: -1 } },
+  { mai: P('Clap', 'Confident', 0.68, 0.62), lorrie: P('Confident', 'Smile', 0.56, 0.72), nova: P('Idle', 'Confident', 0.38, 0.48), xray: IDLE },
   // 13 And again.
-  { mai: { pose: 'practice', side: 1 }, lorrie: { pose: 'listen', side: 1, turn: 1.0 }, nova: { pose: 'idle', side: -1 } },
+  { mai: P('Idle', 'Confident', 0.36, 0.42), lorrie: P('Talk', 'Confident', 0.4, 0.5, { turn: 1.0 }), nova: P('Idle', 'Smile', 0.3, 0.42), xray: IDLE },
   // 14 ILLIT. KATSEYE. IVE. NewJeans.
-  { mai: { pose: 'point', side: 1 }, lorrie: { pose: 'sultry', side: 1 }, nova: { pose: 'confident', side: -1 } },
+  { mai: P('Wave', 'Confident', 0.46, 0.52), lorrie: P('Confident', 'Smile', 0.52, 0.74), nova: P('Confident', 'Smile', 0.46, 0.56), xray: IDLE },
   // 15 Every cover hides the same routine.
-  { mai: { pose: 'finalMai', side: 1 }, lorrie: { pose: 'finalLorrie', side: 1 }, nova: { pose: 'finalNova', side: -1 } },
+  { mai: P('Cheer', 'Smile', 0.62, 0.55), lorrie: P('Cheer', 'Smile', 0.56, 0.66), nova: P('Cheer', 'Smile', 0.56, 0.62), xray: IDLE },
   // 16 By the time the camera rolls...
-  { mai: { pose: 'finalMai', side: 1 }, lorrie: { pose: 'sultry', side: 1 }, nova: { pose: 'confident', side: -1 } },
+  { mai: P('Confident', 'Confident', 0.42, 0.48), lorrie: P('Confident', 'Smile', 0.46, 0.6), nova: P('Confident', 'Confident', 0.4, 0.5), xray: IDLE },
   // 17 So when Mai smiles and makes it look easy...
-  { mai: { pose: 'finalMai', side: 1 }, lorrie: { pose: 'finalLorrie', side: 1 }, nova: { pose: 'finalNova', side: -1 } },
+  { mai: P('Cheer', 'Excited', 0.72, 0.52), lorrie: P('Cheer', 'Smile', 0.56, 0.66), nova: P('Cheer', 'Excited', 0.62, 0.62), xray: IDLE },
   // 18 The effort was always there.
-  { mai: { pose: 'finalMai', side: 1 }, lorrie: { pose: 'finalLorrie', side: 1 }, nova: { pose: 'finalNova', side: -1 } },
+  { mai: P('Cheer', 'Excited', 0.78, 0.56), lorrie: P('Cheer', 'Smile', 0.6, 0.68), nova: P('Cheer', 'Excited', 0.66, 0.64), xray: IDLE },
 ];
 
-function choreoFor(lineIndex, actorKey) {
-  const row = CHOREO[Math.max(0, Math.min(CHOREO.length - 1, lineIndex))] || {};
-  return row[actorKey] || { pose: 'idle', side: 1 };
+function perfFor(lineIndex, actorKey) {
+  const row = PERFORMANCE[Math.max(0, Math.min(PERFORMANCE.length - 1, lineIndex))] || {};
+  return row[actorKey] || IDLE;
 }
 
 const ACTOR_KEYS = ['mai', 'lorrie', 'nova'];
 const STATION_CAST = {
-  studio: { mai: { pos: [0, 0, 0], baseTurn: 0 }, lorrie: { pos: [0.80, 0, 0.12], baseTurn: -0.18 }, nova: { pos: [-0.80, 0, 0.12], baseTurn: 0.18 } },
+  studio: { mai: { pos: [0, 0, 0], baseTurn: 0 }, lorrie: { pos: [0.82, 0, 0.12], baseTurn: -0.18 }, nova: { pos: [-0.82, 0, 0.12], baseTurn: 0.18 } },
   grid: { mai: { pos: [0, 0, 0.12], baseTurn: 0 } },
-  stage: { mai: { pos: [0, 0, 0], baseTurn: 0 }, lorrie: { pos: [-0.80, 0, 0.10], baseTurn: 0.18 }, nova: { pos: [0.80, 0, 0.10], baseTurn: -0.18 } },
+  stage: { mai: { pos: [0, 0, 0], baseTurn: 0 }, lorrie: { pos: [-0.82, 0, 0.10], baseTurn: 0.18 }, nova: { pos: [0.82, 0, 0.10], baseTurn: -0.18 } },
   isolation: {},
 };
 
@@ -392,14 +399,16 @@ export async function createEngine(options = {}) {
     scene.add(s.group);
   }
 
-  // ---- cast ----
+  // ---- cast: Rocketbox avatars (MIT) with real mocap, ARKit faces and outfits ----
   const castGroup = new THREE.Group();
   castGroup.name = 'cast';
   scene.add(castGroup);
-  const mai = makeDancer({ id: 'mai', outfit: 'mai' });
-  const lorrie = makeDancer({ id: 'lorrie', outfit: 'lorrie' });
-  const nova = makeDancer({ id: 'nova', outfit: 'nova' });
-  const xray = makeXrayDancer({ id: 'xray' });
+  const [mai, lorrie, nova, xray] = await Promise.all([
+    loadAvatar(AVATAR_DEFS.mai),
+    loadAvatar(AVATAR_DEFS.lorrie),
+    loadAvatar(AVATAR_DEFS.nova),
+    loadAvatar(AVATAR_DEFS.xray),
+  ]);
   const actors = { mai, lorrie, nova };
   for (const d of Object.values(actors)) castGroup.add(d.root);
   castGroup.add(xray.root);
@@ -436,6 +445,77 @@ export async function createEngine(options = {}) {
     renderer.setClearColor(0x000000, 0);
     for (const s of Object.values(sets)) s.group.visible = false;
     castGroup.visible = true;
+  }
+
+  // ---- avatar FX: X-ray joint markers, core glow, clothing watermarks ----
+  const ringTex = (() => {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 256;
+    const ctx = c.getContext('2d');
+    const g = ctx.createRadialGradient(128, 128, 62, 128, 128, 120);
+    g.addColorStop(0.0, 'rgba(255,255,255,0)');
+    g.addColorStop(0.55, 'rgba(255,255,255,0.08)');
+    g.addColorStop(0.72, 'rgba(255,255,255,0.95)');
+    g.addColorStop(0.82, 'rgba(255,255,255,0.30)');
+    g.addColorStop(1.0, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 256, 256);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  })();
+  const glowTex = makeGlowTexture(128);
+  function makeFxSprite(map, color, opacity = 1.0, depthTest = false) {
+    const m = new THREE.SpriteMaterial({
+      map, color: new THREE.Color(color), transparent: true, opacity,
+      depthWrite: false, depthTest, blending: THREE.AdditiveBlending, toneMapped: false,
+    });
+    m.fog = false;
+    markNoEnv(m);
+    const s = new THREE.Sprite(m);
+    s.renderOrder = 8;
+    return s;
+  }
+  const xrayFx = {
+    head: makeFxSprite(ringTex, '#8feaff', 0.8, false),
+    shL: makeFxSprite(ringTex, '#8feaff', 0.8, false),
+    shR: makeFxSprite(ringTex, '#8feaff', 0.8, false),
+    hipL: makeFxSprite(ringTex, '#ff8bd0', 0.8, false),
+    hipR: makeFxSprite(ringTex, '#ff8bd0', 0.8, false),
+    kneeL: makeFxSprite(ringTex, '#8feaff', 0.8, false),
+    kneeR: makeFxSprite(ringTex, '#8feaff', 0.8, false),
+    core: makeFxSprite(glowTex, '#ff7568', 0.95, false),
+  };
+  for (const s of Object.values(xrayFx)) { s.visible = false; scene.add(s); }
+  xrayFx.head.scale.set(0.40, 0.40, 1);
+  xrayFx.shL.scale.set(0.25, 0.25, 1); xrayFx.shR.scale.set(0.25, 0.25, 1);
+  xrayFx.hipL.scale.set(0.27, 0.27, 1); xrayFx.hipR.scale.set(0.27, 0.27, 1);
+  xrayFx.kneeL.scale.set(0.24, 0.24, 1); xrayFx.kneeR.scale.set(0.24, 0.24, 1);
+  xrayFx.core.scale.set(0.38, 0.38, 1);
+
+  const coreFx = {
+    glow: makeFxSprite(glowTex, '#ff6b5c', 0.95, false),
+    ring: makeFxSprite(ringTex, '#ff9a8a', 0.9, false),
+    light: new THREE.PointLight('#ff7a6b', 0, 1.6, 2),
+  };
+  coreFx.glow.visible = false; coreFx.ring.visible = false;
+  coreFx.light.visible = false;
+  scene.add(coreFx.glow, coreFx.ring, coreFx.light);
+
+  const logoMap = makeLogoTexture('LorrieEX', { width: 512, height: 160, color: '#ffffff', glow: false, fontPx: 124 });
+  const logoSprites = {};
+  for (const key of ACTOR_KEYS) {
+    const mk = () => {
+      const m = new THREE.SpriteMaterial({ map: logoMap, color: '#ffffff', transparent: true, opacity: 0.88, depthTest: false, depthWrite: false, toneMapped: false });
+      m.fog = false; markNoEnv(m);
+      const s = new THREE.Sprite(m);
+      s.scale.set(0.15, 0.047, 1);
+      s.renderOrder = 9;
+      s.visible = false;
+      scene.add(s);
+      return s;
+    };
+    logoSprites[key] = { front: mk(), back: mk() };
   }
 
   // ---- post-processing pipeline ----
@@ -568,45 +648,56 @@ export async function createEngine(options = {}) {
   }
 
   // ---- per-time scene preparation ----
-  function blendPoseFor(actorKey, line, t) {
-    const cur = choreoFor(line.index, actorKey);
-    const curTarget = computePose(cur.pose, t, {
-      side: cur.side,
-      phase: (actorKey.charCodeAt(0) * 0.7) % 6.28,
-    });
-    if (cur.core) curTarget.core = cur.core;
-
-    const prevIndex = line.index - 1;
-    if (prevIndex >= 0 && t < line.start + 0.34) {
-      const prevLine = timeline.lines[prevIndex];
-      if (prevLine.station === line.station) {
-        const prev = choreoFor(prevIndex, actorKey);
-        const prevTarget = computePose(prev.pose, t, {
-          side: prev.side,
-          phase: (actorKey.charCodeAt(0) * 0.7) % 6.28,
-        });
-        if (prev.core) prevTarget.core = prev.core;
-        const u = smooth((t - line.start) / 0.34);
-        return blendTargets(prevTarget, curTarget, u);
-      }
-    }
-    return curTarget;
-  }
-
   function blendedTurn(actorKey, line, t, baseTurn) {
-    const cur = choreoFor(line.index, actorKey);
+    const cur = perfFor(line.index, actorKey);
     const curTurn = baseTurn + (cur.turn || 0);
     const prevIndex = line.index - 1;
     if (prevIndex >= 0 && t < line.start + 0.34) {
       const prevLine = timeline.lines[prevIndex];
       if (prevLine.station === line.station) {
-        const prev = choreoFor(prevIndex, actorKey);
+        const prev = perfFor(prevIndex, actorKey);
         const prevTurn = baseTurn + (prev.turn || 0);
         const u = smooth((t - line.start) / 0.34);
         return lerp(prevTurn, curTurn, u);
       }
     }
     return curTurn;
+  }
+
+  function perfBlend(actorKey, line, t) {
+    const cur = perfFor(line.index, actorKey);
+    const prevIndex = line.index - 1;
+    if (prevIndex >= 0 && t < line.start + 0.34) {
+      const prevLine = timeline.lines[prevIndex];
+      if (prevLine.station === line.station) {
+        const prev = perfFor(prevIndex, actorKey);
+        return { prev, cur, u: smooth((t - line.start) / 0.34) };
+      }
+    }
+    return { prev: cur, cur, u: 1 };
+  }
+
+  const _lf = new THREE.Vector3();
+  const _lc = new THREE.Vector3();
+  function updateLogos(visibleCast, lineIndex) {
+    for (const key of ACTOR_KEYS) {
+      const pair = logoSprites[key];
+      pair.front.visible = false;
+      pair.back.visible = false;
+      if (!visibleCast.includes(key)) continue;
+      const d = actors[key];
+      boneWorld(d, 'Spine2', _lc);
+      rootForward(d, _lf);
+      if (lineIndex === 9 && key === 'lorrie') {
+        pair.back.position.copy(_lc).addScaledVector(_lf, -0.112);
+        pair.back.position.y += 0.02;
+        pair.back.visible = true;
+      } else {
+        pair.front.position.copy(_lc).addScaledVector(_lf, 0.112);
+        pair.front.position.y += 0.012;
+        pair.front.visible = true;
+      }
+    }
   }
 
   function prepareScene(t) {
@@ -624,11 +715,9 @@ export async function createEngine(options = {}) {
     // cast positions / visibility
     const castSpec = STATION_CAST[station] || {};
     castGroup.visible = true;
-    xray.root.visible = station === 'isolation';
-    if (station === 'isolation') {
-      xray.root.position.set(0, 0.185, 0);
-      xray.root.rotation.set(0, 0, 0);
-    }
+    const xrayOn = station === 'isolation';
+    xray.root.visible = xrayOn;
+    for (const s of Object.values(xrayFx)) s.visible = false;
     for (const key of ACTOR_KEYS) {
       const d = actors[key];
       const spec = castSpec[key];
@@ -638,62 +727,77 @@ export async function createEngine(options = {}) {
       d.root.rotation.y = blendedTurn(key, line, t, spec.baseTurn);
     }
 
-    // poses
-    if (station === 'isolation') {
-      // The isolation line uses the X-ray dancer; blend from the previous line.
-      let target = blendPoseFor('xray', line, t);
+    let jointPulses = [0, 0, 0, 0];
+    if (xrayOn) {
+      // Realistic Mei as a translucent cyan hologram on the scan pedestal.
+      xray.root.position.set(0, 0.185, 0);
+      xray.root.rotation.set(0, 0, 0);
+      const b = perfBlend('xray', line, t);
+      applyBlendedState(xray, b.prev, b.cur, b.u, t, 1.7);
       if (lineIndex === 4) {
-        // Head. Shoulders. Hips. Knees. — the body isolates on each word.
-        const pulses = [0, 1, 2, 3].map((i) => {
+        jointPulses = [0, 1, 2, 3].map((i) => {
           if (t < line.words[i].s) return 0;
           return Math.exp(-(t - line.words[i].s) * 2.2) + 0.22;
         });
-        applyXrayTarget(xray, target, t);
-        const p = pulses;
-        xray.body.rotation.z += 0.10 * p[0] + 0.12 * p[2];
-        xray.body.rotation.y += 0.16 * p[0];
-        xray.body.position.x += 0.035 * p[2];
-        xray.body.position.y += 0.025 * p[1] - 0.055 * p[3];
-        xray.arms.L.shoulder.rotation.z -= 0.55 * p[1];
-        xray.arms.R.shoulder.rotation.z += 0.55 * p[1];
-        xray.legs.L.knee.rotation.x += 0.55 * p[3];
-        xray.legs.R.knee.rotation.x += 0.55 * p[3];
-        // joint rings
-        const ringPulse = (mesh, v) => {
-          if (!mesh) return;
-          mesh.material.opacity = 0.18 + 0.72 * v;
-          mesh.scale.setScalar(1 + 0.32 * v);
-        };
-        xray.joints.head.forEach((m) => ringPulse(m, pulses[0]));
-        xray.joints.shoulders.forEach((m) => ringPulse(m, pulses[1]));
-        xray.joints.hips.forEach((m) => ringPulse(m, pulses[2]));
-        xray.joints.knees.forEach((m) => ringPulse(m, pulses[3]));
-        xray.shellMat.uniforms.pulse.value = 0.25 + 0.55 * Math.max(...pulses);
-        xray.rimMat.uniforms.pulse.value = 0.15 + 0.40 * Math.max(...pulses);
+        applyIsolationOverlay(xray, jointPulses, t);
       } else {
-        applyXrayTarget(xray, target, t);
-        const glowPulse = 0.16 + 0.12 * Math.sin(t * 2.4);
-        for (const group of ['head', 'shoulders', 'hips', 'knees']) {
-          xray.joints[group].forEach((m) => {
-            m.material.opacity = 0.22 + 0.10 * Math.sin(t * 1.8 + group.length);
-            m.scale.setScalar(1 + 0.03 * Math.sin(t * 2.0));
-          });
-        }
-        xray.shellMat.uniforms.pulse.value = glowPulse;
-        xray.rimMat.uniforms.pulse.value = glowPulse * 0.7;
+        jointPulses = [0, 1, 2, 3].map((i) => 0.14 + 0.10 * Math.sin(t * 2.0 + i * 1.3));
       }
+      const put = (sprite, bone, off = [0, 0, 0]) => {
+        boneWorld(xray, bone, sprite.position);
+        sprite.position.x += off[0]; sprite.position.y += off[1]; sprite.position.z += off[2];
+        sprite.visible = true;
+      };
+      put(xrayFx.head, 'Head', [0, 0.09, 0]);
+      put(xrayFx.shL, 'LeftArm'); put(xrayFx.shR, 'RightArm');
+      put(xrayFx.hipL, 'LeftUpLeg'); put(xrayFx.hipR, 'RightUpLeg');
+      put(xrayFx.kneeL, 'LeftLeg'); put(xrayFx.kneeR, 'RightLeg');
+      put(xrayFx.core, 'Spine1', [0, 0.02, 0]);
+      const pulseFor = (sprite, v, base) => {
+        const q = Math.max(0, v);
+        sprite.material.opacity = 0.20 + 0.80 * q;
+        const s = base * (1 + 0.26 * q);
+        sprite.scale.set(s, s, 1);
+      };
+      pulseFor(xrayFx.head, jointPulses[0], 0.40);
+      pulseFor(xrayFx.shL, jointPulses[1], 0.25); pulseFor(xrayFx.shR, jointPulses[1], 0.25);
+      pulseFor(xrayFx.hipL, jointPulses[2], 0.27); pulseFor(xrayFx.hipR, jointPulses[2], 0.27);
+      pulseFor(xrayFx.kneeL, jointPulses[3], 0.24); pulseFor(xrayFx.kneeR, jointPulses[3], 0.24);
       const cp = 0.55 + 0.45 * Math.sin(t * 4.2);
-      xray.coreRing.material.opacity = 0.35 + 0.55 * cp;
-      xray.coreRing.scale.setScalar(0.95 + 0.22 * cp);
-      xray.core.scale.setScalar(0.92 + 0.18 * cp);
-      xray.coreRing.rotation.z = 0;
+      xrayFx.core.material.opacity = 0.62 + 0.34 * cp;
+      const cs = 0.38 * (0.95 + 0.20 * cp);
+      xrayFx.core.scale.set(cs, cs, 1);
+      updateLogos([], lineIndex);
     } else {
-      for (const key of ACTOR_KEYS) {
-        const d = actors[key];
-        if (!d.root.visible) continue;
-        const target = blendPoseFor(key, line, t);
-        applyTarget(d, target, t, { phase: (key.charCodeAt(0) * 0.7) % 6.28 });
+      const visibleCast = ACTOR_KEYS.filter((k) => castSpec[k]);
+      for (const key of visibleCast) {
+        const b = perfBlend(key, line, t);
+        const phase = (key.charCodeAt(0) * 0.73) % 6.28;
+        applyBlendedState(actors[key], b.prev, b.cur, b.u, t, phase);
       }
+      updateLogos(visibleCast, lineIndex);
+    }
+
+    // The visible core working through Mai's outfit (line 9).
+    const showCore = station === 'studio' && lineIndex === 8;
+    coreFx.glow.visible = showCore;
+    coreFx.ring.visible = showCore;
+    coreFx.light.visible = showCore;
+    if (showCore) {
+      boneWorld(mai, 'Spine1', _lc);
+      rootForward(mai, _lf);
+      const p = _lc.clone().addScaledVector(_lf, 0.105);
+      p.y += 0.015;
+      const cp = 0.55 + 0.45 * Math.sin(t * 5.0);
+      coreFx.glow.position.copy(p); coreFx.ring.position.copy(p);
+      const gs = 0.26 * (0.92 + 0.22 * cp); coreFx.glow.scale.set(gs, gs, 1);
+      const rs = 0.36 * (0.92 + 0.22 * cp); coreFx.ring.scale.set(rs, rs, 1);
+      coreFx.glow.material.opacity = 0.85 + 0.15 * cp;
+      coreFx.ring.material.opacity = 0.55 + 0.40 * cp;
+      coreFx.light.position.copy(p);
+      coreFx.light.intensity = 1.2 + 1.1 * cp;
+    } else {
+      coreFx.light.intensity = 0;
     }
 
     // ---- set-specific, word-synced cues ----
@@ -736,13 +840,8 @@ export async function createEngine(options = {}) {
       else if (t >= w[2].s) info.gridSpeed = 0.5;
     }
 
-    if (station === 'isolation' && lineIndex === 4) {
-      info.jointPulse = [0, 1, 2, 3].map((i) => {
-        if (t < line.words[i].s) return 0;
-        return Math.exp(-(t - line.words[i].s) * 2.2) + 0.22;
-      });
-    } else if (station === 'isolation') {
-      info.jointPulse = [0, 1, 2, 3].map((i) => 0.15 + 0.10 * Math.sin(t * 2.0 + i * 1.3));
+    if (station === 'isolation') {
+      info.jointPulse = jointPulses;
     }
 
     if (station === 'stage') {

@@ -549,24 +549,19 @@ export function makeCoverWall(colors = ['#ff78b7', '#ff8a5c', '#6db7ff', '#63e0c
       rim.position.set(px, py, 0.16);
       arch.add(rim);
     }
-    // a faceted silhouette in the arch, colour-coded to each cover group
-    const sil = new THREE.Group();
+    // an abstract colour-coded LED portal rather than a stick figure
     const silMat = glow(colors[i], 0.34);
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.105, 16, 12), silMat);
-    head.position.y = 1.58;
-    const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.34, 6, 14), silMat);
-    torso.position.y = 1.17;
-    const legL = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.55, 6, 10), silMat);
-    legL.position.set(-0.085, 0.56, 0);
-    legL.rotation.z = 0.06;
-    const legR = legL.clone(); legR.position.x = 0.085; legR.rotation.z = -0.06;
-    const armL = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.42, 6, 10), silMat);
-    armL.position.set(-0.21, 1.12, 0.02);
-    armL.rotation.z = 0.42;
-    const armR = armL.clone(); armR.position.x = 0.21; armR.rotation.z = -0.42;
-    sil.add(head, torso, legL, legR, armL, armR);
-    sil.position.y = 0.16;
-    arch.add(sil);
+    const portal = new THREE.Mesh(new THREE.PlaneGeometry(0.52, 1.86), membrane(colors[i], 0.10));
+    portal.position.set(0, 1.22, -0.06);
+    arch.add(portal);
+    for (const px of [-0.16, 0, 0.16]) {
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.022, 1.55, 0.018), silMat);
+      bar.position.set(px, 1.22, 0.02);
+      arch.add(bar);
+    }
+    const halo = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.015, 8, 36), silMat);
+    halo.position.set(0, 1.62, 0.04);
+    arch.add(halo);
     const base = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.09, 0.55), std('#0e222c', 0.2, 0.5));
     base.position.y = 0.045;
     arch.add(base);
