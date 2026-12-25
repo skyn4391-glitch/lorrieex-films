@@ -352,6 +352,8 @@ export function setClipWeights(actor, list, t) {
     const a = actor.actions.Idle || Object.values(actor.actions)[0];
     if (a) active.set('Idle', { name: a.getClip().name, weight: 1, offset: 0, rate: 1 });
   }
+  actor._applyParity = (actor._applyParity || 0) ^ 1;
+  const eps = actor._applyParity ? 0.0004 : -0.0004;
   for (const [name, action] of Object.entries(actor.actions)) {
     const item = active.get(name);
     if (!item) {
@@ -366,7 +368,11 @@ export function setClipWeights(actor, list, t) {
     action.enabled = true;
     action.paused = false;
     action.timeScale = 1;
-    action.time = ((raw % dur) + dur) % dur;
+    // PropertyMixer skips writing an unchanged pose back onto the bones. The
+    // procedural dance overlay then accumulates rotations on top frame after
+    // frame, tipping the cast over during long renders. A sub-millisecond
+    // alternating probe keeps every bound bone re-written each evaluation.
+    action.time = ((((raw + eps) % dur) + dur) % dur);
     action.setEffectiveWeight(item.weight);
   }
   actor.mixer.update(0);

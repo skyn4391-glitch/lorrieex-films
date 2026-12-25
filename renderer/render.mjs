@@ -150,6 +150,17 @@ async function main() {
         report.push(`test ${String(i).padStart(2, '0')}: t=${t.toFixed(2)}s f=${f} -> ${path.relative(ROOT, file)}`);
         console.log(`[test] ${i + 1}/${times.length} t=${t.toFixed(2)}s`);
       }
+      // stability check: sequential frames inside one held pose must not drift
+      const dl = timing.lines[Math.min(15, timing.lines.length - 1)];
+      const base = dl.start + (dl.end - dl.start) * 0.5;
+      const startF = Math.round(base * fps);
+      for (let k = 0; k < 16; k++) {
+        await page.evaluate((f) => window.renderFrame(f), startF + k);
+      }
+      await page.evaluate((tt) => window.renderAtTime(tt), (startF + 15) / fps);
+      const stabPath = path.join(ROOT, 'output', 'test', 'stability.jpg');
+      await page.screenshot({ path: stabPath, type: 'jpeg', quality: 88, captureBeyondViewport: false });
+      report.push(`stability check: ${path.relative(ROOT, stabPath)} after 16 sequential frames`);
       await page.close();
 
       // contact sheet 5 x 3
