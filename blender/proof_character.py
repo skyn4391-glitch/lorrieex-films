@@ -59,6 +59,11 @@ render_proof("lorrie_calves", (0.95, -1.35, 0.62), (0.0, 0.0, 0.55), lens=65.0, 
 # hide character for the empty studio wide? keep her in frame
 render_proof("studio_wide", (0.25, -4.5, 1.35), (0.0, 0.35, 1.15), lens=30.0, fstop=4.0, focus=(0, 0, 1.2))
 
+# speed / look comparison with Cycles on the hero frame
+from common import configure_render
+configure_render(scene, 540, 960, 30, 'CYCLES', samples=24)
+render_proof("lorrie_front_cycles", (0.0, -3.55, 1.05), (0.0, 0.0, 0.96), lens=52.0, fstop=2.8, focus=(0, 0, 1.4))
+
 # save proof blend
 try:
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "proof.blend"))

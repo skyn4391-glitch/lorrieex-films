@@ -85,13 +85,13 @@ def build_materials(spec):
     S = spec["height"] / 1.68
     cid = spec["id"]
     m = {}
-    m["skin"] = make_mat(f"{cid}_skin", hex_rgb(spec["skin"])[:3], rough=0.44,
-                         subsurface=0.18, spec=0.45, bump_strength=0.05)
-    m["skin_deep"] = make_mat(f"{cid}_skin_deep", hex_rgb(spec["skin"])[:3], rough=0.5, spec=0.4)
-    m["hair"] = make_mat(f"{cid}_hair", hex_rgb(spec["hair"])[:3], rough=0.32, spec=0.55,
-                         coat=0.2, color_b=hex_rgb(spec["brunette_tip"])[:3])
-    m["hair_hi"] = make_mat(f"{cid}_hair_hi", hex_rgb(spec["brunette_tip"])[:3], rough=0.36, spec=0.5)
-    m["eye_white"] = flat_mat(f"{cid}_eye_white", (0.82, 0.80, 0.78), rough=0.18)
+    m["skin"] = make_mat(f"{cid}_skin", hex_rgb(spec["skin"])[:3], rough=0.48,
+                         subsurface=0.14, spec=0.42, bump_strength=0.04)
+    m["skin_deep"] = make_mat(f"{cid}_skin_deep", hex_rgb(spec["skin"])[:3], rough=0.52, spec=0.38)
+    m["hair"] = make_mat(f"{cid}_hair", hex_rgb(spec["hair"])[:3], rough=0.34, spec=0.5,
+                         coat=0.18, bump_strength=0.04)
+    m["hair_hi"] = make_mat(f"{cid}_hair_hi", hex_rgb(spec["brunette_tip"])[:3], rough=0.38, spec=0.45)
+    m["eye_white"] = flat_mat(f"{cid}_eye_white", (0.62, 0.60, 0.58), rough=0.22)
     m["iris"] = flat_mat(f"{cid}_iris", hex_rgb(spec["eye"])[:3], rough=0.12)
     m["pupil"] = flat_mat(f"{cid}_pupil", (0.006, 0.005, 0.005), rough=0.1)
     m["lash"] = flat_mat(f"{cid}_lash", (0.015, 0.012, 0.014), rough=0.45)
@@ -142,20 +142,20 @@ def _body_parts(spec, mats):
         parts.append(add_sphere("bust_R", sk(spec, -bx, -0.080, bz), (0.066 * S * bust, 0.060 * S * bust, 0.061 * S * bust), skin))
 
     # shoulders and neck
-    parts.append(add_sphere("shoulder_L", sk(spec, sw, 0.0, 1.385), (0.060 * S, 0.056 * S, 0.058 * S), skin))
-    parts.append(add_sphere("shoulder_R", sk(spec, -sw, 0.0, 1.385), (0.060 * S, 0.056 * S, 0.058 * S), skin))
-    parts.append(add_sphere("trap", sk(spec, 0, 0.012, 1.40), (0.135 * S, 0.070 * S, 0.050 * S), skin))
-    parts += add_capsule("neck", sk(spec, 0, 0.004, 1.43), sk(spec, 0, 0.0, 1.545), 0.050 * S, 0.045 * S, skin, vertices=24)
+    parts.append(add_sphere("shoulder_L", sk(spec, sw, 0.0, 1.385), (0.055 * S, 0.052 * S, 0.052 * S), skin))
+    parts.append(add_sphere("shoulder_R", sk(spec, -sw, 0.0, 1.385), (0.055 * S, 0.052 * S, 0.052 * S), skin))
+    parts.append(add_sphere("trap", sk(spec, 0, 0.012, 1.40), (0.130 * S, 0.068 * S, 0.048 * S), skin))
+    parts += add_capsule("neck", sk(spec, 0, 0.004, 1.43), sk(spec, 0, 0.0, 1.545), 0.047 * S, 0.043 * S, skin, vertices=24)
 
     # head (stylised realistic adult proportions)
-    parts.append(add_sphere("skull", sk(spec, 0, -0.004, 1.625), (0.091 * S, 0.103 * S, 0.118 * S), skin, 36, 20))
-    parts.append(add_sphere("jaw", sk(spec, 0, -0.024, 1.555), (0.073 * S, 0.082 * S, 0.071 * S), skin, 28, 16))
-    parts.append(add_sphere("cheek_L", sk(spec, 0.047, -0.055, 1.585), (0.034 * S, 0.038 * S, 0.040 * S), skin))
-    parts.append(add_sphere("cheek_R", sk(spec, -0.047, -0.055, 1.585), (0.034 * S, 0.038 * S, 0.040 * S), skin))
-    parts.append(add_sphere("nose", sk(spec, 0, -0.109, 1.602), (0.013 * S, 0.021 * S, 0.027 * S), skin))
-    parts.append(add_sphere("nose_bridge", sk(spec, 0, -0.101, 1.625), (0.011 * S, 0.016 * S, 0.030 * S), skin))
-    parts.append(add_sphere("ear_L", sk(spec, 0.091, 0.003, 1.612), (0.012 * S, 0.022 * S, 0.032 * S), skin))
-    parts.append(add_sphere("ear_R", sk(spec, -0.091, 0.003, 1.612), (0.012 * S, 0.022 * S, 0.032 * S), skin))
+    parts.append(add_sphere("skull", sk(spec, 0, -0.004, 1.625), (0.088 * S, 0.098 * S, 0.114 * S), skin, 36, 20))
+    parts.append(add_sphere("jaw", sk(spec, 0, -0.022, 1.556), (0.066 * S, 0.077 * S, 0.068 * S), skin, 28, 16))
+    parts.append(add_sphere("cheek_L", sk(spec, 0.044, -0.052, 1.588), (0.030 * S, 0.034 * S, 0.036 * S), skin))
+    parts.append(add_sphere("cheek_R", sk(spec, -0.044, -0.052, 1.588), (0.030 * S, 0.034 * S, 0.036 * S), skin))
+    parts.append(add_sphere("nose", sk(spec, 0, -0.103, 1.602), (0.011 * S, 0.017 * S, 0.022 * S), skin))
+    parts.append(add_sphere("nose_bridge", sk(spec, 0, -0.097, 1.622), (0.009 * S, 0.013 * S, 0.026 * S), skin))
+    parts.append(add_sphere("ear_L", sk(spec, 0.088, 0.003, 1.612), (0.012 * S, 0.022 * S, 0.032 * S), skin))
+    parts.append(add_sphere("ear_R", sk(spec, -0.088, 0.003, 1.612), (0.012 * S, 0.022 * S, 0.032 * S), skin))
 
     # arms and hands
     for side, sx in (("L", 1), ("R", -1)):
@@ -222,14 +222,21 @@ def _outfit_parts(spec, mats):
         top_parts.append(add_sphere("top_hem", sk(spec, 0, 0.0, 1.04), (0.158 * S * (hw / 0.095), 0.112 * S, 0.085 * S), top_main))
     if top in ("crop_jacket", "track_jacket"):
         top_parts.append(add_torus("collar", sk(spec, 0, 0.0, 1.435), 0.056 * S, 0.020 * S, top_main))
+    # cloth over the bust so the body mesh never pokes through
+    bust = spec["bust"]
+    loose = 0.012 if top in ("hoodie", "tee", "track_jacket") else 0.007
+    for sx in (-1, 1):
+        top_parts.append(add_sphere(f"top_bust_{sx}", sk(spec, sx * 0.071, -0.080, 1.285),
+                                    ((0.068 * bust + loose) * S, (0.063 * bust + loose) * S, (0.064 * bust + loose) * S),
+                                    top_main))
     # sleeves
     for side, sx in (("L", 1), ("R", -1)):
         sh = Vector(sk(spec, sw * sx, 0.0, 1.385))
         el = Vector(sk(spec, (sw + 0.062) * sx, 0.016 * sx, 1.10))
         wr = Vector(sk(spec, (sw + 0.117) * sx, 0.0, 0.845))
-        r_sh, r_el, r_wr = 0.066, 0.057, 0.045
+        r_sh, r_el, r_wr = 0.061, 0.053, 0.041
         if top in ("hoodie", "tee"):
-            r_sh, r_el, r_wr = 0.072, 0.064, 0.050
+            r_sh, r_el, r_wr = 0.067, 0.060, 0.047
         top_parts += add_capsule(f"sleeve_u_{side}", sh, sh + (el - sh) * 0.35, r_sh * S, (r_sh * 0.92) * S, top_main, vertices=24)
         if spec["sleeve"] == "long":
             top_parts += add_capsule(f"sleeve_m_{side}", sh + (el - sh) * 0.30, el, r_sh * 0.92 * S, r_el * S, top_main, vertices=24)
@@ -247,7 +254,9 @@ def _outfit_parts(spec, mats):
     bot_parts.append(add_sphere("bot_pelvis", sk(spec, 0, 0.008, 0.985), (pelvis_r * S * (hw / 0.095), 0.120 * S, 0.125 * S), bot_main))
     bot_parts.append(add_sphere("bot_glute_L", sk(spec, 0.068, 0.068, 0.955), (0.082 * S, 0.080 * S, 0.088 * S), bot_main))
     bot_parts.append(add_sphere("bot_glute_R", sk(spec, -0.068, 0.068, 0.955), (0.082 * S, 0.080 * S, 0.088 * S), bot_main))
-    bot_parts.append(add_sphere("bot_waist", sk(spec, 0, 0.0, waist_top - 0.03), (0.145 * S * wst + 0.012 * S, 0.105 * S, 0.065 * S), bot_main))
+    bot_parts.append(add_sphere("bot_crotch", sk(spec, 0, -0.012, 0.935), (0.132 * S * (hw / 0.095), 0.110 * S, 0.118 * S), bot_main))
+    bot_parts.append(add_sphere("bot_front", sk(spec, 0, -0.015, 0.99), (0.152 * S * (hw / 0.095), 0.110 * S, 0.108 * S), bot_main))
+    bot_parts.append(add_sphere("bot_waist", sk(spec, 0, 0.0, waist_top - 0.03), (0.145 * S * wst + 0.012 * S, 0.108 * S, 0.075 * S), bot_main))
     for side, sx in (("L", 1), ("R", -1)):
         hx = hw * sx
         hipj = Vector(sk(spec, hx, 0.0, 0.92))
@@ -279,185 +288,207 @@ def _outfit_parts(spec, mats):
     for side, sx in (("L", 1), ("R", -1)):
         hx = hw * sx + 0.006 * sx
         cx = hx
-        cy = -0.055
-        cz = 0.0
+        cy = -0.065
         # outsole and midsole
-        shoes.append(add_cube(f"shoe_sole_{side}", sk(spec, cx, cy - 0.015, 0.014), (0.092 * S, 0.265 * S, 0.028 * S),
-                              mats["sole"], bevel=0.022 * S))
-        shoes.append(add_cube(f"shoe_midsole_{side}", sk(spec, cx, cy - 0.015, 0.034), (0.088 * S, 0.250 * S, 0.022 * S),
-                              mats["shoe_trim"], bevel=0.018 * S))
+        shoes.append(add_cube(f"shoe_sole_{side}", sk(spec, cx, cy - 0.020, 0.016), (0.104 * S, 0.292 * S, 0.032 * S),
+                              mats["sole"], bevel=0.024 * S))
+        shoes.append(add_cube(f"shoe_midsole_{side}", sk(spec, cx, cy - 0.020, 0.038), (0.100 * S, 0.274 * S, 0.024 * S),
+                              mats["shoe_trim"], bevel=0.020 * S))
         # upper body
-        shoes.append(add_sphere(f"shoe_upper_{side}", sk(spec, cx, cy + 0.005, 0.062), (0.044 * S, 0.118 * S, 0.052 * S), mats["shoe_main"]))
-        shoes.append(add_sphere(f"shoe_toe_{side}", sk(spec, cx, cy - 0.095, 0.052), (0.040 * S, 0.050 * S, 0.038 * S), mats["shoe_trim"]))
-        shoes.append(add_sphere(f"shoe_heel_{side}", sk(spec, cx, cy + 0.088, 0.070), (0.040 * S, 0.042 * S, 0.058 * S), mats["shoe_main"]))
-        shoes.append(add_sphere(f"shoe_tongue_{side}", sk(spec, cx, cy + 0.020, 0.092), (0.027 * S, 0.050 * S, 0.030 * S), mats["shoe_accent"]))
+        shoes.append(add_sphere(f"shoe_upper_{side}", sk(spec, cx, cy + 0.004, 0.070), (0.050 * S, 0.130 * S, 0.057 * S), mats["shoe_main"]))
+        shoes.append(add_sphere(f"shoe_toe_{side}", sk(spec, cx, cy - 0.102, 0.058), (0.045 * S, 0.055 * S, 0.043 * S), mats["shoe_trim"]))
+        shoes.append(add_sphere(f"shoe_heel_{side}", sk(spec, cx, cy + 0.094, 0.080), (0.045 * S, 0.047 * S, 0.064 * S), mats["shoe_main"]))
+        shoes.append(add_sphere(f"shoe_tongue_{side}", sk(spec, cx, cy + 0.022, 0.102), (0.030 * S, 0.055 * S, 0.033 * S), mats["shoe_accent"]))
         # ankle collar
-        shoes.append(add_torus(f"shoe_collar_{side}", sk(spec, cx, cy + 0.070, 0.105), 0.038 * S, 0.012 * S, mats["shoe_main"]))
+        shoes.append(add_torus(f"shoe_collar_{side}", sk(spec, cx, cy + 0.078, 0.114), 0.043 * S, 0.013 * S, mats["shoe_main"]))
         # laces (three bars)
         for li in range(3):
-            ly = cy - 0.055 + li * 0.032
-            shoes.append(add_cylinder(f"shoe_lace_{side}_{li}", sk(spec, cx, ly, 0.100 - li * 0.007),
-                                      0.005 * S, 0.050 * S, mats["shoe_trim"], rot=(0, math.radians(90), 0), vertices=8))
+            ly = cy - 0.058 + li * 0.034
+            shoes.append(add_cylinder(f"shoe_lace_{side}_{li}", sk(spec, cx, ly, 0.112 - li * 0.008),
+                                      0.0055 * S, 0.056 * S, mats["shoe_trim"], rot=(0, math.radians(90), 0), vertices=8))
     return top_parts, bot_parts, shoes
 
 
 def _build_hair_and_face(spec, mats):
-    """Head-rigid detail: eyes, brows, lashes, lips, designed hair. Returns list of objects to join."""
+    """Head-rigid detail: eyes, lids, brows, lashes, lips, designed hair."""
     S = spec["height"] / 1.68
     objs = []
-    face_y = -0.101
-    # eyes
+    skin = mats["skin"]
+    # eyes set into the face with sculpted lids
     for sx in (1, -1):
-        ex = 0.034 * sx
-        objs.append(add_sphere(f"eye_white_{sx}", sk(spec, ex, face_y, 1.633),
-                               (0.0165 * S, 0.010 * S, 0.0165 * S), mats["eye_white"], 24, 14))
-        objs.append(add_sphere(f"iris_{sx}", sk(spec, ex - 0.001 * sx, face_y - 0.0075, 1.632),
-                               (0.0085 * S, 0.0045 * S, 0.0092 * S), mats["iris"], 20, 12))
-        objs.append(add_sphere(f"pupil_{sx}", sk(spec, ex - 0.001 * sx, face_y - 0.0105, 1.632),
-                               (0.0043 * S, 0.0024 * S, 0.0048 * S), mats["pupil"], 16, 10))
-        objs.append(add_sphere(f"glint_{sx}", sk(spec, ex - 0.003 * sx, face_y - 0.0128, 1.636),
-                               (0.0018 * S, 0.0012 * S, 0.0018 * S), mats["eye_white"], 10, 8))
-        # upper lash line
+        ex = 0.032 * sx
+        objs.append(add_sphere(f"eye_white_{sx}", sk(spec, ex, -0.0895, 1.631),
+                               (0.0145 * S, 0.010 * S, 0.0135 * S), mats["eye_white"], 24, 14))
+        objs.append(add_sphere(f"iris_{sx}", sk(spec, ex - 0.0008 * sx, -0.0968, 1.630),
+                               (0.0078 * S, 0.0042 * S, 0.0082 * S), mats["iris"], 20, 12))
+        objs.append(add_sphere(f"pupil_{sx}", sk(spec, ex - 0.0008 * sx, -0.0992, 1.630),
+                               (0.0037 * S, 0.0022 * S, 0.0040 * S), mats["pupil"], 16, 10))
+        objs.append(add_sphere(f"glint_{sx}", sk(spec, ex - 0.0030 * sx, -0.1010, 1.6335),
+                               (0.0014 * S, 0.0010 * S, 0.0014 * S), mats["eye_white"], 10, 8))
+        objs.append(add_sphere(f"lid_upper_{sx}", sk(spec, ex, -0.0945, 1.640),
+                               (0.0175 * S, 0.0085 * S, 0.0070 * S), skin, 20, 12))
+        objs.append(add_sphere(f"lid_lower_{sx}", sk(spec, ex, -0.0940, 1.6215),
+                               (0.0160 * S, 0.0070 * S, 0.0045 * S), skin, 20, 12))
         objs.append(add_tube_curve(f"lash_{sx}", [[
-            sk(spec, ex - 0.018 * sx, face_y - 0.009, 1.642),
-            sk(spec, ex, face_y - 0.012, 1.649),
-            sk(spec, ex + 0.018 * sx, face_y - 0.008, 1.642),
-        ]], 0.0028 * S, mats["lash"]))
-        # brow
+            sk(spec, ex - 0.0155 * sx, -0.0995, 1.6375),
+            sk(spec, ex, -0.1025, 1.6425),
+            sk(spec, ex + 0.0155 * sx, -0.0998, 1.6385),
+        ]], 0.0020 * S, mats["lash"]))
         objs.append(add_tube_curve(f"brow_{sx}", [[
-            sk(spec, ex - 0.020 * sx, face_y - 0.004, 1.667),
-            sk(spec, ex + 0.004 * sx, face_y - 0.007, 1.674),
-            sk(spec, ex + 0.026 * sx, face_y - 0.002, 1.664),
-        ]], 0.0038 * S, mats["brow"]))
-    # lips (soft stylised, slight confident smile)
-    objs.append(add_sphere("lip_upper_L", sk(spec, 0.010, face_y - 0.008, 1.567),
-                           (0.016 * S, 0.008 * S, 0.0055 * S), mats["lip"]))
-    objs.append(add_sphere("lip_upper_R", sk(spec, -0.010, face_y - 0.008, 1.567),
-                           (0.016 * S, 0.008 * S, 0.0055 * S), mats["lip"]))
-    objs.append(add_sphere("lip_lower", sk(spec, 0, face_y - 0.009, 1.558),
-                           (0.021 * S, 0.009 * S, 0.008 * S), mats["lip"]))
+            sk(spec, ex - 0.019 * sx, -0.0955, 1.6595),
+            sk(spec, ex + 0.002 * sx, -0.1005, 1.6650),
+            sk(spec, ex + 0.024 * sx, -0.0958, 1.6585),
+        ]], 0.0030 * S, mats["brow"]))
+    # lips (natural, slight confident smile)
+    objs.append(add_sphere("lip_upper_L", sk(spec, 0.0085, -0.1025, 1.5635),
+                           (0.0120 * S, 0.0060 * S, 0.0042 * S), mats["lip"]))
+    objs.append(add_sphere("lip_upper_R", sk(spec, -0.0085, -0.1025, 1.5635),
+                           (0.0120 * S, 0.0060 * S, 0.0042 * S), mats["lip"]))
+    objs.append(add_sphere("lip_lower", sk(spec, 0, -0.1035, 1.5560),
+                           (0.0160 * S, 0.0070 * S, 0.0058 * S), mats["lip"]))
 
     hair = mats["hair"]
+    hi = mats["hair_hi"]
     style = spec["hair_style"]
 
-    def scaled(x, y, z, r):
-        return sk(spec, x, y, z), (r * S, r * S, r * S)
-
-    # scalp cap sits behind hairline
-    cap = add_sphere("hair_cap", sk(spec, 0, 0.022, 1.648), (0.100 * S, 0.106 * S, 0.114 * S), hair, 32, 18)
+    # single scalp cap (shared base); hair is pulled back/side-parted per style
+    cap = add_sphere("hair_cap", sk(spec, 0, 0.010, 1.644),
+                     (0.097 * S, 0.104 * S, 0.114 * S), hair, 32, 18)
     objs.append(cap)
-    # back volume down to nape
-    objs.append(add_sphere("hair_nape", sk(spec, 0, 0.052, 1.585), (0.088 * S, 0.072 * S, 0.105 * S), hair))
+
+    def strand(name, pts, r, m=None, res=3):
+        objs.append(add_tube_curve(name, [pts], r * S, m or hair, resolution=res))
 
     if style == "ponytail":
-        # sleek centre-parted crown, high ponytail
-        objs.append(add_sphere("hair_crown", sk(spec, 0, 0.010, 1.700), (0.088 * S, 0.086 * S, 0.060 * S), hair))
-        tie_pos = Vector(sk(spec, 0, 0.078, 1.715))
-        objs.append(add_torus("hair_tie", tie_pos, 0.036 * S, 0.010 * S, mats["top_accent"]))
-        # ponytail core + flowing strands
-        tail_pts = []
-        for i in range(16):
-            u = i / 15.0
-            z = 1.70 - u * 0.58
-            y = 0.085 + 0.085 * math.sin(u * math.pi * 0.85) + 0.03 * u
-            x = 0.012 * math.sin(u * 5.0)
-            r = (0.048 - 0.030 * u) * S * (1.0 - 0.55 * u)
-            objs.append(add_sphere(f"pony_{i}", sk(spec, x, y, z), (r * 1.15, r, r * 1.25), hair, 16, 10))
-        for strand in range(22):
-            ang = strand / 22.0 * math.pi * 2
-            rad = 0.032 + 0.010 * math.sin(strand * 1.7)
+        # sleek pulled-back hair with high ponytail
+        tie = Vector(sk(spec, 0, 0.105, 1.685))
+        objs.append(add_torus("hair_tie", tie, 0.034 * S, 0.011 * S, mats["top_accent"],
+                              rot=(math.radians(70), 0, 0)))
+        # strands sweeping over the scalp into the tie
+        for k in range(13):
+            xk = (-0.066 + 0.132 * k / 12.0)
             pts = []
-            for i in range(9):
-                u = i / 8.0
-                z = 1.705 - u * 0.57
-                y = 0.085 + 0.095 * math.sin(u * math.pi * 0.85) + 0.02 * u
-                wav = 0.018 * math.sin(u * 6.0 + strand)
-                pts.append(sk(spec, math.cos(ang) * rad * (1 - 0.3 * u) + wav,
-                              y + math.sin(ang) * rad * 0.55, z))
-            objs.append(add_tube_curve(f"pony_strand_{strand}", [pts], 0.0075 * S, hair if strand % 4 else mats["hair_hi"]))
-        # side-swept fringe framing face
-        for strand in range(10):
-            side = 1 if strand % 2 == 0 else -1
-            pts = []
-            for i in range(5):
-                u = i / 4.0
-                pts.append(sk(spec, side * (0.020 + 0.072 * u), -0.085 + 0.010 * u - 0.012 * math.sin(u * 3),
-                              1.708 - 0.075 * u))
-            objs.append(add_tube_curve(f"fringe_{strand}", [pts], 0.008 * S, hair))
-    elif style == "long_straight":
-        # long straight hair with curtain bangs
-        for i in range(25):
-            x = (-0.085 + 0.17 * i / 24.0)
-            depth = 0.045 + 0.032 * math.sin((i / 24.0) * math.pi)
-            pts = []
-            for k in range(8):
-                u = k / 7.0
-                z = 1.69 - u * 0.72
-                pts.append(sk(spec, x * (1 + 0.10 * u), 0.040 + depth * u + 0.020 * math.sin(u * 3 + i), z))
-            objs.append(add_tube_curve(f"long_hair_{i}", [pts], 0.010 * S, hair if i % 5 else mats["hair_hi"]))
-        # back hair sheet volume
-        for i in range(5):
-            objs.append(add_sphere(f"long_sheet_{i}", sk(spec, 0, 0.058 + i * 0.008, 1.48 - i * 0.085),
-                                   ((0.095 - i * 0.006) * S, 0.045 * S, 0.105 * S), hair, 20, 12))
-        # curtain fringe
-        for side in (1, -1):
-            for strand in range(5):
-                pts = []
-                for i in range(5):
-                    u = i / 4.0
-                    pts.append(sk(spec, side * (0.012 + 0.085 * u), -0.092 + 0.030 * u, 1.700 - 0.085 * u - strand * 0.006))
-                objs.append(add_tube_curve(f"curtain_{side}_{strand}", [pts], 0.0085 * S, hair))
-    elif style == "bob":
-        # rounded chin-length bob with straight fringe
-        objs.append(add_sphere("bob_back", sk(spec, 0, 0.036, 1.585), (0.108 * S, 0.092 * S, 0.135 * S), hair, 28, 16))
-        for side in (1, -1):
-            objs.append(add_sphere(f"bob_side_{side}", sk(spec, side * 0.075, 0.008, 1.585),
-                                   (0.048 * S, 0.078 * S, 0.135 * S), hair, 24, 14))
-        # fringe straight across forehead
-        for strand in range(15):
-            x = -0.078 + 0.156 * strand / 14.0
-            pts = []
-            for i in range(4):
-                u = i / 3.0
-                pts.append(sk(spec, x, -0.094 + 0.020 * u, 1.715 - 0.062 * u - 0.006 * math.cos(x * 30)))
-            objs.append(add_tube_curve(f"bob_fringe_{strand}", [pts], 0.008 * S, hair))
-        # choppy ends
-        for strand in range(14):
-            ang = -1.25 + 2.5 * strand / 13.0
-            x = 0.088 * math.sin(ang)
-            y = 0.015 + 0.085 * math.cos(ang) * 0.6
-            pts = []
-            for i in range(4):
-                u = i / 3.0
-                pts.append(sk(spec, x * (1.02 + 0.05 * u), y, 1.52 - 0.10 * u))
-            objs.append(add_tube_curve(f"bob_end_{strand}", [pts], 0.009 * S, hair if strand % 4 else mats["hair_hi"]))
-    else:  # waves
-        # long side-swept waves (distinct silhouette, blue-black)
-        objs.append(add_sphere("wave_crown", sk(spec, 0.015, 0.020, 1.685), (0.100 * S, 0.095 * S, 0.085 * S), hair))
-        # side part fringe
-        for strand in range(7):
-            pts = []
-            for i in range(5):
-                u = i / 4.0
-                pts.append(sk(spec, 0.020 + 0.060 * u, -0.094 + 0.055 * u, 1.712 - 0.045 * u))
-            objs.append(add_tube_curve(f"wave_fringe_{strand}", [pts], 0.009 * S, hair))
-        # cascading waves down back and one shoulder
-        for strand in range(26):
-            side = -1 if strand % 3 == 0 else 1
-            base_x = (-0.088 + 0.176 * strand / 25.0)
+            for i in range(6):
+                u = i / 5.0
+                ang = math.radians(-52 + 118 * u)
+                yy = 0.010 + 0.106 * math.sin(ang)
+                zz = 1.644 + 0.116 * math.cos(ang) * math.cos((xk / 0.09) * 1.1)
+                xx = xk * (1.0 - 0.45 * u)
+                pts.append(sk(spec, xx, yy, zz + 0.002))
+            strand(f"scalp_strand_{k}", pts, 0.0055, hair if k % 4 else hi)
+        # ponytail: layered strands flowing from the tie
+        for k in range(28):
+            ang = k / 28.0 * math.pi * 2
+            rad = 0.016 + 0.012 * (k % 3) / 2.0
             pts = []
             for i in range(10):
                 u = i / 9.0
-                wave = 0.045 * math.sin(u * 7.0 + strand * 0.8)
-                z = 1.69 - u * 0.76
-                x = base_x * (1 + 0.25 * u) + wave * (0.75 if side < 0 else 1.0) + side * 0.02 * u
-                y = 0.065 + 0.035 * u + 0.035 * math.cos(u * 6.0 + strand)
-                pts.append(sk(spec, x, y, z))
-            objs.append(add_tube_curve(f"wave_strand_{strand}", [pts], 0.0105 * S,
-                                       hair if strand % 5 else mats["hair_hi"]))
-        for i in range(6):
-            objs.append(add_sphere(f"wave_vol_{i}", sk(spec, 0, 0.070 + i * 0.008, 1.52 - i * 0.105),
-                                   ((0.100 - i * 0.005) * S, 0.052 * S, 0.115 * S), hair, 20, 12))
+                z = 1.675 - u * 0.56
+                y = 0.108 + 0.060 * math.sin(u * math.pi * 0.9) + 0.155 * u
+                wave = 0.020 * math.sin(u * 6.5 + k * 0.6) * (0.35 + u)
+                pts.append(sk(spec, math.cos(ang) * rad * (1 + 0.9 * u) + wave,
+                              y + math.sin(ang) * rad * 0.55, z))
+            strand(f"pony_strand_{k}", pts, 0.0125 * (1.05 - 0.45 * (k % 4) / 3.0),
+                   hair if k % 5 else hi, res=4)
+        for k in range(4):
+            pts = []
+            for i in range(9):
+                u = i / 8.0
+                pts.append(sk(spec, 0.012 * math.sin(u * 5 + k),
+                              0.112 + 0.060 * math.sin(u * math.pi * 0.9) + 0.150 * u,
+                              1.672 - u * 0.54))
+            strand(f"pony_core_{k}", pts, 0.023, hair, res=4)
+        # loose face-framing wisps
+        for side in (1, -1):
+            strand(f"temple_{side}", [sk(spec, side * 0.083, -0.060, 1.672),
+                                      sk(spec, side * 0.090, -0.060, 1.62),
+                                      sk(spec, side * 0.088, -0.045, 1.555)], 0.0075, hair)
+    elif style == "long_straight":
+        # sleek long dark hair with curtain bangs
+        objs.append(add_sphere("hair_back", sk(spec, 0, 0.112, 1.415),
+                               (0.102 * S, 0.052 * S, 0.315 * S), hair, 28, 18))
+        for k in range(17):
+            xk = (-0.088 + 0.176 * k / 16.0)
+            pts = []
+            for i in range(8):
+                u = i / 7.0
+                z = 1.66 - u * 0.62
+                pts.append(sk(spec, xk * (1 + 0.18 * u), 0.162 + 0.016 * math.sin(u * 3 + k),
+                              z))
+            strand(f"long_back_strand_{k}", pts, 0.0105, hair if k % 5 else hi, res=4)
+        for side in (1, -1):
+            for k in range(4):
+                pts = []
+                for i in range(6):
+                    u = i / 5.0
+                    pts.append(sk(spec, side * (0.082 + 0.030 * u + k * 0.008),
+                                  -0.040 + 0.090 * u, 1.66 - 0.44 * u))
+                strand(f"long_front_{side}_{k}", pts, 0.010, hair if k % 3 else hi, res=4)
+            # curtain bangs sweep from the centre part
+            for k in range(3):
+                pts = []
+                for i in range(5):
+                    u = i / 4.0
+                    pts.append(sk(spec, side * (0.010 + 0.080 * u),
+                                  -0.086 - 0.010 * math.sin(u * math.pi),
+                                  1.706 - 0.090 * u - k * 0.004))
+                strand(f"curtain_{side}_{k}", pts, 0.0072, hair)
+    elif style == "bob":
+        # chin-length bob with straight fringe
+        objs.append(add_sphere("bob_volume", sk(spec, 0, 0.014, 1.612),
+                               (0.108 * S, 0.104 * S, 0.132 * S), hair, 30, 18))
+        for side in (1, -1):
+            objs.append(add_sphere(f"bob_side_{side}", sk(spec, side * 0.076, -0.028, 1.598),
+                                   (0.038 * S, 0.065 * S, 0.112 * S), hair, 24, 14))
+        for k in range(16):
+            xk = -0.074 + 0.148 * k / 15.0
+            pts = []
+            for i in range(4):
+                u = i / 3.0
+                pts.append(sk(spec, xk, -0.088 - 0.008 * math.sin(u * math.pi),
+                              1.702 - 0.038 * u))
+            strand(f"bob_fringe_{k}", pts, 0.0065, hair if k % 5 else hi)
+        for k in range(16):
+            ang = -1.30 + 2.60 * k / 15.0
+            xk = 0.094 * math.sin(ang)
+            yy = 0.014 + 0.098 * math.cos(ang) * 0.72
+            pts = [sk(spec, xk * 1.02, yy, 1.535),
+                   sk(spec, xk * 1.04, yy - 0.004, 1.490),
+                   sk(spec, xk * 1.00, yy + 0.006, 1.462)]
+            strand(f"bob_end_{k}", pts, 0.008, hair if k % 4 else hi)
+    else:  # waves
+        # long side-parted waves
+        objs.append(add_sphere("wave_back", sk(spec, 0, 0.112, 1.400),
+                               (0.108 * S, 0.055 * S, 0.335 * S), hair, 28, 18))
+        # side-swept fringe across the right forehead
+        for k in range(9):
+            pts = []
+            for i in range(5):
+                u = i / 4.0
+                pts.append(sk(spec, 0.016 + 0.078 * u, -0.088 - 0.010 * math.sin(u * math.pi) + 0.014 * u,
+                              1.706 - 0.030 * u - k * 0.006))
+            strand(f"wave_fringe_{k}", pts, 0.0068, hair if k % 4 else hi)
+        # thick wavy locks cascading over the back and one shoulder
+        for k in range(26):
+            base_x = (-0.095 + 0.190 * k / 25.0)
+            side = 1 if base_x >= 0 else -1
+            pts = []
+            for i in range(11):
+                u = i / 10.0
+                wave = 0.034 * math.sin(u * 7.0 + k * 0.5) * (0.3 + u)
+                z = 1.67 - u * 0.57
+                pts.append(sk(spec, base_x * (1 + 0.26 * u) + wave + side * 0.02 * u,
+                              0.150 + 0.030 * math.cos(u * 5.5 + k * 0.4), z))
+            strand(f"wave_back_strand_{k}", pts, 0.0125, hair if k % 5 else hi, res=4)
+        for side in (1, -1):
+            for k in range(4):
+                pts = []
+                for i in range(9):
+                    u = i / 8.0
+                    wave = 0.026 * math.sin(u * 6.5 + k)
+                    pts.append(sk(spec, side * (0.092 + 0.035 * u + k * 0.010) + wave,
+                                  -0.020 + 0.085 * u, 1.64 - 0.48 * u))
+                strand(f"wave_lock_{side}_{k}", pts, 0.014, hair if k % 3 else hi, res=4)
     return objs
 
 
@@ -526,16 +557,30 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
         S = spec["height"] / 1.68
         z = c.z / S
         ax = abs(c.x) / S
-        if spec["top"] == "crop_jacket" and z < 1.128:
+        y = c.y / S
+        if spec["top"] == "crop_jacket":
+            if ax < 0.178 and z < 1.132:
+                return 1
+            if ax > 0.280 and z < 0.90:
+                return 1
+            if ax < 0.014 and y < -0.055 and 1.15 < z < 1.36:
+                return 2
+            return 0
+        if spec["top"] in ("hoodie", "track_jacket"):
+            if ax < 0.195 and z < 1.052:
+                return 1
+            if ax > 0.295 and z < 0.90:
+                return 1
+            if spec["top"] == "track_jacket" and ax < 0.013 and y < -0.055 and 1.10 < z < 1.36:
+                return 2
+            if spec["top"] == "hoodie" and ax < 0.10 and y < -0.08 and 1.28 < z < 1.34:
+                return 2
+            return 0
+        # tee
+        if ax < 0.185 and z < 1.062:
             return 1
-        if spec["top"] in ("hoodie", "track_jacket") and z < 1.06:
-            return 1
-        if ax > 0.295 and z < 0.92:
-            return 1
-        if ax > 0.155 and 1.11 < z < 1.35:
+        if ax < 0.105 and y < -0.085 and 1.27 < z < 1.33:
             return 2
-        if z > 1.39 and abs(c.y) < 0.06 and abs(c.x) < 0.07:
-            return 1
         return 0
     assign_materials(top, [mats["top_main"], mats["top_trim"], mats["top_accent"]], top_chooser)
 
@@ -546,12 +591,21 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
         S = spec["height"] / 1.68
         z = c.z / S
         ax = abs(c.x) / S
-        if z > (1.035 if spec["bottom"] in ("leggings", "track") else 1.015):
+        wb = 1.025 if spec["bottom"] in ("leggings", "track") else 1.000
+        if z > wb:
             return 1
-        if ax > 0.16 and 0.28 < z < 0.98:
-            return 2
         if z < 0.135:
             return 1
+        legcx = spec["hip"] + 0.006
+        dx = abs(ax - legcx)
+        if spec["bottom"] == "cargo" and dx > 0.090 and 0.22 < z < 0.94:
+            return 2
+        if spec["bottom"] == "track" and dx > 0.080 and 0.18 < z < 0.94:
+            return 2
+        if spec["bottom"] == "wide" and dx > 0.096 and 0.18 < z < 0.94:
+            return 2
+        if spec["bottom"] == "leggings" and dx > 0.083 and 0.16 < z < 0.98:
+            return 2
         return 0
     assign_materials(bot, [mats["bottom_main"], mats["bottom_trim"], mats["bottom_accent"]], bot_chooser)
 
