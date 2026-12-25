@@ -29,15 +29,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
       - name: Install TTS and ffmpeg dependencies
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
         run: |
+          npm install --no-audit --no-fund
+          echo "FFMPEG_BIN=$(node --input-type=module -e "import ffmpeg from 'ffmpeg-static'; console.log(ffmpeg)")" >> "$GITHUB_ENV"
           python3 -m pip install --quiet --upgrade pip
-          python3 -m pip install --quiet edge-tts gtts numpy imageio-ffmpeg
-          echo "FFMPEG_BIN=$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" >> "$GITHUB_ENV"
+          python3 -m pip install --quiet edge-tts gtts numpy
 
       - name: Generate narration and timing
         run: python3 tts.py
@@ -134,15 +141,20 @@ jobs:
         with:
           fetch-depth: 0
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
       - name: Install ffmpeg
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
         run: |
-          python3 -m pip install --quiet --upgrade pip
-          python3 -m pip install --quiet imageio-ffmpeg
-          echo "FFMPEG_BIN=$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" >> "$GITHUB_ENV"
+          npm install --no-audit --no-fund
+          echo "FFMPEG_BIN=$(node --input-type=module -e "import ffmpeg from 'ffmpeg-static'; console.log(ffmpeg)")" >> "$GITHUB_ENV"
 
       - name: Download all frame chunks
         uses: actions/download-artifact@v4

@@ -40,7 +40,7 @@ Every move is `(az, el, fill) from -> (mid) -> to`:
 
 ## 3. Choosing a move for a line
 
-- Line 1: `macroPush` on the smallest interesting detail (an ankle strap, a knuckle, the rim of a glass, a hair).
+- Line 1: `macroPush` on the smallest interesting detail (an outfit seam, a knuckle, the rim of a glass, a hair).
 - The words widen to the person or thing: `pullBack`.
 - The words name a new thing in the same place: `whip` (fast) or `pushIn` (calm).
 - The words go inside the body or to another place: `flip` to a station subject.
@@ -128,26 +128,29 @@ In this film:
 
 | subject | c | r | used for |
 |---|---|---|---|
-| `heel` | 0.095, 0.10, 0.04 | 0.070 | line 1 macro on the ankle strap / heel |
+| `mai_body` | 0, 1.24, 0.03 | 0.17 | line 1 opening push-in on the outfit and silhouette |
+| `mai_face` | 0.025, 1.59, 0.09 | 0.085 | reserved beauty portrait subject |
 | `mai` | 0, 1.02, 0.02 | 0.34 | lines 2–3, 13 |
 | `mai_core` | 0, 1.14, 0.02 | 0.30 | line 9 face + core glow |
-| `lorrie` | 0.95, 1.04, 0.12 | 0.34 | line 10 whip |
+| `lorrie` | 0.80, 1.00, 0.12 | 0.34 | line 10 whip around to her back/three-quarter outfit |
 | `body` | 0, 1.18, 0 | 0.62 | lines 4–6 X-ray isolation |
-| `grid` | 0, 0.42, 0 | 1.12 | lines 7–8 beat grid |
-| `studio_wide` | 0.22, 1.09, 0.05 | 0.92 | line 11 practice room |
+| `grid` | 0, 0.40, 0 | 1.12 | lines 7–8 beat grid |
+| `studio_wide` | 0.20, 1.09, 0.05 | 0.92 | line 11 practice room |
 | `phone` | 0.94, 1.36, 1.20 | 0.22 | line 12 phone / wrist fix |
 | `rep_stack` | 2.05, 0.95, −0.30 | 0.44 | line 14 reps |
 | `cover_wall` | 0, 1.35, −1.48 | 1.48 | line 15 cover arches |
-| `trio` | 0, 1.15, 0.06 | 0.95 | line 16 trio pull-back |
+| `trio` | 0, 1.15, 0.06 | 1.00 | line 16 trio pull-back |
 | `mai_stage` | 0, 1.00, 0.02 | 0.36 | lines 17–18 stage Mai |
-| `stage_wide` | 0, 1.28, 0 | 1.32 | line 19 stage finale |
+| `stage_wide` | 0, 1.18, 0 | 0.95 | line 19 stage finale |
+
+`heel` and `mai_eye` remain defined as spare detail subjects, but this cut opens on `mai_body`.
 
 ## 10. This film’s camera plan
 
 | line | words | station | move | subject | why |
 |---|---|---|---|---|---|
-| 1 | You see Mai hit every beat without missing. | studio | macroPush | heel | hook inside the smallest detail |
-| 2 | It looks easy, right? | studio | pullBack | mai | macro → whole dancer |
+| 1 | You see Mai hit every beat without missing. | studio | macroPush | mai_body | hook inside the outfit and silhouette, then pull back |
+| 2 | It looks easy, right? | studio | pullBack | mai | close-up → whole dancer |
 | 3 | But she doesn't just dance it. | studio | slowPush | mai | held, breathing, suspicious |
 | 4 | She breaks the move into pieces. | isolation | flip | body | go inside the body |
 | 5 | Head. Shoulders. Hips. Knees. | isolation | orbit | body | shape matters; joint rings fire per word |
@@ -155,7 +158,7 @@ In this film:
 | 7 | Then she locks it to the count. | grid | flip | grid | to another station |
 | 8 | Eight counts. Half-time. Double-time. | grid | topDown | grid | overhead diagram, rings and pads |
 | 9 | Her face stays soft while her core does the work. | studio | flip | mai_core | back to the person, face + core |
-| 10 | That's the trick. | studio | whip | lorrie | fast re-aim to the recurring character |
+| 10 | That's the trick. | studio | whip | lorrie | whip around to Lorrie's back/three-quarter outfit |
 | 11 | The hard part hides in the practice room. | studio | pullBack | studio_wide | reveal the room and the cost |
 | 12 | Record it. Rewind it. Fix the angle of one wrist. | studio | pushIn | phone | calm push to the practice monitor |
 | 13 | Then run the whole thing again. | studio | orbit | mai | orbit the dancer doing the run-through |
@@ -183,5 +186,5 @@ Travel times: 0.6 s for a new subject, 0.45 s for the same subject, 0.28 s for w
 
 - Preview: 4 sub-frames at 540 × 960 (`preview.html`, `?w=540&h=960&subframes=4`).
 - Test sheet: 360 × 640, 2 sub-frames, 15 frames across every station, plus one 1080 × 1920 hero still at 4 sub-frames.
-- Final: 1080 × 1920, 16 sub-frames, frames split into 150-frame chunks across parallel GitHub Actions runners, encoded with ffmpeg libx264 CRF 18 yuv420p + AAC 192k.
+- Final: 1080 × 1920, 16 sub-frames, frames split into 150-frame chunks across parallel GitHub Actions runners, encoded with the pinned ffmpeg-static build (libx264 CRF 18 yuv420p + AAC 192k).
 - If a frame looks wrong, check the subject `r`, the per-line `cam` override and the station cast positions before changing anything in `kit/look.js` or `kit/cam.js`. Those two files are the series contract.

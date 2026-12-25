@@ -124,9 +124,9 @@ The film does not claim private knowledge of Mai Linhi’s routine. It names her
 
 The channel’s creative direction is adult, confident and glamorous. All characters are adults.
 
-- **Lorrie** — the recurring LorrieEX character. Hourglass figure, slightly fuller bust and hips, long black high ponytail with a red ribbon, red lips, gold hoops. Signature outfit: black glossy corset bodysuit with crimson trim, sheer black stockings with garter straps, high-cut back with exposed stockinged glutes and a thong strap, red-soled stilettos. She is always styled as the most sexualised person in the frame, but the styling stays in the lane of lingerie-inspired stage wear, not nudity.
+- **Lorrie** — the recurring LorrieEX character. Hourglass figure, slightly fuller bust and hips, long black high ponytail with a pink ribbon, red lips, gold hoops. Signature outfit: deep crimson glossy corset bodysuit with black trim and a small LorrieEX chest and back mark, sheer black stockings (33% opacity) with garter straps, high-cut back with exposed stockinged glutes and a black thong strap, red-soled stilettos. She is always styled as the most sexualised person in the frame, and the film gives her a dedicated three-quarter rear whip shot (line 10) so the signature outfit is actually seen; the styling stays in the lane of lingerie-inspired stage wear, not nudity.
 - **Mai Linhi** — the subject of the first film. Styled as a K-pop cover dancer: black cropped stage top with a silver chain, high-waisted black shorts with a pink belt, knee-high glossy platform boots, dark brown high ponytail with bangs, coral pink lips. She is the best dancer in the room and the camera treats her as the star.
-- **Nova** — a trans woman cover dancer in the crew, tall with long sleek black hair, a midnight-blue cutout bodysuit with silver-lilac trim, sheer tights, ankle boots and a small trans-flag ribbon on her wrist and belt. She is presented as glamorous, confident and fully one of the dancers, never as a punchline.
+- **Nova** — a trans woman cover dancer in the crew, tall with long sleek black hair, a cobalt-blue glossy bodysuit with silver-lilac trim and a small trans-flag ribbon on her wrist and belt, sheer dark tights, ankle boots and silver hoops. She is presented as glamorous, confident and fully one of the dancers, never as a punchline.
 - All three have distinct silhouettes, hair and colour accents so they read in a 360-pixel contact sheet.
 
 ### Watermark rules
@@ -148,7 +148,7 @@ The channel’s creative direction is adult, confident and glamorous. All charac
 - `kit/engine.js` — Three.js scene, reflections, sub-frame accumulation, bloom/grade, card flips.
 - `tts.py` — edge-tts narration, word boundaries, SFX on visible events, loudness to −14 LUFS.
 - `renderer/render.mjs` — Puppeteer on SwiftShader; test contact sheet and final frame chunks on GitHub Actions.
-- Cloud render: `.github/workflows/render-test.yml` (fast contact sheet) and `.github/workflows/render-final.yml` (16-sub-frame parallel chunks + ffmpeg H.264 + GitHub release asset).
+- Cloud render: `.github/workflows/render-test.yml` (fast contact sheet) and `.github/workflows/render-final.yml` (16-sub-frame parallel chunks + pinned ffmpeg-static H.264 + GitHub release asset). The render uses the runner's preinstalled Google Chrome instead of downloading a second browser, so jobs start in seconds without apt installs.
 
 ## 8. House rules for the next video
 

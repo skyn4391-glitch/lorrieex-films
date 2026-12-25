@@ -42,9 +42,9 @@ jobs:
       - name: Install Node and Python dependencies
         run: |
           npm install --no-audit --no-fund
+          echo "FFMPEG_BIN=$(node --input-type=module -e "import ffmpeg from 'ffmpeg-static'; console.log(ffmpeg)")" >> "$GITHUB_ENV"
           python3 -m pip install --quiet --upgrade pip
-          python3 -m pip install --quiet edge-tts gtts numpy imageio-ffmpeg
-          echo "FFMPEG_BIN=$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" >> "$GITHUB_ENV"
+          python3 -m pip install --quiet edge-tts gtts numpy
 
       - name: Generate narration and test frames
         run: |
