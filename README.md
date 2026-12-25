@@ -39,13 +39,13 @@ A Zack D. Films-style, frame-by-frame 3D Shorts pipeline built from the cinema-s
 1. Push the film changes. The test workflow generates narration/timing, renders 15 frames across every station plus a 1080×1920 hero still, and commits `output/test/contact-sheet.jpg`, `output/test/hero.jpg` and `output/timing.json`.
 2. Look at the contact sheet. Adjust `story.json` subjects/camera overrides or `kit/*` if needed.
 3. Trigger the final render by committing a small change with `[final]` in the commit message (for example `Render final [final]`) or run **Render final film** from the Actions tab.
-4. The final workflow prepares the voice, fans the frames out into 150-frame chunks, encodes `output/lorrieex-mai-linhi-short.mp4` with ffmpeg, publishes a GitHub Release asset and commits the result. A full run is typically 15–40 minutes on free public-repo runners.
+4. The final workflow prepares the voice, fans the frames out into 150-frame chunks, encodes `output/lorrieex-mai-linhi-short.mp4` with ffmpeg, publishes a GitHub Release asset and commits the result. The first full run took about two hours on free public-repo runners: the 16-sub-frame 1080×1920 software render was CPU-bound, and the slowest chunk (the opening close-up) took 117 minutes. The finished MP4 is already committed, so no render is needed to watch it.
 
 The project never needs a local build step: `index.html` and `preview.html` are plain static files. `package.json` only holds the Puppeteer renderer dependency.
 
 ## Credits and sources
 
-- Method and house rules: `cinema-skill.zip` → `_kit_unpacked/cinema-skill/` (Blender playbook, craft and techniques, recipes).
+- Method and house rules: the extracted `cinema-skill` kit in `_kit_unpacked/cinema-skill/` (Blender playbook, craft and techniques, recipes). The original zip is preserved in git history.
 - Reference style: Zack D. Films public Shorts, including the three 4K reference breakdowns in the brief (seal-gut parka, Martingale strategy, the honest mechanic).
 - Subject research: Mai Linhi’s public YouTube channel, `https://youtube.com/@mai_linhi` (729K subscribers, 3.2K videos at the time of research; ILLIT, KATSEYE, IVE, NewJeans, KPOP in public, fancams, one-take covers, bloopers, karaoke and practice-room clips).
 - All characters and outfits are original designs. All characters are adults. The rendered 3D scenes are original and contain no third-party footage or music.
