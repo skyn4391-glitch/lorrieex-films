@@ -225,8 +225,8 @@ def _outfit_parts(spec, mats):
         bust = spec["bust"]
         # two satin cups with an open sweetheart neckline for cleavage
         for sx in (-1, 1):
-            top_parts.append(add_sphere(f"cup_{sx}", sk(spec, sx * 0.090, -0.084, 1.276),
-                                        (0.084 * S, 0.090 * S * (bust / 1.32), 0.082 * S * (bust / 1.32)), top_main))
+            top_parts.append(add_sphere(f"cup_{sx}", sk(spec, sx * 0.092, -0.084, 1.284),
+                                        (0.080 * S, 0.092 * S * (bust / 1.32), 0.092 * S * (bust / 1.32)), top_main))
         # satin bridge joining the cups into a bustier (sweetheart neckline)
         top_parts.append(add_sphere("cup_bridge", sk(spec, 0, -0.074, 1.238),
                                     (0.118 * S, 0.062 * S, 0.048 * S), top_main))
@@ -325,12 +325,12 @@ def _outfit_parts(spec, mats):
             knee = Vector(sk(spec, hx + 0.006 * sx, 0.0, 0.50))
             ankle = Vector(sk(spec, hx + 0.006 * sx, 0.006, 0.095))
             top_p = hipj + (knee - hipj) * 0.70
-            bot_parts += add_capsule(f"stocking_thigh_{side}", top_p, knee, 0.085 * S, 0.061 * S, mats["stocking"], vertices=24)
-            bot_parts += add_capsule(f"stocking_shin_{side}", knee, ankle, 0.061 * S, 0.038 * S, mats["stocking"], vertices=24)
+            bot_parts += add_capsule(f"stocking_thigh_{side}", top_p, knee, 0.082 * S, 0.070 * S, mats["stocking"], vertices=24)
+            bot_parts += add_capsule(f"stocking_shin_{side}", knee, ankle, 0.072 * S, 0.046 * S, mats["stocking"], vertices=24)
             # crisp crimson stocking-top band with a gold charm
-            band = add_torus(f"TRIM_stocktop_{side}", (top_p.x, top_p.y, top_p.z), 0.086 * S, 0.011 * S, mats["bottom_trim"], seg=28, ring=10)
+            band = add_torus(f"TRIM_stocktop_{side}", (top_p.x, top_p.y, top_p.z), 0.083 * S, 0.011 * S, mats["bottom_trim"], seg=28, ring=10)
             trims.append(band)
-            trims.append(add_sphere(f"TRIM_stockcharm_{side}", (top_p.x + sx * 0.084 * S, top_p.y - 0.010 * S, top_p.z),
+            trims.append(add_sphere(f"TRIM_stockcharm_{side}", (top_p.x + sx * 0.081 * S, top_p.y - 0.010 * S, top_p.z),
                                     (0.010 * S, 0.010 * S, 0.010 * S), mats["bottom_accent"], 12, 8))
             # garter straps from the brief to the stocking band
             for yy, label in ((-0.060, 'front'), (0.065, 'back')):
@@ -612,6 +612,33 @@ def _assign_outfit_materials(spec, top, bottom):
     assign_materials(bottom, [mats["bottom_main"], mats["bottom_trim"], mats["bottom_accent"]], bot_chooser)
 
 
+def transfer_weights_nearest(src, dst, arm):
+    """Copy armature weights of the nearest source-surface vertex onto dst."""
+    from mathutils.kdtree import KDTree
+    src_mesh = src.data
+    weights = []
+    kd = KDTree(len(src_mesh.vertices))
+    for v in src_mesh.vertices:
+        weights.append([(src.vertex_groups[g.group].name, g.weight) for g in v.groups if g.weight > 0.001])
+        kd.insert(v.co, v.index)
+    kd.balance()
+    names = [vg.name for vg in src.vertex_groups]
+    for n in names:
+        if n not in dst.vertex_groups:
+            dst.vertex_groups.new(name=n)
+    for v in dst.data.vertices:
+        _co, idx, _dist = kd.find(v.co)
+        ws = weights[idx]
+        if not ws:
+            continue
+        tot = sum(w for _n, w in ws) or 1.0
+        for n, w in ws:
+            dst.vertex_groups[n].add([v.index], w / tot, 'REPLACE')
+    mod = dst.modifiers.new("Armature", "ARMATURE")
+    mod.object = arm
+    dst.parent = arm
+
+
 def _add_jiggle_shape_keys(mesh_obj, spec):
     """Soft-tissue jiggle shape keys driven by the animation's spring system."""
     S = spec["height"] / 1.68
@@ -742,20 +769,8 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
         bot_mats = [mats["bottom_main"], mats["bottom_trim"], mats["bottom_accent"]]
     assign_materials(bot, bot_mats, bot_chooser)
 
-    # shoes and crisp trim bands are joined without remeshing
-    shoes_joined = join_objects(shoes, f"CHR_{spec['id']}_Shoes")
-    for p in shoes_joined.data.polygons:
-        p.use_smooth = True
-    trims_joined = join_objects(trims, f"CHR_{spec['id']}_Trims") if trims else None
-    if trims_joined:
-        for p in trims_joined.data.polygons:
-            p.use_smooth = True
-
-    # join body + top + bottom + trims + shoes into one deformable mesh (multi-material)
-    parts_to_join = [body, top, bot, shoes_joined]
-    if trims_joined:
-        parts_to_join.append(trims_joined)
-    select_only(parts_to_join)
+    # main deformable mesh: body + garments (auto weights)
+    select_only([body, top, bot])
     bpy.context.view_layer.objects.active = body
     bpy.ops.object.join()
     char_mesh = bpy.context.object
@@ -773,6 +788,32 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
     char_mesh.modifiers[0].use_deform_preserve_volume = True
     move_to_coll(char_mesh, collection)
     jiggle_keys = _add_jiggle_shape_keys(char_mesh, spec)
+
+    # shoes: rigid to the foot bones (clean stiletto / sneaker silhouettes)
+    shoes_joined = join_objects(shoes, f"CHR_{spec['id']}_Shoes")
+    for p in shoes_joined.data.polygons:
+        p.use_smooth = True
+    vg_l = shoes_joined.vertex_groups.new(name="foot.L")
+    vg_r = shoes_joined.vertex_groups.new(name="foot.R")
+    lhs = [v.index for v in shoes_joined.data.vertices if v.co.x >= 0]
+    rhs = [v.index for v in shoes_joined.data.vertices if v.co.x < 0]
+    if lhs:
+        vg_l.add(lhs, 1.0, 'REPLACE')
+    if rhs:
+        vg_r.add(rhs, 1.0, 'REPLACE')
+    mod_shoe = shoes_joined.modifiers.new("Armature", "ARMATURE")
+    mod_shoe.object = arm
+    shoes_joined.parent = arm
+    move_to_coll(shoes_joined, collection)
+
+    # trims: copy skin weights from the nearest body vertex so bands/straps stay put
+    trims_mesh = None
+    if trims:
+        trims_mesh = join_objects(trims, f"CHR_{spec['id']}_Trims")
+        for p in trims_mesh.data.polygons:
+            p.use_smooth = True
+        transfer_weights_nearest(char_mesh, trims_mesh, arm)
+        move_to_coll(trims_mesh, collection)
 
     # head-rigid details (face + hair)
     face_parts = _build_hair_and_face(spec, mats)
@@ -798,7 +839,7 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
     char = {
         "id": spec["id"], "spec": spec, "root": root, "arm": arm,
         "mesh": char_mesh, "head": head_rigid, "materials": mats,
-        "jiggle_keys": jiggle_keys,
+        "jiggle_keys": jiggle_keys, "trim_mesh": trims_mesh, "shoe_mesh": shoes_joined,
     }
     # parent armature to root empty (root at origin for local build)
     arm.parent = root
