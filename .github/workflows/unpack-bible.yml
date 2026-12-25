@@ -18,15 +18,17 @@ jobs:
           fetch-depth: 0
       - name: Unzip bible
         run: |
+          test -f "LorrieEX_Blender_First_Production_Bible_v2.zip"
           rm -rf _bible_v2
           mkdir -p _bible_v2
           unzip -o "LorrieEX_Blender_First_Production_Bible_v2.zip" -d _bible_v2
           find _bible_v2 -maxdepth 3 -type f | sort
+          rm -f "LorrieEX_Blender_First_Production_Bible_v2.zip"
       - name: Commit unpacked bible
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A _bible_v2
+          git add -A _bible_v2 "LorrieEX_Blender_First_Production_Bible_v2.zip"
           if git diff --cached --quiet; then
             echo "Nothing new"
             exit 0
