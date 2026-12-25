@@ -16,7 +16,7 @@
 
   const params = new URLSearchParams(location.search);
   const bare = params.get('bare') === '1';
-  const models = (params.get('models') || 'assets/avatars/mei.glb,assets/avatars/priya.glb,assets/avatars/hannah.glb,assets/avatars/sophia.glb,assets/avatars/olivia.glb').split(',');
+  const models = (params.get('models') || 'assets/avatars/mei.glb,assets/avatars/priya.glb,assets/avatars/olivia.glb').split(',');
   const W = 1800, H = 1100;
   const canvas = document.getElementById('c');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
