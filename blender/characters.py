@@ -606,6 +606,33 @@ def _assign_outfit_materials(spec, top, bottom):
     assign_materials(bottom, [mats["bottom_main"], mats["bottom_trim"], mats["bottom_accent"]], bot_chooser)
 
 
+def rigidify_trims(trims, spec):
+    """Bind each crisp trim piece rigidly to its nearest body bone (no stretched tori)."""
+    S = spec["height"] / 1.68
+    for obj in trims:
+        mw = obj.matrix_world
+        cs = [mw @ Vector(c) for c in obj.bound_box]
+        cx = sum(c.x for c in cs) / 8.0
+        cz = sum(c.z for c in cs) / 8.0
+        ax = abs(cx) / S
+        z = cz / S
+        side = "L" if cx >= 0 else "R"
+        if ax > 0.235 and z < 1.02:
+            bone = f"forearm.{side}"
+        elif 0.04 < ax < 0.225 and z < 0.54:
+            bone = f"shin.{side}"
+        elif 0.04 < ax < 0.225 and z < 0.93:
+            bone = f"thigh.{side}"
+        elif z > 1.30:
+            bone = "chest"
+        elif z > 1.13:
+            bone = "spine"
+        else:
+            bone = "hips"
+        vg = obj.vertex_groups.new(name=bone)
+        vg.add(list(range(len(obj.data.vertices))), 1.0, 'REPLACE')
+
+
 def transfer_weights_nearest(src, dst, arm):
     """Copy armature weights of the nearest source-surface vertex onto dst."""
     from mathutils.kdtree import KDTree
@@ -842,13 +869,17 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
     shoes_joined.parent = arm
     move_to_coll(shoes_joined, collection)
 
-    # trims: copy skin weights from the nearest body vertex so bands/straps stay put
+    # trims: each piece is bound rigidly to one body bone; join them with groups intact
     trims_mesh = None
     if trims:
+        for t in trims:
+            rigidify_trims([t], spec)
         trims_mesh = join_objects(trims, f"CHR_{spec['id']}_Trims")
         for p in trims_mesh.data.polygons:
             p.use_smooth = True
-        transfer_weights_nearest(char_mesh, trims_mesh, arm)
+        mod_t = trims_mesh.modifiers.new("Armature", "ARMATURE")
+        mod_t.object = arm
+        trims_mesh.parent = arm
         move_to_coll(trims_mesh, collection)
 
     # head-rigid details (face + hair)

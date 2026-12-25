@@ -357,7 +357,7 @@ def build_stage(offset=(22.0, 0.0, 0.0)):
 
     dark_metal = make_mat("Stage_DarkMetal", hex_rgb("#101216")[:3], rough=0.38, metal=0.75)
     truss_metal = make_mat("Stage_Truss", hex_rgb("#6a7178")[:3], rough=0.32, metal=0.9)
-    stage_floor_mat = make_mat("Stage_Floor", hex_rgb("#15161c")[:3], rough=0.16, metal=0.3, coat=0.45, spec=0.7)
+    stage_floor_mat = make_mat("Stage_Floor", hex_rgb("#13161e")[:3], rough=0.30, metal=0.18, coat=0.22, spec=0.55)
     stage_edge = make_mat("Stage_Edge", hex_rgb("#202630")[:3], rough=0.45, metal=0.35)
 
     # stage platform (top z=0.0 in stage local? keep top at 0.30 above studio floor? Both sets at different x; final shots only see stage, so stage floor can be z=0)
@@ -374,7 +374,7 @@ def build_stage(offset=(22.0, 0.0, 0.0)):
                   hex_rgb("#9c4c10")[:3], hex_rgb("#0c7565")[:3]]
     led_mats = []
     for i, c in enumerate(led_colors):
-        m = flat_mat(f"Stage_LED_{i}", c, rough=0.25, emission=c, strength=1.6)
+        m = flat_mat(f"Stage_LED_{i}", c, rough=0.25, emission=c, strength=0.95)
         led_mats.append(m)
     panels = []
     for row in range(3):

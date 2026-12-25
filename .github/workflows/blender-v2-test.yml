@@ -99,7 +99,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          rm -f output/v2/premix.wav output/v2/narration.wav
+          rm -f output/v2/premix.wav output/v2/narration.wav blender/episode/project_master.blend1 blender/episode/*.blend1
           git add blender/episode output/v2 output/blender-v2-proofs 2>/dev/null || true
           # keep repo/preview lean: no wav masters
           git reset -q output/v2/premix.wav output/v2/narration.wav 2>/dev/null || true

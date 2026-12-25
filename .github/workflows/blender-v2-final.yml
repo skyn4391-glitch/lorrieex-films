@@ -79,8 +79,10 @@ jobs:
 
       - name: Build Blender project and bake full animation
         run: |
+          rm -f blender/episode/project_master.blend blender/episode/project_master.blend1
           /opt/blender/blender -b --factory-startup --python blender/build_episode.py > blender/episode/build.txt 2>&1
           tail -n 40 blender/episode/build.txt
+          rm -f blender/episode/project_master.blend1
           ls -la blender/episode/project_master.blend
 
       - name: Plan frame chunks
