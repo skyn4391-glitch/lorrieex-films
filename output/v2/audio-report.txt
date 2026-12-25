@@ -1,0 +1,13 @@
+LorrieEX v2 audio report
+voice: en-US-AvaNeural
+bpm: 108.0
+total: 49.52s
+line 0: 0.00-3.61s speech 0.22-3.24s words=14 engine=edge-tts
+line 1: 3.61-8.61s speech 3.83-7.96s words=12 engine=edge-tts
+line 2: 8.61-16.11s speech 8.83-14.28s words=17 engine=edge-tts
+line 3: 16.11-23.33s speech 16.33-23.12s words=19 engine=edge-tts
+line 4: 23.33-30.56s speech 23.55-28.57s words=12 engine=edge-tts
+line 5: 30.56-38.61s speech 30.78-36.61s words=18 engine=edge-tts
+line 6: 38.61-46.67s speech 38.83-45.46s words=17 engine=edge-tts
+line 7: 46.67-49.17s speech 46.89-48.85s words=6 engine=edge-tts
+captions: 38

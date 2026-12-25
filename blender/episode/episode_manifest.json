@@ -1,0 +1,51 @@
+{
+  "production": "LorrieEX Blender First Production Bible v2",
+  "episode": "How Mai Linhi and Other K-pop Cover Dancers Make Dancing Look So Effortless",
+  "fps": 30,
+  "frames": 1486,
+  "duration": 49.5167,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "render_engine": "BLENDER_EEVEE_NEXT",
+  "cast": [
+    {
+      "id": "lorrie",
+      "name": "Lorrie",
+      "age": "24",
+      "height": 1.7,
+      "personality": "leader; precise and calm"
+    },
+    {
+      "id": "mina",
+      "name": "Mina",
+      "age": "25",
+      "height": 1.67,
+      "personality": "steady anchor; grounded weight transfer"
+    },
+    {
+      "id": "aeri",
+      "name": "Aeri",
+      "age": "23",
+      "height": 1.61,
+      "personality": "expressive stylist; crisp arm shapes"
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "age": "26",
+      "height": 1.74,
+      "personality": "confident closer; long lines and big finish"
+    }
+  ],
+  "note": "All performers are fictional adults. Choreography is original.",
+  "collections": [
+    "00_SCENE_ROOT",
+    "01_CHARACTERS_HERO",
+    "03_ENVIRONMENT_ARCHITECTURE",
+    "05_PROPS_SET_DRESSING",
+    "06_LIGHTS",
+    "07_CAMERAS"
+  ]
+}

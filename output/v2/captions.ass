@@ -1,0 +1,51 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Fredoka,78,&H00FFFFFF,&H00FFFFFF,&H00262424,&H80000000,-1,0,0,0,100,100,1,0,1,6,2,2,60,60,190,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:00.96,Caption,,0,0,0,,{\fad(60,80)}HOW CAN A K-POP
+Dialogue: 0,0:00:00.94,0:00:01.75,Caption,,0,0,0,,{\fad(60,80)}COVER TEAM HIT A
+Dialogue: 0,0:00:01.73,0:00:02.73,Caption,,0,0,0,,{\fad(60,80)}MOVE LIKE THEY\NSHARE
+Dialogue: 0,0:00:02.71,0:00:03.35,Caption,,0,0,0,,{\fad(60,80)}ONE BODY?
+Dialogue: 0,0:00:03.81,0:00:05.07,Caption,,0,0,0,,{\fad(60,80)}IT LOOKS\NEFFORTLESS,
+Dialogue: 0,0:00:05.05,0:00:06.31,Caption,,0,0,0,,{\fad(60,80)}BUT EVERY CLEAN\NMOVE
+Dialogue: 0,0:00:06.29,0:00:07.44,Caption,,0,0,0,,{\fad(60,80)}IS BUILT FROM TINY
+Dialogue: 0,0:00:07.42,0:00:08.07,Caption,,0,0,0,,{\fad(60,80)}PIECES.
+Dialogue: 0,0:00:08.81,0:00:09.76,Caption,,0,0,0,,{\fad(60,80)}FIRST, THEY SHIFT
+Dialogue: 0,0:00:09.74,0:00:10.79,Caption,,0,0,0,,{\fad(60,80)}THEIR WEIGHT\NBEFORE
+Dialogue: 0,0:00:10.77,0:00:11.81,Caption,,0,0,0,,{\fad(60,80)}THE NEXT STEP.\NTHAT
+Dialogue: 0,0:00:11.79,0:00:12.79,Caption,,0,0,0,,{\fad(60,80)}KEEPS THE MOVEMENT
+Dialogue: 0,0:00:12.77,0:00:13.82,Caption,,0,0,0,,{\fad(60,80)}GROUNDED INSTEAD\NOF
+Dialogue: 0,0:00:13.80,0:00:14.39,Caption,,0,0,0,,{\fad(60,80)}WOBBLY.
+Dialogue: 0,0:00:16.31,0:00:17.69,Caption,,0,0,0,,{\fad(60,80)}THEN THEY CONTROL EACH
+Dialogue: 0,0:00:17.67,0:00:18.93,Caption,,0,0,0,,{\fad(60,80)}SECTION OF THE\NBODY:
+Dialogue: 0,0:00:18.91,0:00:20.00,Caption,,0,0,0,,{\fad(60,80)}SHOULDERS, CHEST,
+Dialogue: 0,0:00:19.98,0:00:21.24,Caption,,0,0,0,,{\fad(60,80)}ARMS, SO EVERY\NSHAPE
+Dialogue: 0,0:00:21.22,0:00:22.60,Caption,,0,0,0,,{\fad(60,80)}LANDS EXACTLY WHERE IT
+Dialogue: 0,0:00:22.58,0:00:23.23,Caption,,0,0,0,,{\fad(60,80)}SHOULD.
+Dialogue: 0,0:00:23.53,0:00:24.78,Caption,,0,0,0,,{\fad(60,80)}THEY REPEAT THE\NSAME
+Dialogue: 0,0:00:24.76,0:00:25.77,Caption,,0,0,0,,{\fad(60,80)}COUNTS UNTIL THE
+Dialogue: 0,0:00:25.75,0:00:26.88,Caption,,0,0,0,,{\fad(60,80)}TRANSITIONS BECOME
+Dialogue: 0,0:00:26.86,0:00:27.82,Caption,,0,0,0,,{\fad(60,80)}CONSISTENT, NOT
+Dialogue: 0,0:00:27.80,0:00:28.68,Caption,,0,0,0,,{\fad(60,80)}ACCIDENTAL.
+Dialogue: 0,0:00:30.76,0:00:31.55,Caption,,0,0,0,,{\fad(60,80)}AND THE GROUP
+Dialogue: 0,0:00:31.53,0:00:32.76,Caption,,0,0,0,,{\fad(60,80)}PRACTICES SPACING AND
+Dialogue: 0,0:00:32.74,0:00:33.69,Caption,,0,0,0,,{\fad(60,80)}TIMING, SO EVERY
+Dialogue: 0,0:00:33.67,0:00:34.74,Caption,,0,0,0,,{\fad(60,80)}DANCER REACHES THE
+Dialogue: 0,0:00:34.72,0:00:35.84,Caption,,0,0,0,,{\fad(60,80)}SAME PICTURE AT\NTHE
+Dialogue: 0,0:00:35.82,0:00:36.72,Caption,,0,0,0,,{\fad(60,80)}SAME MOMENT.
+Dialogue: 0,0:00:38.81,0:00:40.16,Caption,,0,0,0,,{\fad(60,80)}SO THE SECRET\NISN'T
+Dialogue: 0,0:00:40.14,0:00:41.55,Caption,,0,0,0,,{\fad(60,80)}MAGIC. IT'S\NBALANCE,
+Dialogue: 0,0:00:41.53,0:00:42.95,Caption,,0,0,0,,{\fad(60,80)}CONTROL,\NREPETITION,
+Dialogue: 0,0:00:42.93,0:00:44.14,Caption,,0,0,0,,{\fad(60,80)}AND A TEAM MOVING
+Dialogue: 0,0:00:44.12,0:00:45.56,Caption,,0,0,0,,{\fad(60,80)}ON THE SAME COUNT.
+Dialogue: 0,0:00:46.87,0:00:47.73,Caption,,0,0,0,,{\fad(60,80)}THAT'S HOW EFFORT
+Dialogue: 0,0:00:47.71,0:00:48.96,Caption,,0,0,0,,{\fad(60,80)}TURNS INTO\NEFFORTLESS.
