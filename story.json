@@ -1,0 +1,105 @@
+{
+  "title": "How Mai Linhi and Other K-Pop Cover Dancers Make Dancing Look So Effortless",
+  "channel": "LorrieEX",
+  "fps": 30,
+  "lines": [
+    {
+      "text": "You see Mai hit every beat without missing.",
+      "say": "You see My Lin-hee hit every beat without missing.",
+      "station": "studio", "move": "macroPush", "on": "heel", "gap": 0.05,
+      "cam": { "from": { "az": -10, "el": 6, "fill": 1.5 }, "to": { "az": -4, "el": 9, "fill": 1.7 } }
+    },
+    {
+      "text": "It looks easy, right?",
+      "station": "studio", "move": "pullBack", "on": "mai", "gap": 0.14,
+      "cam": { "from": { "az": -4, "el": 8, "fill": 1.35 }, "to": { "az": 8, "el": 11, "fill": 0.64 } }
+    },
+    {
+      "text": "But she doesn't just dance it.",
+      "station": "studio", "move": "slowPush", "on": "mai", "gap": 0.14,
+      "cam": { "from": { "az": 4, "el": 9, "fill": 0.60 }, "to": { "az": 0, "el": 8, "fill": 0.72 } }
+    },
+    {
+      "text": "She breaks the move into pieces.",
+      "station": "isolation", "move": "flip", "on": "body", "gap": 0.16,
+      "cam": { "from": { "az": -6, "el": 6, "fill": 0.72 }, "to": { "az": 0, "el": 7, "fill": 0.84 } }
+    },
+    {
+      "text": "Head. Shoulders. Hips. Knees.",
+      "station": "isolation", "move": "orbit", "on": "body", "gap": 0.14,
+      "cam": { "from": { "az": -26, "el": 11, "fill": 0.72 }, "to": { "az": 26, "el": 11, "fill": 0.76 } }
+    },
+    {
+      "text": "Each part drilled on its own, until it fires on cue.",
+      "station": "isolation", "move": "pushIn", "on": "body", "gap": 0.14,
+      "cam": { "from": { "az": -8, "el": 10, "fill": 0.74 }, "to": { "az": 5, "el": 7, "fill": 1.06 } }
+    },
+    {
+      "text": "Then she locks it to the count.",
+      "station": "grid", "move": "flip", "on": "grid", "gap": 0.16,
+      "cam": { "from": { "az": -6, "el": 8, "fill": 0.70 }, "to": { "az": 2, "el": 10, "fill": 0.84 } }
+    },
+    {
+      "text": "Eight counts. Half-time. Double-time.",
+      "station": "grid", "move": "topDown", "on": "grid", "gap": 0.14,
+      "cam": { "from": { "az": 0, "el": 58, "fill": 0.74 }, "to": { "az": 6, "el": 76, "fill": 0.86 } }
+    },
+    {
+      "text": "Her face stays soft while her core does the work.",
+      "station": "studio", "move": "flip", "on": "mai_core", "gap": 0.16,
+      "cam": { "from": { "az": -6, "el": 6, "fill": 0.66 }, "to": { "az": 0, "el": 7, "fill": 0.78 } }
+    },
+    {
+      "text": "That's the trick.",
+      "station": "studio", "move": "whip", "on": "lorrie", "gap": 0.14, "post": 0.55,
+      "cam": { "from": { "az": 10, "el": 9, "fill": 0.68 }, "to": { "az": 4, "el": 8, "fill": 0.78 } }
+    },
+    {
+      "text": "The hard part hides in the practice room.",
+      "station": "studio", "move": "pullBack", "on": "studio_wide", "gap": 0.14,
+      "cam": { "from": { "az": 6, "el": 10, "fill": 1.2 }, "to": { "az": 8, "el": 12, "fill": 0.86 } }
+    },
+    {
+      "text": "Record it. Rewind it. Fix the angle of one wrist.",
+      "station": "studio", "move": "pushIn", "on": "phone", "gap": 0.14,
+      "cam": { "from": { "az": 0, "el": 9, "fill": 0.48 }, "to": { "az": 2, "el": 7, "fill": 0.88 } }
+    },
+    {
+      "text": "Then run the whole thing again.",
+      "station": "studio", "move": "orbit", "on": "mai", "gap": 0.14,
+      "cam": { "from": { "az": -30, "el": 11, "fill": 0.68 }, "to": { "az": 30, "el": 11, "fill": 0.74 } }
+    },
+    {
+      "text": "And again.",
+      "station": "studio", "move": "slowPush", "on": "rep_stack", "gap": 0.14,
+      "cam": { "from": { "az": -8, "el": 8, "fill": 0.64 }, "to": { "az": -2, "el": 7, "fill": 0.78 } }
+    },
+    {
+      "text": "ILLIT. KATSEYE. IVE. NewJeans.",
+      "say": "Ill it. Cat eye. Eye vee. New jeans.",
+      "station": "studio", "move": "whip", "on": "cover_wall", "gap": 0.14,
+      "cam": { "from": { "az": 4, "el": 7, "fill": 0.82 }, "to": { "az": -2, "el": 6, "fill": 0.92 } }
+    },
+    {
+      "text": "Every cover hides the same routine.",
+      "station": "studio", "move": "pullBack", "on": "trio", "gap": 0.14,
+      "cam": { "from": { "az": 4, "el": 9, "fill": 1.35 }, "to": { "az": 2, "el": 10, "fill": 0.86 } }
+    },
+    {
+      "text": "By the time the camera rolls, the move is muscle memory.",
+      "station": "stage", "move": "flip", "on": "mai_stage", "gap": 0.18,
+      "cam": { "from": { "az": -6, "el": 6, "fill": 0.68 }, "to": { "az": 0, "el": 7, "fill": 0.74 } }
+    },
+    {
+      "text": "So when Mai smiles and makes it look easy...",
+      "say": "So when My smiles and makes it look easy...",
+      "station": "stage", "move": "orbit", "on": "mai_stage", "gap": 0.14,
+      "cam": { "from": { "az": -28, "el": 10, "fill": 0.68 }, "to": { "az": 28, "el": 10, "fill": 0.74 } }
+    },
+    {
+      "text": "The effort was always there. You just can't see it.",
+      "station": "stage", "move": "pullBack", "on": "stage_wide", "gap": 0.16, "post": 1.7,
+      "cam": { "from": { "az": 4, "el": 8, "fill": 1.35 }, "to": { "az": 0, "el": 9, "fill": 0.70 } }
+    }
+  ]
+}

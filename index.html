@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LorrieEX Films — How Mai Linhi Makes Dancing Look Effortless</title>
+<style>
+  @font-face { font-family: "Fredoka"; src: url("assets/fonts/Fredoka.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+  :root { color-scheme: dark; --cyan: #7fe6ff; --pink: #ff78b7; --ink: #061a22; --deep: #04141b; --paper: #eafcff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--deep); color: var(--paper); font-family: "Fredoka", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { min-height: 100dvh; overflow-x: hidden; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 22px 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 21px; letter-spacing: .02em; text-decoration: none; }
+  .brand span.dot { width: 13px; height: 13px; border-radius: 50%; background: linear-gradient(135deg, var(--cyan), var(--pink)); box-shadow: 0 0 18px rgba(127,230,255,.7); }
+  nav a { font-size: 14px; opacity: .78; text-decoration: none; margin-left: 16px; }
+  nav a:hover { opacity: 1; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(260px, 420px); gap: 34px; align-items: center; padding: 26px 0 48px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); opacity: .92; margin-bottom: 14px; }
+  .eyebrow::before { content: ""; display: block; width: 26px; height: 1px; background: var(--cyan); }
+  h1 { font-size: clamp(34px, 5.6vw, 64px); line-height: 1.02; letter-spacing: -.025em; margin: 0 0 18px; font-weight: 600; }
+  h1 em { font-style: normal; color: var(--cyan); }
+  .lede { font-size: clamp(16px, 2vw, 20px); line-height: 1.5; opacity: .84; max-width: 34em; margin: 0 0 24px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { appearance: none; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; padding: 13px 22px; border-radius: 99px; font-weight: 600; font-size: 16px; border: 1px solid rgba(234,252,255,.25); background: rgba(234,252,255,.06); color: var(--paper); cursor: pointer; }
+  .btn.primary { background: linear-gradient(135deg, #eafcff, #9cecff); color: #06222c; border-color: transparent; box-shadow: 0 10px 30px rgba(127,230,255,.22); }
+  .btn:hover { transform: translateY(-1px); }
+  .playerCol { position: relative; }
+  .phone { position: relative; width: 100%; max-width: 390px; margin: 0 auto; aspect-ratio: 9 / 16; border-radius: 30px; overflow: hidden; background: radial-gradient(circle at 50% 44%, #98bfd0, #58abc5 78%); box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(234,252,255,.14) inset; }
+  .phone video { width: 100%; height: 100%; object-fit: cover; display: block; background: #58abc5; }
+  .phone .fallback { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: flex-end; padding: 22px; background: radial-gradient(circle at 50% 40%, rgba(152,191,208,.9), rgba(88,171,197,.95)); }
+  .phone .fallback img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+  .phone .fallback .fallbackText { position: relative; z-index: 2; background: linear-gradient(to top, rgba(4,20,27,.9), rgba(4,20,27,0)); margin: -22px; padding: 46px 22px 20px; }
+  .phone .fallback strong { display: block; font-size: 20px; margin-bottom: 5px; }
+  .phone .fallback span { font-size: 13px; opacity: .8; line-height: 1.4; display: block; }
+  .badgeRow { display: flex; justify-content: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .badge { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 6px 10px; border-radius: 99px; border: 1px solid rgba(234,252,255,.18); opacity: .72; }
+  section { padding: 34px 0; }
+  h2 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.015em; margin: 0 0 12px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .card { background: linear-gradient(180deg, rgba(234,252,255,.07), rgba(234,252,255,.025)); border: 1px solid rgba(234,252,255,.12); border-radius: 22px; padding: 20px; }
+  .card .k { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); opacity: .85; margin-bottom: 10px; }
+  .card h3 { font-size: 19px; margin: 0 0 8px; font-weight: 600; }
+  .card p { margin: 0; font-size: 14px; line-height: 1.55; opacity: .78; }
+  .specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+  .spec { border-radius: 16px; padding: 14px; background: rgba(234,252,255,.045); border: 1px solid rgba(234,252,255,.1); }
+  .spec b { display: block; font-size: 20px; color: var(--cyan); font-weight: 600; margin-bottom: 3px; }
+  .spec span { font-size: 12px; opacity: .7; line-height: 1.35; display: block; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+  .shotList { display: grid; gap: 8px; }
+  .shotRow { display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 14px; background: rgba(234,252,255,.035); border: 1px solid rgba(234,252,255,.08); font-size: 13px; }
+  .shotRow b { width: 52px; flex: 0 0 52px; color: var(--cyan); font-weight: 600; }
+  .shotRow span { opacity: .78; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .links a { font-size: 13px; padding: 9px 13px; border-radius: 99px; border: 1px solid rgba(234,252,255,.16); text-decoration: none; opacity: .86; }
+  .links a:hover { opacity: 1; border-color: rgba(127,230,255,.5); }
+  footer { padding: 30px 0 46px; font-size: 13px; opacity: .58; line-height: 1.6; }
+  @media (max-width: 840px) {
+    .hero { grid-template-columns: 1fr; gap: 26px; }
+    .playerCol { order: -1; }
+    .phone { max-width: 320px; }
+    .grid { grid-template-columns: 1fr; }
+    .specs { grid-template-columns: 1fr 1fr; }
+    .two { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#top"><span class="dot"></span> LorrieEX Films</a>
+    <nav>
+      <a href="#film">Watch</a>
+      <a href="#look">The look</a>
+      <a href="#shotlist">The shots</a>
+      <a href="preview.html">Live preview</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Short film · 9:16 · 30 fps</div>
+        <h1>How Mai Linhi makes dancing look <em>effortless</em>.</h1>
+        <p class="lede">A Zack D. Films-style frame-by-frame explainer about the work hidden behind a clean K-pop cover: isolations, counts, the camera in the practice room, and the muscle memory that makes the stage look easy.</p>
+        <div class="cta">
+          <a class="btn primary" href="#film">Watch the film</a>
+          <a class="btn" href="preview.html">Open the 3D engine</a>
+        </div>
+        <div class="links">
+          <a href="https://youtube.com/@mai_linhi" target="_blank" rel="noopener">Mai Linhi on YouTube</a>
+          <a href="https://www.youtube.com/@ZackDFilms/shorts" target="_blank" rel="noopener">Zack D. Films reference</a>
+          <a href="https://github.com/skyn4391-glitch/lorrieex-films" target="_blank" rel="noopener">GitHub repository</a>
+        </div>
+      </div>
+      <div class="playerCol">
+        <div class="phone" id="film">
+          <video id="filmVideo" controls playsinline preload="metadata" poster="output/poster.jpg">
+            <source src="output/lorrieex-mai-linhi-short.mp4" type="video/mp4">
+          </video>
+          <div class="fallback" id="fallback">
+            <img src="output/test/hero.jpg" alt="Mai Linhi and the LorrieEX studio" onerror="this.style.display='none'">
+            <div class="fallbackText">
+              <strong>The film is rendering on the cloud PC.</strong>
+              <span>This page will play <code>output/lorrieex-mai-linhi-short.mp4</code> as soon as the GitHub Actions render commits it. The live 3D engine is already available in the meantime.</span>
+            </div>
+          </div>
+        </div>
+        <div class="badgeRow">
+          <span class="badge">1080 × 1920</span>
+          <span class="badge">30 fps</span>
+          <span class="badge">H.264</span>
+          <span class="badge">LorrieEX</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="look">
+      <div class="eyebrow">The locked look</div>
+      <h2>One studio, one lens, one grade — every video in the series.</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="k">Studio cyclorama</div>
+          <h3>Cyan, glossy and clean</h3>
+          <p>A screen-space radial gradient from #98bfd0 to #58abc5, a wet studio floor, softboxes, fog from 2.2 m to 7.5 m, and a LorrieEX neon in the mirror.</p>
+        </div>
+        <div class="card">
+          <div class="k">Camera language</div>
+          <h3>Macro push, pull back, whip, flip</h3>
+          <p>42° vertical lens, subject locked at 44% of frame height, one continuous monotone-cubic path per station. Card flips move between the studio, the isolation lab, the beat grid and the stage.</p>
+        </div>
+        <div class="card">
+          <div class="k">Finish</div>
+          <h3>Sub-frame accumulation</h3>
+          <p>16 sub-frames per final frame give motion blur, thin-lens depth of field, jittered soft shadows and anti-aliasing. Bloom 0.1, saturation 1.08, grain 0.012, vignette 0.93.</p>
+        </div>
+      </div>
+      <div class="specs">
+        <div class="spec"><b>16</b><span>sub-frames in final, 4 in preview</span></div>
+        <div class="spec"><b>42°</b><span>vertical lens, locked across every shot</span></div>
+        <div class="spec"><b>0.5</b><span>frame shutter, 1.5× on whip moves</span></div>
+        <div class="spec"><b>−14</b><span>LUFS voice and effects only, no music</span></div>
+      </div>
+    </section>
+
+    <section id="shotlist">
+      <div class="two">
+        <div>
+          <div class="eyebrow">What the film says</div>
+          <h2>The effort you don’t see.</h2>
+          <p class="lede" style="margin-bottom:14px">Mai Linhi’s covers of ILLIT, KATSEYE, IVE and NewJeans look easy because the hard part is already automatic. The film breaks that down in 38 seconds: isolate the body parts, lock them to the count, keep the face soft while the core works, record the run-through, fix one wrist, and run it again.</p>
+          <p class="lede" style="margin-bottom:0; font-size:15px; opacity:.7">The recurring LorrieEX character, Lorrie, appears alongside Mai and dancer Nova — the channel’s glamorous studio regulars, dressed for the same cyan stage.</p>
+        </div>
+        <div class="shotList">
+          <div class="shotRow"><b>Macro</b><span>Ankle strap and glossy heel on the beat — the hook starts inside the detail.</span></div>
+          <div class="shotRow"><b>Pull back</b><span>Mai Linhi in the cyan studio; the move is bigger than the footwork.</span></div>
+          <div class="shotRow"><b>X-ray</b><span>Head, shoulders, hips, knees — a Fresnel shell isolates each joint on its word.</span></div>
+          <div class="shotRow"><b>Beat grid</b><span>Top-down eight-count pads, half-time ring, double-time ring.</span></div>
+          <div class="shotRow"><b>Practice room</b><span>Phone on a tripod, rep stack, the one wrist that needs fixing, and again.</span></div>
+          <div class="shotRow"><b>Stage</b><span>Card flip to the KPOP-in-public stage and the LorrieEX billboard for the payoff.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    LorrieEX Films · built from the cinema-skill kit and the locked-look bible in <a href="style.md">style.md</a> and <a href="camera.md">camera.md</a>. The first film’s narration, camera moves and subjects live in <a href="story.json">story.json</a>. Rendered in the cloud with Three.js, Puppeteer and ffmpeg on GitHub Actions.
+  </footer>
+</div>
+<script>
+  const video = document.getElementById('filmVideo');
+  const fallback = document.getElementById('fallback');
+  const showFallback = () => { fallback.style.display = 'flex'; video.style.display = 'none'; };
+  video.addEventListener('error', showFallback, true);
+  const src = video.querySelector('source');
+  if (src) src.addEventListener('error', showFallback);
+  video.addEventListener('loadedmetadata', () => { fallback.style.display = 'none'; video.style.display = 'block'; });
+  // If the MP4 has not been rendered yet, probe it once.
+  if (!video.currentSrc) {
+    fetch('output/lorrieex-mai-linhi-short.mp4', { method: 'HEAD' }).then((r) => {
+      if (!r.ok) showFallback();
+    }).catch(() => {});
+  }
+</script>
+</body>
+</html>

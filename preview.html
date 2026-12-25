@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LorrieEX — How Mai Linhi Makes Dancing Look Effortless</title>
+<style>
+  @font-face {
+    font-family: "Fredoka";
+    src: url("assets/fonts/Fredoka.ttf") format("truetype");
+    font-weight: 300 700;
+    font-display: swap;
+  }
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #06151c; color: #eafcff; font-family: "Fredoka", system-ui, sans-serif; }
+  body { min-height: 100dvh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  #stageWrap { position: relative; width: min(100vw, calc(100dvh * 9 / 16)); aspect-ratio: 9 / 16; max-height: 100dvh; background: #58abc5; overflow: hidden; }
+  #stage { position: absolute; inset: 0; }
+  #film { width: 100%; height: 100%; display: block; }
+  #caption {
+    position: absolute; left: 50%; top: 78%; transform: translate(-50%, -50%) scale(.94);
+    width: 92%; text-align: center; text-transform: lowercase; line-height: 1.06;
+    color: #fff; font-family: "Fredoka", "Arial Rounded MT Bold", Arial, sans-serif; font-weight: 600;
+    font-size: 70px; letter-spacing: .02em; pointer-events: none; opacity: 0;
+    -webkit-text-stroke: 7px rgba(38,36,36,.95); paint-order: stroke fill;
+    text-shadow: 0 4px 16px rgba(16,24,28,.28);
+  }
+  #watermark {
+    position: absolute; left: 4.5%; top: 3.4%; z-index: 5;
+    font-family: "Fredoka", "Arial Rounded MT Bold", Arial, sans-serif; font-weight: 600;
+    font-size: 26px; letter-spacing: .07em; color: rgba(255,255,255,.58);
+    text-shadow: 0 2px 10px rgba(6,28,38,.55); pointer-events: none;
+  }
+  #loading {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 46%, #98bfd0, #58abc5 75%); color: #fff; z-index: 10; text-align: center; padding: 24px;
+    transition: opacity .35s ease;
+  }
+  #loading h1 { font-size: clamp(22px, 5vw, 44px); margin: 0 0 8px; letter-spacing: -.01em; }
+  #loading p { margin: 0; font-size: clamp(13px, 2.6vw, 18px); opacity: .82; max-width: 30em; }
+  #loading.hidden { opacity: 0; pointer-events: none; }
+  #ui {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; padding: 18px 16px 20px;
+    background: linear-gradient(to top, rgba(4,20,27,.82), rgba(4,20,27,0)); display: flex; flex-direction: column; gap: 10px;
+  }
+  #ui.hidden { display: none; }
+  #bar { height: 6px; background: rgba(255,255,255,.22); border-radius: 99px; overflow: hidden; cursor: pointer; }
+  #barFill { height: 100%; width: 0%; background: linear-gradient(90deg, #7fe6ff, #ff78b7); border-radius: 99px; }
+  #controls { display: flex; align-items: center; gap: 12px; }
+  button#play {
+    appearance: none; border: 0; border-radius: 99px; background: #fff; color: #07222c; font: inherit; font-weight: 600;
+    padding: 11px 20px; font-size: 17px; cursor: pointer; box-shadow: 0 6px 22px rgba(4,20,27,.35);
+  }
+  #time { font-size: 13px; opacity: .8; font-variant-numeric: tabular-nums; }
+  #hint { font-size: 12px; opacity: .62; margin-left: auto; text-align: right; }
+  html.render-mode body { display: block; overflow: hidden; background: #000; }
+  html.render-mode #stageWrap { width: auto; max-height: none; aspect-ratio: auto; overflow: visible; background: #000; }
+  html.render-mode #stage { position: relative; inset: auto; }
+  html.render-mode #ui, html.render-mode #loading { display: none !important; }
+</style>
+</head>
+<body>
+<div id="stageWrap">
+  <div id="stage">
+    <canvas id="film"></canvas>
+    <div id="caption"></div>
+    <div id="watermark">LorrieEX</div>
+  </div>
+  <div id="loading">
+    <h1>LorrieEX Films</h1>
+    <p id="loadingText">Building the studio, capturing reflections, loading the locked look…</p>
+  </div>
+  <div id="ui" class="hidden">
+    <div id="bar"><div id="barFill"></div></div>
+    <div id="controls">
+      <button id="play" type="button">Play</button>
+      <span id="time">0:00 / 0:00</span>
+      <span id="hint">live 3D preview · 4 sub-frames</span>
+    </div>
+  </div>
+</div>
+<audio id="audio" preload="auto" src="output/preview-audio.m4a"></audio>
+<script type="module">
+  import { createEngine } from './kit/engine.js';
+
+  const params = new URLSearchParams(location.search);
+  const renderMode = params.get('render') === '1';
+  if (renderMode) document.documentElement.classList.add('render-mode');
+
+  const canvas = document.getElementById('film');
+  const captionEl = document.getElementById('caption');
+  const loading = document.getElementById('loading');
+  const ui = document.getElementById('ui');
+  const playBtn = document.getElementById('play');
+  const bar = document.getElementById('bar');
+  const barFill = document.getElementById('barFill');
+  const timeEl = document.getElementById('time');
+  const audioEl = document.getElementById('audio');
+
+  const renderW = parseInt(params.get('w') || '1080', 10);
+  const renderH = parseInt(params.get('h') || '1920', 10);
+  const width = renderMode ? renderW : (parseInt(params.get('w') || '540', 10));
+  const height = renderMode ? renderH : (parseInt(params.get('h') || '960', 10));
+  const subframes = parseInt(params.get('subframes') || (renderMode ? '16' : '4'), 10);
+
+  canvas.width = width;
+  canvas.height = height;
+  if (renderMode) {
+    document.getElementById('stageWrap').style.width = width + 'px';
+    document.getElementById('stageWrap').style.height = height + 'px';
+    document.getElementById('stage').style.width = width + 'px';
+    document.getElementById('stage').style.height = height + 'px';
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+    captionEl.style.fontSize = (70 * width / 1080) + 'px';
+    captionEl.style.webkitTextStroke = (7 * width / 1080) + 'px rgba(38,36,36,.95)';
+  }
+
+  let engine = null;
+  try {
+    engine = await createEngine({
+      canvas,
+      captionEl,
+      width,
+      height,
+      subframes,
+      renderMode,
+      audioEl: renderMode ? null : audioEl,
+    });
+  } catch (err) {
+    console.error(err);
+    loading.classList.remove('hidden');
+    document.getElementById('loadingText').textContent = 'Could not build the film: ' + (err && err.message ? err.message : err);
+    throw err;
+  }
+
+  window.__FILM__ = engine;
+  window.__FILM_INFO__ = {
+    totalFrames: engine.totalFrames,
+    fps: engine.fps,
+    width: engine.width,
+    height: engine.height,
+    duration: engine.duration,
+    subframes: engine.subframes,
+  };
+  window.renderAtTime = (t) => engine.renderAtTimeAndWait(t);
+  window.renderFrame = (f) => engine.renderFrame(f);
+  window.__FILM_READY__ = true;
+
+  if (renderMode) {
+    await engine.renderAtTimeAndWait(0);
+  } else {
+    loading.classList.add('hidden');
+    ui.classList.remove('hidden');
+    const fmt = (s) => {
+      s = Math.max(0, s);
+      const m = Math.floor(s / 60);
+      const r = Math.floor(s % 60).toString().padStart(2, '0');
+      return `${m}:${r}`;
+    };
+    const syncUi = () => {
+      const t = engine.previewTime;
+      barFill.style.width = Math.min(100, (t / engine.duration) * 100) + '%';
+      timeEl.textContent = `${fmt(t)} / ${fmt(engine.duration)}`;
+      playBtn.textContent = audioEl.paused ? (t > 0.05 ? 'Resume' : 'Play') : 'Pause';
+    };
+    setInterval(syncUi, 120);
+    syncUi();
+    playBtn.addEventListener('click', () => {
+      if (audioEl.paused) engine.startPreview(); else engine.stopPreview();
+      syncUi();
+    });
+    bar.addEventListener('click', (e) => {
+      const r = bar.getBoundingClientRect();
+      const u = (e.clientX - r.left) / r.width;
+      engine.seekPreview(u * engine.duration);
+      syncUi();
+    });
+    audioEl.addEventListener('ended', () => { engine.seekPreview(0); syncUi(); });
+    audioEl.addEventListener('error', () => { /* visual preview still runs without audio */ });
+  }
+</script>
+</body>
+</html>

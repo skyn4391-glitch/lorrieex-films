@@ -1,0 +1,96 @@
+name: Render test sheet
+
+on:
+  push:
+    paths:
+      - 'story.json'
+      - 'kit/**'
+      - 'renderer/**'
+      - 'tts.py'
+      - 'preview.html'
+      - 'assets/**'
+      - '.github/workflows/render-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    if: ${{ github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[final]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libnss3 libatk-bridge2.0-0 libgbm1 libasound2 libxkbcommon0 \
+            libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libpango-1.0-0 libcairo2 fonts-noto-color-emoji
+
+      - name: Install Node and Python dependencies
+        run: |
+          npm install --no-audit --no-fund
+          python3 -m pip install --quiet --upgrade pip
+          python3 -m pip install --quiet edge-tts numpy
+
+      - name: Generate narration and test frames
+        run: |
+          set +e
+          python3 tts.py > tts.log 2>&1
+          TTS_STATUS=$?
+          RENDER_STATUS=99
+          if [ $TTS_STATUS -eq 0 ]; then
+            node renderer/render.mjs --mode test > render.log 2>&1
+            RENDER_STATUS=$?
+          else
+            echo "tts.py failed; skipping render" > render.log
+          fi
+          echo "TTS_STATUS=$TTS_STATUS RENDER_STATUS=$RENDER_STATUS" > status.txt
+          if [ $TTS_STATUS -ne 0 ] || [ $RENDER_STATUS -ne 0 ]; then
+            mkdir -p output/test
+            {
+              echo "TTS_STATUS=$TTS_STATUS RENDER_STATUS=$RENDER_STATUS"
+              echo "--- tts.log ---"
+              tail -n 100 tts.log
+              echo "--- render.log ---"
+              tail -n 180 render.log
+            } > output/test/error.txt
+          fi
+          echo "--- tts.log ---"; tail -n 30 tts.log
+          echo "--- render.log ---"; tail -n 60 render.log
+          exit 0
+
+      - name: Commit test results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in output/timing.json output/preview-audio.m4a output/tts-report.txt \
+                   output/test/contact-sheet.jpg output/test/hero.jpg output/test/report.txt output/test/error.txt; do
+            if [ -e "$f" ]; then git add "$f"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit"
+            exit 0
+          fi
+          git commit -m "Update test render [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 3
+          done
+          exit 1

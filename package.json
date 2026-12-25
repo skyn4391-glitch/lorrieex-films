@@ -1,0 +1,15 @@
+{
+  "name": "lorrieex-films",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LorrieEX Films — Zack D. Films-style 3D Shorts pipeline and the first Mai Linhi film.",
+  "scripts": {
+    "render:test": "node renderer/render.mjs --mode test",
+    "render:final": "node renderer/render.mjs --mode final",
+    "serve": "node renderer/server.mjs"
+  },
+  "dependencies": {
+    "puppeteer": "23.11.1"
+  }
+}
