@@ -128,20 +128,20 @@ In this film:
 
 | subject | c | r | used for |
 |---|---|---|---|
-| `mai_body` | 0, 1.24, 0.03 | 0.17 | line 1 opening push-in on the outfit and silhouette |
-| `mai_face` | 0.025, 1.59, 0.09 | 0.085 | reserved beauty portrait subject |
-| `mai` | 0, 1.02, 0.02 | 0.34 | lines 2–3, 13 |
-| `mai_core` | 0, 1.14, 0.02 | 0.30 | line 9 face + core glow |
-| `lorrie` | 0.80, 1.00, 0.12 | 0.34 | line 10 whip around to her back/three-quarter outfit |
+| `mai_body` | 0, 1.14, 0.03 | 0.19 | line 1 opening push-in on the outfit and silhouette |
+| `mai_face` | 0.02, 1.50, 0.09 | 0.09 | reserved beauty portrait subject |
+| `mai` | 0, 1.00, 0.02 | 0.34 | lines 2–3, 13 |
+| `mai_core` | 0, 1.04, 0.02 | 0.33 | line 9 face + core glow |
+| `lorrie` | 0.82, 1.00, 0.12 | 0.34 | line 10 whip around to her back/three-quarter outfit |
 | `body` | 0, 1.18, 0 | 0.62 | lines 4–6 X-ray isolation |
 | `grid` | 0, 0.40, 0 | 1.12 | lines 7–8 beat grid |
-| `studio_wide` | 0.20, 1.09, 0.05 | 0.92 | line 11 practice room |
+| `studio_wide` | 0.20, 1.04, 0.05 | 0.92 | line 11 practice room |
 | `phone` | 0.94, 1.36, 1.20 | 0.22 | line 12 phone / wrist fix |
 | `rep_stack` | 2.05, 0.95, −0.30 | 0.44 | line 14 reps |
 | `cover_wall` | 0, 1.35, −1.48 | 1.48 | line 15 cover arches |
-| `trio` | 0, 1.15, 0.06 | 1.00 | line 16 trio pull-back |
-| `mai_stage` | 0, 1.00, 0.02 | 0.36 | lines 17–18 stage Mai |
-| `stage_wide` | 0, 1.18, 0 | 0.95 | line 19 stage finale |
+| `trio` | 0, 1.03, 0.06 | 1.0 | line 16 trio pull-back |
+| `mai_stage` | 0, 0.98, 0.02 | 0.36 | lines 17–18 stage Mai |
+| `stage_wide` | 0, 1.13, 0 | 1.0 | line 19 stage finale |
 
 `heel` and `mai_eye` remain defined as spare detail subjects, but this cut opens on `mai_body`.
 

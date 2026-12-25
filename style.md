@@ -97,7 +97,7 @@ The supplied `cinema-skill.zip` is a Blender production method. Its house rules 
 - **Floating displays are real objects at different depths.** They must parallax against the subject. Our isolation HUD panels sit at three depths and bob independently.
 - **Check the first, middle and last frame.** Camera, labels and hero props must be inside frame for the entire move. Our camera framing is checked at the keyframes, and the test sheet samples start/middle/end of every beat.
 - **Time one frame before the full render.** If a render is too slow, lower samples before resolution. Our final render is split into 150-frame chunks across parallel GitHub Actions runners; the preview uses 4 sub-frames and the final uses 16.
-- **No hero animal, person or hand from scratch** is a Blender rule that would have blocked this production (no Blender MCP was connected). We solved it by building stylised procedural rigs in Three.js with real metres, curated outfits and a repeatable actor builder, and by keeping faces and bodies deliberately stylised rather than pretending to be scanned humans.
+- **No hero animal, person or hand from scratch** is a Blender rule that would have blocked this production (no Blender MCP was connected). We solved it by importing real scanned-avatar assets instead: Microsoft Rocketbox rigged adults via Avatar Studio (MIT licence) in `assets/avatars/*.glb`, each with an ARKit face rig, Mixamo skeleton and 13 mocap clips. `kit/avatars.js` loads them, recolours and shapes them, applies held mocap poses blended with a procedural dance overlay, and drives facial expressions from ARKit blendshapes. The old procedural primitive rigs in `kit/actors.js` and `kit/anatomy.js` are kept as reference only.
 - **Originality.** Every logo, cover, name and design is original. The only real names are used as factual subject labels (Mai Linhi, ILLIT, KATSEYE, IVE, NewJeans) and are spoken by the narrator/captions, not rendered as brand logos in the scene.
 - **Sound is not in the Blender skill.** We extended it: edge-tts narration, word-boundary caption timing, subtle procedural SFX on visible events, no music, −14 LUFS / −1.5 dB true peak.
 
@@ -122,12 +122,16 @@ The film does not claim private knowledge of Mai Linhi’s routine. It names her
 
 ## 6. LorrieEX casting and wardrobe
 
-The channel’s creative direction is adult, confident and glamorous. All characters are adults.
+The channel’s creative direction is adult, confident and glamorous. All characters are adults and are portrayed by adult Rocketbox avatars. All skin, hair, face and outfit textures come from the avatars themselves; colour, body shape, clothing recolour and Lorrie’s accessories are applied on top in `kit/avatars.js`.
 
-- **Lorrie** — the recurring LorrieEX character. Hourglass figure, slightly fuller bust and hips, long black high ponytail with a pink ribbon, red lips, gold hoops. Signature outfit: deep crimson glossy corset bodysuit with black trim and a small LorrieEX chest and back mark, sheer black stockings (33% opacity) with garter straps, high-cut back with exposed stockinged glutes and a black thong strap, red-soled stilettos. She is always styled as the most sexualised person in the frame, and the film gives her a dedicated three-quarter rear whip shot (line 10) so the signature outfit is actually seen; the styling stays in the lane of lingerie-inspired stage wear, not nudity.
-- **Mai Linhi** — the subject of the first film. Styled as a K-pop cover dancer: black cropped stage top with a silver chain, high-waisted black shorts with a pink belt, knee-high glossy platform boots, dark brown high ponytail with bangs, coral pink lips. She is the best dancer in the room and the camera treats her as the star.
-- **Nova** — a trans woman cover dancer in the crew, tall with long sleek black hair, a cobalt-blue glossy bodysuit with silver-lilac trim and a small trans-flag ribbon on her wrist and belt, sheer dark tights, ankle boots and silver hoops. She is presented as glamorous, confident and fully one of the dancers, never as a punchline.
+- **Lorrie** (recurring LorrieEX character) — `assets/avatars/mei.glb`, height 1.71 m, hourglass shape via Hips [1.07, 1, 1.10] / Spine2 [1.03, 1, 1.06] bone scaling. Her camisole is recoloured to deep crimson in-texture; on top of the rig `createLorrieOverlay` adds a black waist corset with crimson trim and gold buckle, four crimson garter straps, two thigh bands with gold studs and red-soled stiletto heels (the avatar’s flat shoes are hidden). She wears a small LorrieEX chest mark and the line 10 rear whip shows her LorrieEX back mark. She is always styled as the most sexualised person in the frame; styling stays in the lane of lingerie-inspired stage wear, not nudity.
+- **Mai Linhi** (subject of the first film) — `assets/avatars/priya.glb`, height 1.67 m, long dark hair, casual tee and jeans tinted dark slate `#515763`, shaped with Hips [1.03, 1, 1.04] / Spine2 [1.02, 1, 1.03]. She is the best dancer in the room and the camera treats her as the star.
+- **Nova** (trans woman cover dancer in the crew) — `assets/avatars/olivia.glb`, height 1.77 m, auburn hair, blue shirt with black pencil skirt and knee boots, tinted pale blue `#b9c9ff`, shaped with Hips [1.02, 1, 1.03] / Spine2 [1.02, 1, 1.03]. She is presented as glamorous, confident and fully one of the dancers, never as a punchline.
+- **X-ray body** — a second load of `mei.glb` (height 1.70 m) whose meshes are replaced with translucent glowing cyan material, used on the isolation lab pedestal.
 - All three have distinct silhouettes, hair and colour accents so they read in a 360-pixel contact sheet.
+
+### Mocap performance
+The Rocketbox mocap clips are everyday gestures rather than K-pop choreography. The film therefore **holds** each clip on its best frame (for example `Argue` at 0.15 = hand on hip, `Argue` at 0.35 = hands on hips, `Cheer` at 0.35 = one arm high, `Cheer` at 0.55 = arms open, `Wave` at 0.35 = arm raised, `Idle` at 0.5 = relaxed) while `applyDanceOverlay` supplies beat sway and bounce, and `applyIsolationOverlay` adds the head/shoulders/hips/knees isolation on line 5. When consecutive lines use the same clip, `applyBlendedState` interpolates the hold fraction for a continuous pose change. `Clap` and `Talk` are played moving for count and explaining lines.
 
 ### Watermark rules
 - Every outfit has a small `LorrieEX` tag on the back waistband; Lorrie and Nova also get a small front/hip mark.
@@ -141,8 +145,9 @@ The channel’s creative direction is adult, confident and glamorous. All charac
 - `kit/look.js` — the locked table above, re-exported as `LOOK` from `kit/engine.js`.
 - `kit/cam.js` — lens, moves, monotone-cubic camera paths, card flip timing.
 - `kit/props.js` — materials, procedural textures, watermarks, small props.
-- `kit/anatomy.js` — `TISSUE`, real-scale skeleton `DIM`, Fresnel X-ray dancer.
-- `kit/actors.js` — Lorrie, Mai and Nova rigs, face/hair/wardrobe and pure-function pose library.
+- `kit/anatomy.js` — legacy `TISSUE`, real-scale skeleton `DIM`, Fresnel X-ray dancer (reference only; the film now uses the translucent Rocketbox X-ray body).
+- `kit/actors.js` — legacy procedural Lorrie/Mai/Nova rigs (reference only).
+- `kit/avatars.js` — Rocketbox GLB loader, avatar defs/shape, outfit recolour, ARKit expressions, clip-hold blending, dance/isolation overlays, Lorrie corset/garter/stiletto overlay.
 - `kit/sets.js` — studio, isolation lab, beat grid and stage.
 - `kit/story.js` — timing + word-synced caption chunks + subjects.
 - `kit/engine.js` — Three.js scene, reflections, sub-frame accumulation, bloom/grade, card flips.

@@ -24,8 +24,10 @@ A Zack D. Films-style, frame-by-frame 3D Shorts pipeline built from the cinema-s
 | `kit/look.js` | `LOOK`: the locked series values (re-exported from `kit/engine.js`) |
 | `kit/cam.js` | lens, moves, monotone-cubic paths, flip transitions |
 | `kit/props.js` | materials, procedural textures, LorrieEX watermarks, props |
-| `kit/anatomy.js` | `TISSUE`, real-scale `DIM`, Fresnel X-ray dancer |
-| `kit/actors.js` | Lorrie, Mai Linhi and Nova rigs, faces, hair, wardrobe, pose library |
+| `kit/avatars.js` | realistic Rocketbox GLB avatars (ARKit face rigs, Mixamo skeletons, 13 mocap clips), outfit recolour, body shaping, clip-hold pose blending, Lorrie stage overlay |
+| `assets/avatars/*.glb` | Microsoft Rocketbox avatars via Avatar Studio (MIT licence): `priya` = Mai Linhi, `mei` = Lorrie and the X-ray body, `olivia` = Nova |
+| `kit/anatomy.js` | legacy `TISSUE`, real-scale `DIM`, Fresnel X-ray dancer (reference only) |
+| `kit/actors.js` | legacy procedural Lorrie/Mai/Nova rigs (reference only) |
 | `kit/sets.js` | studio, isolation lab, beat grid and stage stations |
 | `kit/story.js` | timeline, word-synced captions, subjects |
 | `kit/engine.js` | scene composition, one-time reflection capture, sub-frame accumulation, bloom/grade/vignette/grain, card flips, captions |
@@ -49,3 +51,4 @@ The project never needs a local build step: `index.html` and `preview.html` are 
 - Reference style: Zack D. Films public Shorts, including the three 4K reference breakdowns in the brief (seal-gut parka, Martingale strategy, the honest mechanic).
 - Subject research: Mai Linhi’s public YouTube channel, `https://youtube.com/@mai_linhi` (729K subscribers, 3.2K videos at the time of research; ILLIT, KATSEYE, IVE, NewJeans, KPOP in public, fancams, one-take covers, bloopers, karaoke and practice-room clips).
 - All characters and outfits are original designs. All characters are adults. The rendered 3D scenes are original and contain no third-party footage or music.
+- Character avatars: Microsoft Rocketbox library via Avatar Studio (`https://github.com/memoriesrohit/avatar-studio`), MIT licence; the GLB models in `assets/avatars/` are converted from those open assets and the rest of the scene, animation, styling and rendering is original.
