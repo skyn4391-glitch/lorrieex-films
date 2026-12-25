@@ -5,6 +5,7 @@ import { MOVES } from './cam.js';
 
 export const SUBJECTS = {
   heel: { c: [0.10, 0.06, 0.06], r: 0.13, front: [0, 0, 1] },
+  mai_body: { c: [0.0, 1.24, 0.03], r: 0.17, front: [0, 0, 1] },
   mai_face: { c: [0.025, 1.59, 0.09], r: 0.085, front: [0, 0, 1] },
   mai_eye: { c: [0.056, 1.592, 0.100], r: 0.055, front: [0, 0, 1] },
   mai: { c: [0.0, 1.02, 0.02], r: 0.34, front: [0, 0, 1] },
