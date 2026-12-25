@@ -17,8 +17,9 @@ test 11: t=43.42s f=1303 -> output/test/frames/test_11.png
 test 12: t=47.50s f=1425 -> output/test/frames/test_12.png
 test 13: t=50.82s f=1524 -> output/test/frames/test_13.png
 test 14: t=59.21s f=1776 -> output/test/frames/test_14.png
+stability check: output/test/stability.jpg after 16 sequential frames
 contact sheet: output/test/contact-sheet.jpg
 hero: output/test/hero.jpg @ t=47.31s
 page errors:
 CONSOLE: Failed to load resource: the server responded with a status of 404 (Not Found)
-elapsed: 56.9 s
+elapsed: 52.1 s
