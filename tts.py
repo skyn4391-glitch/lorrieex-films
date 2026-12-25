@@ -44,31 +44,63 @@ def decode_mp3(mp3_path: Path) -> np.ndarray:
 
 
 async def synth_line(text: str, idx: int, tmpdir: Path):
-    last_err = None
-    for attempt in range(4):
+    comm = edge_tts.Communicate(text, VOICE, rate=RATE, pitch=PITCH)
+
+    async def collect():
+        audio = bytearray()
+        boundaries = []
+        async for chunk in comm.stream():
+            if chunk["type"] == "audio":
+                audio.extend(chunk["data"])
+            elif chunk["type"] == "WordBoundary":
+                boundaries.append({
+                    "text": chunk.get("text", ""),
+                    "offset": float(chunk.get("offset", 0)) / 1e7,
+                    "duration": float(chunk.get("duration", 0)) / 1e7,
+                })
+        return audio, boundaries
+
+    audio, boundaries = await asyncio.wait_for(collect(), timeout=14.0)
+    if not audio:
+        raise RuntimeError("edge-tts returned no audio")
+    mp3 = tmpdir / f"line_{idx:02d}.mp3"
+    mp3.write_bytes(bytes(audio))
+    pcm = decode_mp3(mp3)
+    return pcm, boundaries
+
+
+def synth_espeak(text: str, idx: int, tmpdir: Path):
+    """Offline fallback voice so a blocked TTS endpoint never stops the film."""
+    wav = tmpdir / f"line_{idx:02d}.wav"
+    attempts = [
+        ["espeak-ng", "-v", "en-us+m3", "-s", "158", "-p", "38", "-w", str(wav), text],
+        ["espeak-ng", "-v", "en-us", "-s", "158", "-p", "38", "-w", str(wav), text],
+    ]
+    last = None
+    for cmd in attempts:
         try:
-            comm = edge_tts.Communicate(text, VOICE, rate=RATE, pitch=PITCH)
-            audio = bytearray()
-            boundaries = []
-            async for chunk in comm.stream():
-                if chunk["type"] == "audio":
-                    audio.extend(chunk["data"])
-                elif chunk["type"] == "WordBoundary":
-                    boundaries.append({
-                        "text": chunk.get("text", ""),
-                        "offset": float(chunk.get("offset", 0)) / 1e7,
-                        "duration": float(chunk.get("duration", 0)) / 1e7,
-                    })
-            if not audio:
-                raise RuntimeError("edge-tts returned no audio")
-            mp3 = tmpdir / f"line_{idx:02d}.mp3"
-            mp3.write_bytes(bytes(audio))
-            pcm = decode_mp3(mp3)
-            return pcm, boundaries
-        except Exception as e:  # network / 403 / temporary edge-tts errors
-            last_err = e
-            await asyncio.sleep(1.5 * (attempt + 1))
-    raise RuntimeError(f"edge-tts failed on line {idx}: {last_err}")
+            subprocess.run(cmd, check=True, capture_output=True)
+            last = None
+            break
+        except Exception as e:
+            last = e
+    if last is not None:
+        raise last
+    with wave.open(str(wav), "rb") as w:
+        sr = w.getframerate()
+        ch = w.getnchannels()
+        raw = w.readframes(w.getnframes())
+        pcm = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+        if ch > 1:
+            pcm = pcm.reshape(-1, ch).mean(axis=1)
+    if sr != SR:
+        # resample with ffmpeg for a clean 48 kHz timeline
+        proc = subprocess.run(
+            ["ffmpeg", "-v", "error", "-i", str(wav), "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
+            check=True, capture_output=True,
+        )
+        pcm = np.frombuffer(proc.stdout, dtype=np.int16).astype(np.float32) / 32768.0
+    return pcm, []
 
 
 def align_words(tokens, boundaries, line_start, speech_dur):
@@ -190,11 +222,23 @@ async def main():
     tmpdir = Path(tempfile.mkdtemp(prefix="lorrieex-tts-"))
     pcm_chunks = []
     tts_boundaries = []
+    voice_engine = "edge-tts"
     try:
         for i, line in enumerate(lines):
             say = line.get("say") or line["text"]
             print(f"[tts] {i + 1:02d}/{len(lines)} {say[:70]}", flush=True)
-            pcm, bounds = await synth_line(say, i, tmpdir)
+            pcm = None
+            bounds = []
+            if voice_engine == "edge-tts":
+                try:
+                    pcm, bounds = await synth_line(say, i, tmpdir)
+                except Exception as e:
+                    # Endpoint blocked or too slow: switch the whole film to the
+                    # offline voice rather than waiting on retries for every line.
+                    print(f"[tts] edge-tts unavailable ({e}); switching to espeak-ng fallback", flush=True)
+                    voice_engine = "espeak-ng"
+            if pcm is None:
+                pcm, bounds = synth_espeak(say, i, tmpdir)
             pcm_chunks.append(pcm)
             tts_boundaries.append(bounds)
     finally:
@@ -234,7 +278,7 @@ async def main():
         cursor = line_end
 
     total = round(cursor + FINAL_TAIL, 4)
-    timeline = {"fps": 30, "total": total, "voice": VOICE, "range": RATE, "pitch": PITCH, "lines": timing_lines}
+    timeline = {"fps": 30, "total": total, "voice": VOICE if voice_engine == "edge-tts" else "espeak-ng en-us+m3", "engine": voice_engine, "range": RATE, "pitch": PITCH, "lines": timing_lines}
     (OUT / "timing.json").write_text(json.dumps(timeline, indent=2), encoding="utf-8")
 
     n_total = int(math.ceil(total * SR))
@@ -332,7 +376,7 @@ async def main():
 
     report = [
         "LorrieEX narration report",
-        f"voice: {VOICE}  rate: {RATE}  pitch: {PITCH}",
+        f"engine: {voice_engine}  voice: {VOICE if voice_engine == 'edge-tts' else 'espeak-ng en-us+m3'}  rate: {RATE}  pitch: {PITCH}",
         f"lines: {len(timing_lines)}",
         f"total duration: {total:.2f} s  ({int(round(total * 30))} frames @ 30 fps)",
         f"loudness target: -14 LUFS, true peak under -1.5 dB",

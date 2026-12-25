@@ -116,9 +116,9 @@ export function buildStudio() {
   const neon = makeLogoPlane('LorrieEX', 2.25, 0.70, {
     color: '#ffe5f2', glowColor: '#ff4fa3', glowBlur: 46, fontPx: 92, outline: 'rgba(255,79,163,.55)',
   });
-  neon.position.set(0, 2.92, -2.16);
+  neon.position.set(0, 2.55, -2.16);
   group.add(neon);
-  const neonHalo = halo('#ff4fa3', [3.6, 1.5, 1], 0.28, [0, 2.92, -2.20]);
+  const neonHalo = halo('#ff4fa3', [3.6, 1.5, 1], 0.28, [0, 2.55, -2.20]);
   group.add(neonHalo);
 
   // barre
@@ -180,9 +180,8 @@ export function buildStudio() {
   softR.rotation.y = -0.88;
   group.add(softR);
   const topRing = makeRing(1.45, 0.045, '#f4fdff', { segments: 64 });
-  topRing.rotation.x = 0;
+  topRing.rotation.x = Math.PI / 2;
   topRing.position.set(0, 3.55, -0.35);
-  topRing.scale.set(1.0, 0.62, 1.0);
   group.add(topRing);
   const topHalo = halo('#dff6ff', [4.4, 2.2, 1], 0.2, [0, 3.5, -0.6]);
   group.add(topHalo);

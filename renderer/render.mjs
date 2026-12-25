@@ -81,7 +81,7 @@ async function openFilmPage(browser, port, w, h, sf) {
   const url = `http://127.0.0.1:${port}/preview.html?render=1&w=${w}&h=${h}&subframes=${sf}`;
   await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 120000 });
   try {
-    await page.waitForFunction('window.__FILM_READY__ === true', { timeout: 300000 });
+    await page.waitForFunction('window.__FILM_READY__ === true', { timeout: 120000 });
   } catch (e) {
     const info = await page.evaluate(() => ({
       ready: window.__FILM_READY__,
