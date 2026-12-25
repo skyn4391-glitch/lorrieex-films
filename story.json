@@ -7,12 +7,12 @@
       "text": "You see Mai hit every beat without missing.",
       "say": "You see My Lin-hee hit every beat without missing.",
       "station": "studio", "move": "macroPush", "on": "mai_face", "gap": 0.05,
-      "cam": { "from": { "az": -8, "el": 2, "fill": 0.82 }, "to": { "az": 2, "el": 4, "fill": 1.00 } }
+      "cam": { "from": { "az": -8, "el": 2, "fill": 0.66 }, "to": { "az": 2, "el": 4, "fill": 0.92 } }
     },
     {
       "text": "It looks easy, right?",
       "station": "studio", "move": "pullBack", "on": "mai", "gap": 0.14,
-      "cam": { "from": { "az": -4, "el": 8, "fill": 1.35 }, "to": { "az": 8, "el": 11, "fill": 0.64 } }
+      "cam": { "from": { "az": -4, "el": 8, "fill": 1.05 }, "to": { "az": 8, "el": 11, "fill": 0.64 } }
     },
     {
       "text": "But she doesn't just dance it.",

@@ -198,17 +198,17 @@ function buildFace(headGroup, outfit, mats) {
     headGroup.add(group);
     const white = add(group, new THREE.SphereGeometry(0.020, 18, 12), mats.eyeWhite,
       [0, 0, 0], [0, 0, 0], [1.08, 0.64, 0.55], false);
-    const iris = add(group, new THREE.SphereGeometry(0.0095, 16, 12), mats.iris,
+    const iris = add(group, new THREE.SphereGeometry(0.0100, 16, 12), mats.iris,
       [0, 0, 0.0075], [0, 0, 0], [1, 1, 0.55], false);
-    const highlight = add(group, new THREE.SphereGeometry(0.0025, 8, 6), mats.whiteGlow,
-      [0.0035, 0.0018, 0.0142], [0, 0, 0], [1, 1, 1], false);
+    const highlight = add(group, new THREE.SphereGeometry(0.0026, 8, 6), mats.whiteGlow,
+      [0.0035, 0.0020, 0.0144], [0, 0, 0], [1, 1, 1], false);
     const lash = add(group, new THREE.CapsuleGeometry(0.0032, 0.036, 4, 8), mats.lash,
-      [sx * 0.002, 0.0150, 0.0160], [0, 0, Math.PI / 2 + sx * 0.10], [1, 1, 1], false);
+      [sx * 0.002, 0.0170, 0.0160], [0, 0, Math.PI / 2 + sx * 0.10], [1, 1, 1], false);
     // upper and lower lids make an almond eye instead of a round ball
     add(group, new THREE.SphereGeometry(0.0205, 16, 10), mats.skin,
-      [sx * 0.002, 0.0115, 0.0035], [0, 0, 0], [1.10, 0.38, 0.58], false);
+      [sx * 0.002, 0.0135, 0.0035], [0, 0, 0], [1.10, 0.33, 0.58], false);
     add(group, new THREE.SphereGeometry(0.0200, 16, 10), mats.skin,
-      [sx * 0.002, -0.0132, 0.0025], [0, 0, 0], [1.04, 0.22, 0.54], false);
+      [sx * 0.002, -0.0148, 0.0025], [0, 0, 0], [1.04, 0.20, 0.54], false);
     // soft eyeshadow
     add(group, new THREE.SphereGeometry(0.018, 12, 8), mats.shadowMat,
       [sx * 0.002, 0.010, 0.003], [0, 0, 0], [1.16, 0.66, 0.24], false);
@@ -216,24 +216,24 @@ function buildFace(headGroup, outfit, mats) {
     parts.eyes[name] = group;
   }
 
-  // brows
+  // brows — softly arched, friendly rather than stern
   for (const [name, sx] of [['L', -1], ['R', 1]]) {
-    const brow = add(headGroup, new THREE.CapsuleGeometry(0.0034, 0.031, 4, 8), mats.brow,
-      [sx * 0.037, 0.052, 0.080], [0, 0, Math.PI / 2 - sx * 0.12], [1, 1, 0.8], false);
+    const brow = add(headGroup, new THREE.CapsuleGeometry(0.0030, 0.029, 4, 8), mats.brow,
+      [sx * 0.037, 0.050, 0.080], [0, 0, Math.PI / 2 + sx * 0.10], [1, 1, 0.8], false);
     brow.userData = { baseY: brow.position.y, baseX: brow.position.x, baseRot: brow.rotation.z, sx };
     parts.brows[name] = brow;
   }
 
   // nose bridge + slim tip
-  add(headGroup, new THREE.CapsuleGeometry(0.006, 0.028, 4, 8), skin, [0, 0.030, 0.084], [0, 0, 0], [1, 1, 0.8], false);
-  add(headGroup, new THREE.SphereGeometry(0.012, 14, 10), skin, [0, 0.000, 0.090], [0, 0, 0], [0.72, 1.15, 0.82], false);
+  add(headGroup, new THREE.CapsuleGeometry(0.005, 0.024, 4, 8), skin, [0, 0.030, 0.083], [0, 0, 0], [1, 1, 0.8], false);
+  add(headGroup, new THREE.SphereGeometry(0.0115, 14, 10), skin, [0, 0.000, 0.089], [0, 0, 0], [0.70, 1.10, 0.80], false);
 
   // mouth with corners that lift on a smile
   const mouth = new THREE.Group();
   mouth.position.set(0, -0.043, 0.083);
   headGroup.add(mouth);
-  add(mouth, new THREE.SphereGeometry(0.021, 14, 10), lipMat, [0, 0.003, 0], [0, 0, 0], [0.96, 0.23, 0.42], false);
-  add(mouth, new THREE.SphereGeometry(0.020, 14, 10), lipMat, [0, -0.003, 0.002], [0, 0, 0], [0.92, 0.30, 0.45], false);
+  add(mouth, new THREE.SphereGeometry(0.021, 14, 10), lipMat, [0, 0.003, 0], [0, 0, 0], [1.00, 0.25, 0.43], false);
+  add(mouth, new THREE.SphereGeometry(0.020, 14, 10), lipMat, [0, -0.003, 0.002], [0, 0, 0], [0.96, 0.33, 0.46], false);
   parts.mouth = mouth;
   parts.corners = [];
   for (const sx of [-1, 1]) {
@@ -828,7 +828,7 @@ export function applyTarget(d, T, t, opts = {}) {
     const iris = e.userData.iris;
     const ib = e.userData.irisBase;
     iris.position.set(ib.x + T.eyeX * 0.0042, ib.y + T.eyeY * 0.0032, ib.z);
-    e.userData.highlight.position.set(0.0035 + T.eyeX * 0.0042, 0.0018 + T.eyeY * 0.0032, 0.0142);
+    e.userData.highlight.position.set(0.0035 + T.eyeX * 0.0042, 0.0020 + T.eyeY * 0.0032, 0.0144);
 
     const brow = d.face.brows[side];
     brow.position.y = brow.userData.baseY + 0.008 * browRaise + 0.002 * Math.sin(t * 1.1 + seed);
