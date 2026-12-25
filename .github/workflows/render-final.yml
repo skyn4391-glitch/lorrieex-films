@@ -194,7 +194,7 @@ jobs:
           import json
           t = json.load(open('output/timing.json'))
           fps = t.get('fps', 30)
-          picks = [(0, 0.55, '01-macro-heel'), (1, 0.62, '02-mai-linhi'), (4, 0.5, '03-isolation'), (7, 0.65, '04-beat-grid'), (14, 0.6, '05-cover-wall'), (15, 0.9, 'poster'), (18, 0.92, '06-stage-final')]
+          picks = [(0, 0.55, '01-macro-heel'), (1, 0.62, '02-mai-linhi'), (4, 0.5, '03-isolation'), (7, 0.65, '04-beat-grid'), (14, 0.6, '05-cover-wall'), (17, 0.6, '06-stage-smile'), (18, 0.98, 'poster'), (18, 0.9, '07-stage-final')]
           for idx, u, name in picks:
               ln = t['lines'][min(idx, len(t['lines']) - 1)]
               f = round((ln['start'] + (ln['end'] - ln['start']) * u) * fps)
