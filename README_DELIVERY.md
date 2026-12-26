@@ -27,8 +27,8 @@
   animation, renders the 16-frame storyboard, a 4 s motion test and a caption
   burn-in check, then commits artifacts.
 - Final film: commit a change with `[v2final]` in the message
-  (`Blender v2 final film` workflow): prepare → 19 parallel EEVEE Next chunks of
-  64 frames at 1080×1920 16 samples → ffmpeg H.264 High / yuv420p / AAC 192k,
+  (`Blender v2 final film` workflow): prepare → 16 parallel EEVEE Next chunks of
+  76 frames at 1080×1920 16 samples → ffmpeg H.264 High / yuv420p / AAC 192k,
   ASS caption burn-in, release v2.0.0 upload, and commit.
 
 ## Cast (all fictional adults 21+)

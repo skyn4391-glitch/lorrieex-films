@@ -239,12 +239,8 @@ def _outfit_parts(spec, mats):
         top_trim_parts.append(add_sphere("corset_high", sk(spec, 0, 0.0, 1.19), (0.132 * S, 0.100 * S, 0.065 * S), mats["top_trim"]))
         # back band linking the cups
         top_trim_parts.append(add_sphere("back_band", sk(spec, 0, 0.078, 1.262), (0.148 * S, 0.044 * S, 0.042 * S), mats["top_trim"]))
-        # shoulder straps
-        for side, sx in (("L", 1), ("R", -1)):
-            top_trim_parts += add_capsule(f"strap_front_{side}", sk(spec, sx * 0.078, -0.070, 1.330),
-                                     sk(spec, sx * 0.088, 0.002, 1.438), 0.012 * S, 0.012 * S, mats["top_trim"], vertices=12)
-            top_trim_parts += add_capsule(f"strap_back_{side}", sk(spec, sx * 0.088, 0.002, 1.438),
-                                     sk(spec, sx * 0.080, 0.082, 1.305), 0.012 * S, 0.012 * S, mats["top_trim"], vertices=12)
+        # strapless bustier: no thin shoulder-strap capsules (they broke up in
+        # the voxel union and poked out as dots / jagged fins on the back)
         # crisp corset trim band and gold buckle (upper rigid hoops removed:
         # they poked out as fins when the torso twisted)
         ring("trim_corset_bottom", sk(spec, 0, 0, 1.006), 0.144 * S, 0.010 * S, top_main, 0.77)
@@ -428,12 +424,12 @@ def _build_hair_and_face(spec, mats):
         ex = 0.033 * sx
         objs.append(add_sphere(f"eye_white_{sx}", sk(spec, ex, -0.0885, 1.632),
                                (0.0155 * S, 0.010 * S, 0.0112 * S), mats["eye_white"], 24, 14))
-        objs.append(add_sphere(f"iris_{sx}", sk(spec, ex - 0.0008 * sx, -0.0960, 1.631),
-                               (0.0086 * S, 0.0044 * S, 0.0086 * S), mats["iris"], 20, 12))
-        objs.append(add_sphere(f"pupil_{sx}", sk(spec, ex - 0.0008 * sx, -0.0984, 1.631),
-                               (0.0040 * S, 0.0022 * S, 0.0041 * S), mats["pupil"], 16, 10))
-        objs.append(add_sphere(f"glint_{sx}", sk(spec, ex - 0.0030 * sx, -0.1003, 1.6335),
-                               (0.0014 * S, 0.0010 * S, 0.0014 * S), mats["eye_white"], 10, 8))
+        objs.append(add_sphere(f"iris_{sx}", sk(spec, ex, -0.0960, 1.632),
+                               (0.0076 * S, 0.0042 * S, 0.0078 * S), mats["iris"], 20, 12))
+        objs.append(add_sphere(f"pupil_{sx}", sk(spec, ex, -0.0982, 1.632),
+                               (0.0034 * S, 0.0020 * S, 0.0036 * S), mats["pupil"], 16, 10))
+        objs.append(add_sphere(f"glint_{sx}", sk(spec, ex - 0.0028 * sx, -0.1000, 1.6340),
+                               (0.0013 * S, 0.0009 * S, 0.0013 * S), mats["eye_white"], 10, 8))
         objs.append(add_sphere(f"lid_upper_{sx}", sk(spec, ex, -0.0935, 1.6415),
                                (0.0190 * S, 0.0095 * S, 0.0068 * S), skin, 20, 12))
         objs.append(add_sphere(f"lid_lower_{sx}", sk(spec, ex, -0.0928, 1.6215),
@@ -872,6 +868,11 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
             if y < 0.04 and 1.20 < z < 1.40 and ax < 0.175:
                 wb = (1.0 - sstep(-0.01, 0.04, y)) * sstep(1.21, 1.26, z) * (1.0 - sstep(1.34, 1.39, z))
                 f -= 0.09 * wb
+            # upper back tucked under the corset back band so bent/reaching
+            # poses never push skin spikes through the black satin
+            if y > 0.035 and 0.96 < z < 1.33 and ax < 0.165:
+                wbb = sstep(0.96, 1.01, z) * (1.0 - sstep(1.27, 1.33, z))
+                f -= 0.20 * wbb
             # lower legs are inside the stockings
             if z < 0.72:
                 wl = 1.0 - sstep(0.58, 0.72, z)
