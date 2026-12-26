@@ -254,14 +254,15 @@ jobs:
             -c:a aac -b:a 160k -ar 48000 -shortest output/lorrieex-mai-linhi-short.mp4
           cp output/v2/master_short.mp4 output/lorrieex-mai-linhi-short-master.mp4
           # stills + poster from real frames
+          rm -rf output/v2/stills && mkdir -p output/v2/stills
           python3 - <<'PY' > still_plan.txt
           import json
           t = json.load(open('output/v2/timing.json'))
           fps = t.get('fps', 30)
-          picks = [(0,0.62,'01-hook-master'),(1,0.14,'02-feet-detail'),(1,0.42,'03-torso-detail'),(1,0.68,'04-arms-detail'),
-                   (2,0.72,'05-weight-profile'),(3,0.78,'06-isolation'),(4,0.9,'07-repetition'),
-                   (5,0.2,'08-formation-overhead'),(5,0.74,'09-sync-wide'),(6,0.3,'10-stage-track'),
-                   (6,0.92,'11-stage-pose'),(7,0.7,'poster')]
+          picks = [(0,0.10,'01-hook-detail'),(0,0.90,'02-hook-group'),(1,0.36,'03-feet-insert'),
+                   (1,0.55,'04-torso-insert'),(1,0.75,'05-arms-insert'),(2,0.58,'06-weight-face'),
+                   (3,0.47,'07-chest-insert'),(3,0.92,'08-isolation-close'),(4,0.90,'09-repetition-rear'),
+                   (5,0.12,'10-formation'),(6,0.30,'11-stage-face'),(7,0.85,'poster')]
           for idx,u,name in picks:
               ln = t['lines'][min(idx,len(t['lines'])-1)]
               f = round((ln['start'] + (ln['end']-ln['start'])*u)*fps)

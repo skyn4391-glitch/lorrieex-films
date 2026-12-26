@@ -98,22 +98,22 @@ def build_materials(spec):
     m["brow"] = flat_mat(f"{cid}_brow", hex_rgb(spec["hair"])[:3], rough=0.55)
     m["lip"] = make_mat(f"{cid}_lip", hex_rgb(spec["lips"])[:3], rough=0.32, spec=0.5)
     m["top_main"] = make_mat(f"{cid}_top_main", hex_rgb(spec["top_main"])[:3],
-                             rough=0.72 if spec["top"] in ("hoodie", "tee") else 0.42,
-                             cloth=True, sheen=0.25 * (spec["top"] in ("hoodie", "tee")))
-    m["top_trim"] = make_mat(f"{cid}_top_trim", hex_rgb(spec["top_trim"])[:3], rough=0.55, cloth=True)
+                             rough=0.78 if spec["top"] in ("hoodie", "tee") else 0.5,
+                             spec=0.22, cloth=True, sheen=0.10 * (spec["top"] in ("hoodie", "tee")))
+    m["top_trim"] = make_mat(f"{cid}_top_trim", hex_rgb(spec["top_trim"])[:3], rough=0.62, spec=0.25, cloth=True)
     m["top_accent"] = make_mat(f"{cid}_top_accent", hex_rgb(spec["top_accent"])[:3],
-                               rough=0.48, cloth=True, sheen=0.2)
+                               rough=0.55, spec=0.25, cloth=True, sheen=0.12)
     m["bottom_main"] = make_mat(f"{cid}_bottom_main", hex_rgb(spec["bottom_main"])[:3],
-                                 rough=0.78 if spec["bottom"] in ("cargo", "wide") else 0.5,
-                                 cloth=True, sheen=0.15 if spec["bottom"] in ("cargo", "wide") else 0.0)
-    m["bottom_trim"] = make_mat(f"{cid}_bottom_trim", hex_rgb(spec["bottom_trim"])[:3], rough=0.55, cloth=True)
-    m["bottom_accent"] = make_mat(f"{cid}_bottom_accent", hex_rgb(spec["bottom_accent"])[:3], rough=0.48, cloth=True)
+                                 rough=0.86 if spec["bottom"] in ("cargo", "wide") else 0.62,
+                                 spec=0.2, cloth=True, sheen=0.08 if spec["bottom"] in ("cargo", "wide") else 0.0)
+    m["bottom_trim"] = make_mat(f"{cid}_bottom_trim", hex_rgb(spec["bottom_trim"])[:3], rough=0.62, spec=0.24, cloth=True)
+    m["bottom_accent"] = make_mat(f"{cid}_bottom_accent", hex_rgb(spec["bottom_accent"])[:3], rough=0.55, spec=0.24, cloth=True)
     m["shoe_main"] = make_mat(f"{cid}_shoe_main", hex_rgb(spec["shoe_main"])[:3], rough=0.5, cloth=True)
     m["shoe_trim"] = make_mat(f"{cid}_shoe_trim", hex_rgb(spec["shoe_trim"])[:3], rough=0.62, cloth=True)
     m["shoe_accent"] = make_mat(f"{cid}_shoe_accent", hex_rgb(spec["shoe_accent"])[:3], rough=0.42)
     m["sole"] = flat_mat(f"{cid}_sole", (0.72, 0.70, 0.66), rough=0.7)
-    m["stocking"] = make_mat(f"{cid}_stocking", (0.018, 0.016, 0.022), rough=0.30, spec=0.55,
-                             coat=0.25, sheen=0.3, cloth=True)
+    m["stocking"] = make_mat(f"{cid}_stocking", (0.018, 0.016, 0.022), rough=0.43, spec=0.34,
+                             coat=0.08, sheen=0.15, cloth=True)
     m["lace"] = make_mat(f"{cid}_lace", hex_rgb(spec["top_main"])[:3], rough=0.55, cloth=True, sheen=0.35)
     return m
 
@@ -227,11 +227,11 @@ def _outfit_parts(spec, mats):
         bust = spec["bust"]
         # two satin cups with an open sweetheart neckline for cleavage
         for sx in (-1, 1):
-            top_parts.append(add_sphere(f"cup_{sx}", sk(spec, sx * 0.092, -0.084, 1.284),
-                                        (0.080 * S, 0.092 * S * (bust / 1.32), 0.092 * S * (bust / 1.32)), top_main))
+            top_parts.append(add_sphere(f"cup_{sx}", sk(spec, sx * 0.092, -0.082, 1.288),
+                                        (0.082 * S, 0.080 * S * (bust / 1.32), 0.088 * S * (bust / 1.32)), top_main))
         # satin bridge joining the cups into a bustier (sweetheart neckline)
-        top_parts.append(add_sphere("cup_bridge", sk(spec, 0, -0.074, 1.238),
-                                    (0.118 * S, 0.062 * S, 0.048 * S), top_main))
+        top_parts.append(add_sphere("cup_bridge", sk(spec, 0, -0.072, 1.240),
+                                    (0.118 * S, 0.058 * S, 0.046 * S), top_main))
         # fitted waist corset (black satin) — kept as its own clean mesh so the
         # red satin cups and black corset never share a jagged material seam
         top_trim_parts.append(add_sphere("corset_mid", sk(spec, 0, 0.0, 1.10), (0.121 * S, 0.094 * S, 0.125 * S), mats["top_trim"]))
@@ -486,9 +486,9 @@ def _build_hair_and_face(spec, mats):
             pts = []
             for i in range(10):
                 u = i / 9.0
-                z = 1.672 - u * 0.56
-                y = 0.103 + 0.060 * math.sin(u * math.pi * 0.9) + 0.155 * u
-                wave = 0.020 * math.sin(u * 6.5 + k * 0.6) * (0.35 + u)
+                z = 1.672 - u * 0.66
+                y = 0.103 + 0.045 * math.sin(u * math.pi * 0.9) + 0.082 * u
+                wave = 0.018 * math.sin(u * 6.5 + k * 0.6) * (0.35 + u)
                 pts.append(sk(spec, math.cos(ang) * rad * (1 + 0.9 * u) + wave,
                               y + math.sin(ang) * rad * 0.55, z))
             strand(f"pony_strand_{k}", pts, 0.0125 * (1.05 - 0.45 * (k % 4) / 3.0),
@@ -498,8 +498,8 @@ def _build_hair_and_face(spec, mats):
             for i in range(9):
                 u = i / 8.0
                 pts.append(sk(spec, 0.012 * math.sin(u * 5 + k),
-                              0.108 + 0.060 * math.sin(u * math.pi * 0.9) + 0.150 * u,
-                              1.670 - u * 0.54))
+                              0.108 + 0.045 * math.sin(u * math.pi * 0.9) + 0.080 * u,
+                              1.670 - u * 0.64))
             strand(f"pony_core_{k}", pts, 0.023, hair, res=4)
     elif style == "long_straight":
         # sleek long dark hair with curtain bangs
@@ -682,6 +682,32 @@ def transfer_weights_nearest(src, dst, arm, exclude=()):
     mod = dst.modifiers.new("Armature", "ARMATURE")
     mod.object = arm
     dst.parent = arm
+
+
+def bind_torso_smooth(mesh_obj, arm, S):
+    """Smooth hips -> spine -> chest weights along height for a rigid satin corset shell."""
+    for nm in ("hips", "spine", "chest"):
+        if nm not in mesh_obj.vertex_groups:
+            mesh_obj.vertex_groups.new(name=nm)
+    for v in mesh_obj.data.vertices:
+        z = v.co.z / S
+        if z <= 1.04:
+            ws = {"hips": 1.0}
+        elif z < 1.16:
+            t = (z - 1.04) / 0.12
+            ws = {"hips": 1.0 - t, "spine": t}
+        elif z < 1.30:
+            t = (z - 1.16) / 0.14
+            ws = {"spine": 1.0 - t, "chest": t}
+        else:
+            ws = {"chest": 1.0}
+        tot = sum(ws.values()) or 1.0
+        for n, w in ws.items():
+            if w > 1e-4:
+                mesh_obj.vertex_groups[n].add([v.index], w / tot, 'REPLACE')
+    mod = mesh_obj.modifiers.new("Armature", "ARMATURE")
+    mod.object = arm
+    mesh_obj.parent = arm
 
 
 def fix_unweighted(mesh_obj, arm):
@@ -890,7 +916,7 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
             top = top_pieces[0]
     else:
         top = voxel_union(top_parts, f"CHR_{spec['id']}_Top",
-                          voxel=0.012 * spec["height"] / 1.68, smooth=2, decimate=0.30)
+                          voxel=0.0086 * spec["height"] / 1.68, smooth=3, decimate=0.72)
 
         def top_chooser(c):
             S = spec["height"] / 1.68
@@ -923,7 +949,9 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
         assign_materials(top, [mats["top_main"], mats["top_trim"], mats["top_accent"]], top_chooser)
 
     bot = voxel_union(bot_parts, f"CHR_{spec['id']}_Bottom",
-                      voxel=0.0112 * spec["height"] / 1.68, smooth=2, decimate=0.30)
+                      voxel=(0.0112 if spec["bottom"] == "lingerie_bottom" else 0.0086) * spec["height"] / 1.68,
+                      smooth=(2 if spec["bottom"] == "lingerie_bottom" else 3),
+                      decimate=(0.30 if spec["bottom"] == "lingerie_bottom" else 0.72))
 
     if spec["bottom"] == "lingerie_bottom":
         # black brief/thong shell, clean single material
@@ -954,9 +982,11 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
         assign_materials(bot, bot_mats, bot_chooser)
 
     if spec['id'] == 'lorrie':
-        # garment shells follow the torso/leg bones only, never nearby hands
+        # satin corset/cups use a smooth height-based torso bind (no lateral
+        # hand/arm weights -> no poking fins when the torso twists); the
+        # brief/stockings follow the torso and leg bones from the body.
         skip_arms = ("shoulder", "upperarm", "forearm", "hand")
-        transfer_weights_nearest(body, top, arm, exclude=skip_arms)
+        bind_torso_smooth(top, arm, S)
         transfer_weights_nearest(body, bot, arm, exclude=skip_arms)
 
     # main deformable mesh: body + garments (body stays active so its clean
