@@ -26,7 +26,7 @@ CAST_SPECS = [
     {
         "id": "lorrie", "name": "Lorrie", "age": "24", "height": 1.70,
         "shoulder": 0.174, "hip": 0.116, "waist": 0.78, "bust": 1.24, "curvy": True,
-        "skin": "#d49b7a", "hair": "#191217", "hair_style": "ponytail",
+        "skin": "#c98a6b", "hair": "#191217", "hair_style": "ponytail",
         "brunette_tip": "#3a2228", "lips": "#bb4a60", "eye": "#24140d",
         "top": "lingerie_corset", "bottom": "lingerie_bottom", "shoes": "heels",
         "top_main": "#941530", "top_trim": "#141015", "top_accent": "#e7bf6c",
@@ -38,7 +38,7 @@ CAST_SPECS = [
     {
         "id": "mina", "name": "Mina", "age": "25", "height": 1.67,
         "shoulder": 0.176, "hip": 0.100, "waist": 0.92, "bust": 1.03, "curvy": False,
-        "skin": "#dba887", "hair": "#15100f", "hair_style": "long_straight",
+        "skin": "#cf9674", "hair": "#15100f", "hair_style": "long_straight",
         "brunette_tip": "#3a2418", "lips": "#b8505f", "eye": "#24140e",
         "top": "hoodie", "bottom": "cargo", "shoes": "sneakers",
         "top_main": "#207381", "top_trim": "#f2ede2", "top_accent": "#8ad6d1",
@@ -50,7 +50,7 @@ CAST_SPECS = [
     {
         "id": "aeri", "name": "Aeri", "age": "23", "height": 1.61,
         "shoulder": 0.170, "hip": 0.097, "waist": 0.91, "bust": 1.04, "curvy": False,
-        "skin": "#d6a586", "hair": "#3a241e", "hair_style": "bob",
+        "skin": "#cb9375", "hair": "#3a241e", "hair_style": "bob",
         "brunette_tip": "#6b4433", "lips": "#c25a69", "eye": "#2a1810",
         "top": "tee", "bottom": "wide", "shoes": "sneakers",
         "top_main": "#e3d6f5", "top_trim": "#6650a0", "top_accent": "#fbf7ff",
@@ -62,7 +62,7 @@ CAST_SPECS = [
     {
         "id": "nova", "name": "Nova", "age": "26", "height": 1.74,
         "shoulder": 0.188, "hip": 0.104, "waist": 0.93, "bust": 1.08, "curvy": False,
-        "skin": "#b9835f", "hair": "#120f18", "hair_style": "waves",
+        "skin": "#ab7553", "hair": "#120f18", "hair_style": "waves",
         "brunette_tip": "#2b2340", "lips": "#aa4a5c", "eye": "#1f120d",
         "top": "track_jacket", "bottom": "track", "shoes": "sneakers",
         "top_main": "#22409c", "top_trim": "#f1f3fa", "top_accent": "#86c8ff",
@@ -91,8 +91,8 @@ def build_materials(spec):
                          subsurface_color=hex_rgb(spec["skin"])[:3])
     m["skin_deep"] = make_mat(f"{cid}_skin_deep", hex_rgb(spec["skin"])[:3], rough=0.5, spec=0.3)
     m["nose_shadow"] = flat_mat(f"{cid}_nose_shadow", tuple(c * 0.52 for c in hex_rgb(spec["skin"])[:3]), rough=0.55)
-    m["hair"] = make_mat(f"{cid}_hair", hex_rgb(spec["hair"])[:3], rough=0.34, spec=0.42,
-                         coat=0.14, bump_strength=0.06, sheen=0.25)
+    m["hair"] = make_mat(f"{cid}_hair", hex_rgb(spec["hair"])[:3], rough=0.46, spec=0.3,
+                         coat=0.08, bump_strength=0.06, sheen=0.2)
     m["hair_hi"] = make_mat(f"{cid}_hair_hi", hex_rgb(spec["brunette_tip"])[:3], rough=0.3, spec=0.5, sheen=0.3)
     m["eye_white"] = flat_mat(f"{cid}_eye_white", (0.60, 0.58, 0.56), rough=0.16)
     m["iris"] = flat_mat(f"{cid}_iris", hex_rgb(spec["eye"])[:3], rough=0.06)
@@ -102,9 +102,9 @@ def build_materials(spec):
     m["lip"] = make_mat(f"{cid}_lip", hex_rgb(spec["lips"])[:3], rough=0.24, spec=0.6, coat=0.25)
     is_lingerie = spec["top"] == "lingerie_corset"
     m["top_main"] = make_mat(f"{cid}_top_main", hex_rgb(spec["top_main"])[:3],
-                             rough=0.5 if is_lingerie else (0.84 if spec["top"] in ("hoodie", "tee") else 0.62),
-                             spec=0.38 if is_lingerie else 0.24,
-                             cloth=True, sheen=0.5 if is_lingerie else (0.28 if spec["top"] in ("hoodie", "tee") else 0.1))
+                             rough=0.58 if is_lingerie else (0.84 if spec["top"] in ("hoodie", "tee") else 0.62),
+                             spec=0.28 if is_lingerie else 0.24,
+                             cloth=True, sheen=0.45 if is_lingerie else (0.28 if spec["top"] in ("hoodie", "tee") else 0.1))
     m["top_trim"] = make_mat(f"{cid}_top_trim", hex_rgb(spec["top_trim"])[:3], rough=0.56, spec=0.28, cloth=True, sheen=0.2)
     m["top_accent"] = make_mat(f"{cid}_top_accent", hex_rgb(spec["top_accent"])[:3],
                                rough=0.5, spec=0.3, cloth=True, sheen=0.18)
@@ -113,7 +113,7 @@ def build_materials(spec):
                                  spec=0.2, cloth=True, sheen=0.25 if spec["bottom"] in ("cargo", "wide") else 0.08)
     m["bottom_trim"] = make_mat(f"{cid}_bottom_trim", hex_rgb(spec["bottom_trim"])[:3], rough=0.58, spec=0.26, cloth=True)
     m["bottom_accent"] = make_mat(f"{cid}_bottom_accent", hex_rgb(spec["bottom_accent"])[:3], rough=0.5, spec=0.26, cloth=True)
-    m["shoe_main"] = make_mat(f"{cid}_shoe_main", hex_rgb(spec["shoe_main"])[:3], rough=0.42, cloth=True, sheen=0.15)
+    m["shoe_main"] = make_mat(f"{cid}_shoe_main", hex_rgb(spec["shoe_main"])[:3], rough=0.36, spec=0.25, cloth=True, sheen=0.08)
     m["shoe_trim"] = make_mat(f"{cid}_shoe_trim", hex_rgb(spec["shoe_trim"])[:3], rough=0.55, cloth=True)
     m["shoe_accent"] = make_mat(f"{cid}_shoe_accent", hex_rgb(spec["shoe_accent"])[:3], rough=0.36, spec=0.4)
     m["sole"] = flat_mat(f"{cid}_sole", (0.78, 0.76, 0.72), rough=0.66)
@@ -163,16 +163,14 @@ def _body_parts(spec, mats):
                              0.0062 * S, 0.0048 * S, skin, vertices=10)
 
     # head (refined stylised adult proportions)
-    parts.append(add_sphere("skull", sk(spec, 0, -0.004, 1.620), (0.080 * S, 0.090 * S, 0.103 * S), skin, 36, 20))
-    parts.append(add_sphere("jaw", sk(spec, 0, -0.020, 1.560), (0.056 * S, 0.068 * S, 0.052 * S), skin, 28, 16))
-    parts.append(add_sphere("chin", sk(spec, 0, -0.054, 1.531), (0.026 * S, 0.030 * S, 0.024 * S), skin, 20, 12))
+    parts.append(add_sphere("skull", sk(spec, 0, -0.004, 1.622), (0.083 * S, 0.092 * S, 0.101 * S), skin, 36, 20))
+    parts.append(add_sphere("jaw", sk(spec, 0, -0.020, 1.560), (0.061 * S, 0.070 * S, 0.054 * S), skin, 28, 16))
+    parts.append(add_sphere("chin", sk(spec, 0, -0.054, 1.529), (0.027 * S, 0.031 * S, 0.024 * S), skin, 20, 12))
     for sx in (-1, 1):
-        parts.append(add_sphere(f"cheek_{sx}", sk(spec, sx * 0.038, -0.050, 1.586), (0.026 * S, 0.030 * S, 0.030 * S), skin, 20, 12))
-        parts.append(add_sphere(f"ear_{sx}", sk(spec, sx * 0.083, 0.006, 1.606), (0.0095 * S, 0.017 * S, 0.028 * S), skin, 16, 10))
-    parts.append(add_sphere("nose_bridge", sk(spec, 0, -0.091, 1.617), (0.0068 * S, 0.010 * S, 0.024 * S), skin, 16, 10))
-    parts.append(add_sphere("nose", sk(spec, 0, -0.094, 1.596), (0.0090 * S, 0.013 * S, 0.017 * S), skin, 16, 12))
-    for sx in (-1, 1):
-        parts.append(add_sphere(f"nostril_{sx}", sk(spec, sx * 0.0078, -0.101, 1.590), (0.0052 * S, 0.0058 * S, 0.0048 * S), skin, 12, 8))
+        parts.append(add_sphere(f"cheek_{sx}", sk(spec, sx * 0.040, -0.050, 1.586), (0.029 * S, 0.031 * S, 0.032 * S), skin, 20, 12))
+        parts.append(add_sphere(f"ear_{sx}", sk(spec, sx * 0.085, 0.006, 1.606), (0.0095 * S, 0.017 * S, 0.028 * S), skin, 16, 10))
+    parts.append(add_sphere("nose_bridge", sk(spec, 0, -0.088, 1.617), (0.0062 * S, 0.009 * S, 0.024 * S), skin, 16, 10))
+    parts.append(add_sphere("nose", sk(spec, 0, -0.091, 1.596), (0.0082 * S, 0.011 * S, 0.015 * S), skin, 16, 12))
 
     # arms and hands (softly curled fingers)
     for side, sx in (("L", 1), ("R", -1)):
@@ -436,51 +434,48 @@ def _build_hair_and_face(spec, mats):
 
     # ---------------- eyes ----------------
     for sx in (1, -1):
-        ex = 0.0335 * sx
-        objs.append(add_sphere(f"eye_white_{sx}", sk(spec, ex, -0.0855, 1.6335),
-                               (0.0176 * S, 0.0084 * S, 0.0110 * S), mats["eye_white"], 28, 16))
-        objs.append(add_sphere(f"iris_{sx}", sk(spec, ex, -0.0916, 1.6335),
-                               (0.0112 * S, 0.0040 * S, 0.0114 * S), mats["iris"], 24, 14))
-        objs.append(add_sphere(f"pupil_{sx}", sk(spec, ex, -0.0940, 1.6335),
-                               (0.0052 * S, 0.0018 * S, 0.0054 * S), mats["pupil"], 18, 10))
-        objs.append(add_sphere(f"glint_{sx}", sk(spec, ex - 0.0030 * sx, -0.0952, 1.6366),
-                               (0.0019 * S, 0.0010 * S, 0.0019 * S), mats["eye_white"], 10, 8))
+        ex = 0.0350 * sx
+        objs.append(add_sphere(f"eye_white_{sx}", sk(spec, ex, -0.0855, 1.6340),
+                               (0.0185 * S, 0.0086 * S, 0.0130 * S), mats["eye_white"], 28, 16))
+        objs.append(add_sphere(f"iris_{sx}", sk(spec, ex, -0.0916, 1.6340),
+                               (0.0112 * S, 0.0042 * S, 0.0118 * S), mats["iris"], 24, 14))
+        objs.append(add_sphere(f"pupil_{sx}", sk(spec, ex, -0.0942, 1.6340),
+                               (0.0052 * S, 0.0018 * S, 0.0056 * S), mats["pupil"], 18, 10))
+        objs.append(add_sphere(f"glint_{sx}", sk(spec, ex - 0.0030 * sx, -0.0952, 1.6372),
+                               (0.0020 * S, 0.0010 * S, 0.0020 * S), mats["eye_white"], 10, 8))
         # thin sculpted lids sitting above/below the eye (never covering the iris)
-        objs.append(add_sphere(f"lid_upper_{sx}", sk(spec, ex, -0.0876, 1.6408),
-                               (0.0222 * S, 0.0092 * S, 0.0078 * S), skin, 24, 14))
-        objs.append(add_sphere(f"lid_lower_{sx}", sk(spec, ex, -0.0878, 1.6226),
-                               (0.0178 * S, 0.0072 * S, 0.0036 * S), skin, 22, 12))
-        objs.append(add_sphere(f"lid_inner_{sx}", sk(spec, sx * 0.0158, -0.0908, 1.6296),
+        objs.append(add_sphere(f"lid_upper_{sx}", sk(spec, ex, -0.0876, 1.6472),
+                               (0.0224 * S, 0.0090 * S, 0.0066 * S), skin, 24, 14))
+        objs.append(add_sphere(f"lid_lower_{sx}", sk(spec, ex, -0.0878, 1.6216),
+                               (0.0180 * S, 0.0072 * S, 0.0036 * S), skin, 22, 12))
+        objs.append(add_sphere(f"lid_inner_{sx}", sk(spec, sx * 0.0165, -0.0908, 1.6300),
                                (0.0062 * S, 0.0050 * S, 0.0054 * S), skin, 16, 10))
         # upper lash line with a lifted wing
         strand(f"lash_{sx}", [
-            sk(spec, ex - 0.0160 * sx, -0.0928, 1.6380),
-            sk(spec, ex - 0.0010 * sx, -0.0962, 1.6422),
-            sk(spec, ex + 0.0150 * sx, -0.0934, 1.6398),
-            sk(spec, ex + 0.0230 * sx, -0.0892, 1.6430),
+            sk(spec, ex - 0.0160 * sx, -0.0924, 1.6414),
+            sk(spec, ex - 0.0010 * sx, -0.0958, 1.6456),
+            sk(spec, ex + 0.0150 * sx, -0.0930, 1.6432),
+            sk(spec, ex + 0.0235 * sx, -0.0888, 1.6464),
         ], 0.0020, mats["lash"], radii=[0.45, 1.0, 0.95, 0.15])
         strand(f"lash_low_{sx}", [
-            sk(spec, ex - 0.0115 * sx, -0.0922, 1.6236),
-            sk(spec, ex + 0.0020 * sx, -0.0944, 1.6222),
-            sk(spec, ex + 0.0145 * sx, -0.0910, 1.6244),
+            sk(spec, ex - 0.0115 * sx, -0.0920, 1.6224),
+            sk(spec, ex + 0.0020 * sx, -0.0942, 1.6210),
+            sk(spec, ex + 0.0145 * sx, -0.0908, 1.6232),
         ], 0.0007, mats["lash"], radii=[0.4, 0.8, 0.2])
         # arched brow
         strand(f"brow_{sx}", [
-            sk(spec, ex - 0.0190 * sx, -0.0892, 1.6540),
-            sk(spec, ex + 0.0010 * sx, -0.0946, 1.6602),
-            sk(spec, ex + 0.0225 * sx, -0.0894, 1.6560),
+            sk(spec, ex - 0.0190 * sx, -0.0890, 1.6558),
+            sk(spec, ex + 0.0010 * sx, -0.0944, 1.6620),
+            sk(spec, ex + 0.0225 * sx, -0.0892, 1.6578),
         ], 0.0026, mats["brow"], radii=[0.45, 1.0, 0.25])
 
     # ---------------- lips ----------------
-    objs.append(add_sphere("lip_upper_L", sk(spec, 0.0072, -0.0918, 1.5560),
-                           (0.0112 * S, 0.0058 * S, 0.0042 * S), mats["lip"], 20, 12))
-    objs.append(add_sphere("lip_upper_R", sk(spec, -0.0072, -0.0918, 1.5560),
-                           (0.0112 * S, 0.0058 * S, 0.0042 * S), mats["lip"], 20, 12))
+    objs.append(add_sphere("lip_upper_L", sk(spec, 0.0078, -0.0918, 1.5565),
+                           (0.0124 * S, 0.0060 * S, 0.0046 * S), mats["lip"], 20, 12))
+    objs.append(add_sphere("lip_upper_R", sk(spec, -0.0078, -0.0918, 1.5565),
+                           (0.0124 * S, 0.0060 * S, 0.0046 * S), mats["lip"], 20, 12))
     objs.append(add_sphere("lip_lower", sk(spec, 0, -0.0926, 1.5495),
-                           (0.0145 * S, 0.0066 * S, 0.0056 * S), mats["lip"], 22, 14))
-    for sx in (-1, 1):
-        objs.append(add_sphere(f"nostril_{sx}", sk(spec, sx * 0.0068, -0.1022, 1.5878),
-                               (0.0038 * S, 0.0032 * S, 0.0024 * S), mats["nose_shadow"], 12, 8))
+                           (0.0158 * S, 0.0068 * S, 0.0058 * S), mats["lip"], 22, 14))
 
     # ---------------- hair base ----------------
     objs.append(add_sphere("hair_cap", sk(spec, 0, 0.014, 1.650),
@@ -495,25 +490,21 @@ def _build_hair_and_face(spec, mats):
                                (0.040 * S, 0.040 * S, 0.046 * S), hair, 24, 14))
         objs.append(add_torus("hair_tie", tie, 0.034 * S, 0.010 * S, mats["top_accent"],
                               rot=(math.radians(70), 0, 0)))
-        # soft center-parted curtain fringe sweeping back from the hairline
+        # soft center-parted curtain fringe hugging the forehead
         for side in (1, -1):
-            for k in range(3):
-                strand(f"pony_fringe_{side}_{k}", [
-                    sk(spec, side * (0.006 + 0.004 * k), -0.066, 1.708),
-                    sk(spec, side * (0.034 + 0.008 * k), -0.074, 1.692),
-                    sk(spec, side * (0.062 + 0.010 * k), -0.066, 1.666),
-                    sk(spec, side * (0.082 + 0.010 * k), -0.050, 1.628),
-                ], 0.0105 - 0.0012 * k, hair if k % 2 else hi,
-                    radii=[0.35, 0.9, 1.0, 0.2])
+            bang = add_sphere(f"pony_bang_{side}", sk(spec, side * 0.060, -0.050, 1.668),
+                              (0.032 * S, 0.025 * S, 0.058 * S), hair, 24, 14)
+            bang.rotation_euler = (0.0, math.radians(side * 14), 0.0)
+            objs.append(bang)
             for k in range(2):
                 off = 0.010 * k
                 strand(f"pony_face_{side}_{k}", [
-                    sk(spec, side * (0.020 + off * 0.4), -0.068, 1.698),
-                    sk(spec, side * (0.060 + off), -0.072, 1.662),
-                    sk(spec, side * (0.080 + off), -0.056, 1.604),
+                    sk(spec, side * (0.036 + off * 0.4), -0.064, 1.700),
+                    sk(spec, side * (0.062 + off), -0.068, 1.660),
+                    sk(spec, side * (0.080 + off), -0.054, 1.604),
                     sk(spec, side * (0.078 + off), -0.038, 1.538),
                     sk(spec, side * (0.090 + off), -0.014, 1.460),
-                ], 0.0115 - 0.002 * k, hair if k else hi,
+                ], 0.0105 - 0.002 * k, hair if k else hi,
                     radii=[0.45, 1.0, 1.0, 0.8, 0.15])
         # long wavy ponytail made of tapered layered strands
         for k in range(58):

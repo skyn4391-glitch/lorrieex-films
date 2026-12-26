@@ -231,7 +231,7 @@ def caption_cues(lines):
         for w in words:
             word = w["w"]
             add_len = len(word) + (1 if grp else 0)
-            if grp and (len(grp) >= 4 or cur_len + add_len > 20):
+            if grp and (len(grp) >= 4 or cur_len + add_len > 18):
                 cues.append({"start": grp[0]["s"], "end": grp[-1]["e"] + 0.05,
                              "text": " ".join(x["w"] for x in grp)})
                 grp = []
@@ -282,7 +282,7 @@ def write_captions(cues):
         "WrapStyle: 2", "ScaledBorderAndShadow: yes", "",
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        "Style: Caption,Titan One,78,&H00FFFFFF,&H00FFFFFF,&H00121014,&H90000000,0,0,0,0,100,100,1.0,0,1,6,4,2,56,56,420,1",
+        "Style: Caption,Titan One,92,&H00FFFFFF,&H00FFFFFF,&H00121014,&H90000000,0,0,0,0,100,100,0.5,0,1,7,4,2,52,52,420,1",
         "",
         "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",

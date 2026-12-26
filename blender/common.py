@@ -714,8 +714,8 @@ def configure_render(scene, width=1080, height=1920, fps=30, engine='BLENDER_EEV
         scene.cycles.transmission_bounces = 2
     try:
         scene.view_settings.view_transform = 'AgX'
-        scene.view_settings.look = 'AgX - Medium High Contrast'
-        scene.view_settings.exposure = -0.12
+        scene.view_settings.look = 'AgX - Punchy'
+        scene.view_settings.exposure = -0.22
     except Exception:
         pass
     try:

@@ -28,11 +28,11 @@ scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = 'PNG'
 try:
     scene.view_settings.view_transform = 'AgX'
-    scene.view_settings.look = 'AgX - Medium High Contrast'
+    scene.view_settings.look = 'AgX - Punchy'
 except Exception:
     pass
 try:
-    scene.view_settings.exposure = -0.12
+    scene.view_settings.exposure = -0.22
 except Exception:
     pass
 

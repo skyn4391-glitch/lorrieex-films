@@ -380,15 +380,15 @@ def build_studio():
     # ---- bright natural lighting ----
     # window daylight flood from the back wall
     window_light = add_area_light("LIGHT_Studio_Window", (0.0, back_y - 0.35, 2.15), (0.0, -1.2, 1.15),
-                                  430, color=(0.92, 0.96, 1.0), size=7.4)
+                                  380, color=(0.92, 0.96, 1.0), size=7.4)
     key = add_area_light("LIGHT_Studio_Key", (-2.9, -2.9, 3.30), (0.0, 0.05, 1.25),
-                         430, color=(1.0, 0.94, 0.86), size=3.4)
+                         390, color=(1.0, 0.94, 0.86), size=3.4)
     fill = add_area_light("LIGHT_Studio_Fill", (3.4, -2.4, 2.55), (0.0, 0.05, 1.20),
-                          150, color=(0.86, 0.92, 1.0), size=3.8)
+                          120, color=(0.86, 0.92, 1.0), size=3.8)
     rim = add_area_light("LIGHT_Studio_Rim", (0.6, 2.4, 3.10), (0.0, 0.0, 1.40),
-                         220, color=(1.0, 0.88, 0.72), size=2.2)
+                         200, color=(1.0, 0.88, 0.72), size=2.2)
     floor_bounce = add_area_light("LIGHT_Studio_Bounce", (0.0, -2.2, 0.25), (0.0, 0.0, 1.4),
-                                  50, color=(1.0, 0.92, 0.82), size=4.0)
+                                  40, color=(1.0, 0.92, 0.82), size=4.0)
     # visually bright practical softboxes in the ceiling (also light sources)
     for sx in (-1, 1):
         add_cube(f"ENV_Softbox_{sx}", (sx * 2.2, -0.8, height - 0.3), (0.9, 0.6, 0.08),
