@@ -181,10 +181,10 @@ def _body_parts(spec, mats):
             fx = (-0.027 + fi * 0.018) * S
             base = palm_c + Vector((fx, -0.004 * S, -0.050 * S))
             tip = base + Vector((0.004 * sx * S, -0.020 * S, -0.068 * S + fi * 0.004 * S))
-            parts += add_capsule(f"finger_{side}_{fi}", base, tip, 0.0095 * S, 0.0072 * S, skin, vertices=12)
+            parts += add_capsule(f"finger_{side}_{fi}", base, tip, 0.0125 * S, 0.0095 * S, skin, vertices=12)
         thumb_base = palm_c + Vector((-0.028 * sx * S, -0.012 * S, -0.010 * S))
         thumb_tip = thumb_base + Vector((-0.028 * sx * S, -0.024 * S, -0.038 * S))
-        parts += add_capsule(f"thumb_{side}", thumb_base, thumb_tip, 0.011 * S, 0.008 * S, skin, vertices=12)
+        parts += add_capsule(f"thumb_{side}", thumb_base, thumb_tip, 0.013 * S, 0.010 * S, skin, vertices=12)
 
     # legs
     for side, sx in (("L", 1), ("R", -1)):
@@ -837,7 +837,7 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
     # body + garments + sneakers
     body_parts = _body_parts(spec, mats)
     body = voxel_union(body_parts, f"CHR_{spec['id']}_BodySkin",
-                       voxel=0.0108 * spec["height"] / 1.68, smooth=3, decimate=0.32)
+                       voxel=0.0096 * spec["height"] / 1.68, smooth=3, decimate=0.52)
     body.data.materials.clear()
     body.data.materials.append(mats["skin"])
     for p in body.data.polygons:
