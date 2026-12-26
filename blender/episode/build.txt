@@ -1,29 +1,29 @@
 Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
 Info: Total files 0 | Changed 0 | Failed 0
-SETS_DONE 5.3
+SETS_DONE 5.8
 AUTO_WEIGHTS CHR_lorrie_BodySkin groups 21 ok True
-CHAR lorrie 8.2 verts 14222
+CHAR lorrie 8.6 verts 15387
 AUTO_WEIGHTS CHR_mina_Body groups 21 ok True
-CHAR mina 11.1 verts 8861
+CHAR mina 11.6 verts 8861
 AUTO_WEIGHTS CHR_aeri_Body groups 21 ok True
-CHAR aeri 13.9 verts 8546
+CHAR aeri 14.7 verts 8546
 AUTO_WEIGHTS CHR_nova_Body groups 21 ok True
 FIXED_UNWEIGHTED CHR_nova_Body 16
-CHAR nova 17.3 verts 8128
-CAST_DONE 17.3
+CHAR nova 18.1 verts 8128
+CAST_DONE 18.1
 BAKE_START 1210 frames
-BAKED 0 / 1210 line 0 17.3
-BAKED 120 / 1210 line 1 17.7
-BAKED 240 / 1210 line 2 18.4
-BAKED 360 / 1210 line 2 20.1
-BAKED 480 / 1210 line 3 22.3
-BAKED 600 / 1210 line 4 25.0
-BAKED 720 / 1210 line 4 27.9
-BAKED 840 / 1210 line 5 31.3
-BAKED 960 / 1210 line 6 35.1
-BAKED 1080 / 1210 line 6 39.4
-BAKED 1200 / 1210 line 7 43.9
-BAKE_DONE 44.7
+BAKED 0 / 1210 line 0 18.1
+BAKED 120 / 1210 line 1 18.5
+BAKED 240 / 1210 line 2 19.2
+BAKED 360 / 1210 line 2 20.8
+BAKED 480 / 1210 line 3 22.8
+BAKED 600 / 1210 line 4 25.3
+BAKED 720 / 1210 line 4 28.0
+BAKED 840 / 1210 line 5 30.9
+BAKED 960 / 1210 line 6 34.3
+BAKED 1080 / 1210 line 6 38.1
+BAKED 1200 / 1210 line 7 42.3
+BAKE_DONE 42.9
 COLLECTION 00_SCENE_ROOT 20
 COLLECTION 01_CHARACTERS_HERO 24
 COLLECTION 03_ENVIRONMENT_ARCHITECTURE 4
@@ -31,8 +31,8 @@ COLLECTION 05_PROPS_SET_DRESSING 16
 COLLECTION 06_LIGHTS 11
 COLLECTION 07_CAMERAS 1
 Info: Saved "project_master.blend"
-SAVED /home/runner/work/lorrieex-films/lorrieex-films/blender/episode/project_master.blend 12672889
-BUILD_TOTAL 44.8
+SAVED /home/runner/work/lorrieex-films/lorrieex-films/blender/episode/project_master.blend 12747148
+BUILD_TOTAL 43.0
 
 Blender quit
 BUILD_STATUS=0
