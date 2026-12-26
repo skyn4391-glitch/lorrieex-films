@@ -18,5 +18,5 @@ line 4: 19.72-25.28s speech 19.94-24.86s words=12 engine=edge-tts
 line 5: 25.28-31.39s speech 25.50-31.23s words=18 engine=edge-tts
 line 6: 31.39-37.50s speech 31.61-37.37s words=17 engine=edge-tts
 line 7: 37.50-40.00s speech 37.72-39.69s words=6 engine=edge-tts
-captions: 34
+captions: 40
 AUDIO_STATUS=0

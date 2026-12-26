@@ -15,121 +15,145 @@ move like they share
 one body?
 
 5
-00:00:03,811 --> 00:00:05,147
-It looks effortless, but
+00:00:03,811 --> 00:00:04,930
+It looks effortless,
 
 6
-00:00:05,167 --> 00:00:06,232
-every clean move is
+00:00:04,950 --> 00:00:06,069
+but every clean move
 
 7
-00:00:06,252 --> 00:00:07,733
-built from tiny pieces.
+00:00:06,089 --> 00:00:07,099
+is built from tiny
 
 8
-00:00:07,978 --> 00:00:09,170
-First, they shift their
+00:00:07,119 --> 00:00:07,733
+pieces.
 
 9
-00:00:09,190 --> 00:00:10,331
-weight before the next
+00:00:07,978 --> 00:00:08,867
+First, they shift
 
 10
-00:00:10,351 --> 00:00:11,391
-step. That keeps the
+00:00:08,887 --> 00:00:09,877
+their weight before
 
 11
-00:00:11,411 --> 00:00:12,300
-movement grounded
+00:00:09,897 --> 00:00:10,887
+the next step. That
 
 12
-00:00:12,320 --> 00:00:13,460
-instead of wobbly.
+00:00:10,907 --> 00:00:11,846
+keeps the movement
 
 13
-00:00:13,811 --> 00:00:14,943
-Then they control each
+00:00:11,866 --> 00:00:12,856
+grounded instead of
 
 14
-00:00:14,963 --> 00:00:15,995
-section of the body:
+00:00:12,876 --> 00:00:13,460
+wobbly.
 
 15
-00:00:16,015 --> 00:00:17,197
-shoulders, chest, arms,
+00:00:13,811 --> 00:00:14,693
+Then they control
 
 16
-00:00:17,217 --> 00:00:18,249
-so every shape lands
+00:00:14,713 --> 00:00:15,694
+each section of the
 
 17
-00:00:18,269 --> 00:00:19,701
-exactly where it should.
+00:00:15,714 --> 00:00:16,546
+body: shoulders,
 
 18
+00:00:16,566 --> 00:00:17,347
+chest, arms, so
+
+19
+00:00:17,367 --> 00:00:18,249
+every shape lands
+
+20
+00:00:18,269 --> 00:00:19,100
+exactly where it
+
+21
+00:00:19,120 --> 00:00:19,701
+should.
+
+22
 00:00:19,922 --> 00:00:21,105
 They repeat the same
 
-19
+23
 00:00:21,125 --> 00:00:22,079
 counts until the
 
-20
+24
 00:00:22,099 --> 00:00:23,168
 transitions become
 
-21
+25
 00:00:23,188 --> 00:00:24,085
 consistent, not
 
-22
+26
 00:00:24,105 --> 00:00:24,972
 accidental.
 
-23
-00:00:25,478 --> 00:00:26,757
-And the group practices
+27
+00:00:25,478 --> 00:00:26,216
+And the group
 
-24
-00:00:26,777 --> 00:00:28,003
-spacing and timing, so
+28
+00:00:26,236 --> 00:00:27,191
+practices spacing
 
-25
-00:00:28,023 --> 00:00:29,357
-every dancer reaches the
+29
+00:00:27,211 --> 00:00:28,328
+and timing, so every
 
-26
+30
+00:00:28,348 --> 00:00:29,357
+dancer reaches the
+
+31
 00:00:29,377 --> 00:00:30,440
 same picture at the
 
-27
+32
 00:00:30,460 --> 00:00:31,344
 same moment.
 
-28
+33
 00:00:31,589 --> 00:00:32,722
 So the secret isn't
 
-29
+34
 00:00:32,742 --> 00:00:33,934
 magic. It's balance,
 
-30
-00:00:33,954 --> 00:00:35,376
-control, repetition, and
+35
+00:00:33,954 --> 00:00:35,145
+control, repetition,
 
-31
-00:00:35,396 --> 00:00:36,356
-a team moving on
+36
+00:00:35,165 --> 00:00:36,183
+and a team moving
 
-32
-00:00:36,376 --> 00:00:37,479
-the same count.
+37
+00:00:36,203 --> 00:00:37,479
+on the same count.
 
-33
-00:00:37,700 --> 00:00:38,803
-That's how effort turns
+38
+00:00:37,700 --> 00:00:38,522
+That's how effort
 
-34
-00:00:38,823 --> 00:00:39,798
-into effortless.
+39
+00:00:38,542 --> 00:00:39,037
+turns into
+
+40
+00:00:39,057 --> 00:00:39,798
+effortless.
