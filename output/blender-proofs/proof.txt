@@ -1,55 +1,55 @@
 Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
-Fra:1 Mem:92.74M (Peak 98.26M) | Time:00:29.10 | Rendering 1 / 20 samples
-Fra:1 Mem:92.74M (Peak 98.26M) | Time:00:37.88 | Rendering 20 / 20 samples
+Fra:1 Mem:95.74M (Peak 101.76M) | Time:00:31.19 | Rendering 1 / 20 samples
+Fra:1 Mem:95.74M (Peak 101.76M) | Time:00:39.80 | Rendering 20 / 20 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-proofs/lorrie_front.png'
-Time: 00:38.06 (Saving: 00:00.17)
+Time: 00:39.98 (Saving: 00:00.17)
 
-Fra:1 Mem:92.76M (Peak 98.37M) | Time:00:00.97 | Rendering 1 / 20 samples
-Fra:1 Mem:92.76M (Peak 98.37M) | Time:00:09.43 | Rendering 20 / 20 samples
+Fra:1 Mem:95.76M (Peak 101.87M) | Time:00:00.97 | Rendering 1 / 20 samples
+Fra:1 Mem:95.76M (Peak 101.87M) | Time:00:09.28 | Rendering 20 / 20 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-proofs/lorrie_threequarter.png'
-Time: 00:09.52 (Saving: 00:00.08)
+Time: 00:09.37 (Saving: 00:00.08)
 
-Fra:1 Mem:92.77M (Peak 98.39M) | Time:00:01.05 | Rendering 1 / 20 samples
-Fra:1 Mem:92.77M (Peak 98.39M) | Time:00:11.17 | Rendering 20 / 20 samples
+Fra:1 Mem:95.78M (Peak 101.89M) | Time:00:01.09 | Rendering 1 / 20 samples
+Fra:1 Mem:95.78M (Peak 101.89M) | Time:00:11.54 | Rendering 20 / 20 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-proofs/lorrie_back.png'
-Time: 00:11.27 (Saving: 00:00.08)
+Time: 00:11.64 (Saving: 00:00.08)
 
-Fra:1 Mem:92.79M (Peak 98.41M) | Time:00:01.12 | Rendering 1 / 20 samples
-Fra:1 Mem:92.79M (Peak 98.41M) | Time:00:12.35 | Rendering 20 / 20 samples
+Fra:1 Mem:95.80M (Peak 101.91M) | Time:00:01.19 | Rendering 1 / 20 samples
+Fra:1 Mem:95.80M (Peak 101.91M) | Time:00:12.65 | Rendering 20 / 20 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-proofs/lorrie_face.png'
-Time: 00:12.44 (Saving: 00:00.08)
+Time: 00:12.75 (Saving: 00:00.09)
 
-Fra:1 Mem:92.81M (Peak 98.42M) | Time:00:01.01 | Rendering 1 / 20 samples
-Fra:1 Mem:92.81M (Peak 98.42M) | Time:00:10.47 | Rendering 20 / 20 samples
+Fra:1 Mem:95.81M (Peak 101.92M) | Time:00:01.06 | Rendering 1 / 20 samples
+Fra:1 Mem:95.81M (Peak 101.92M) | Time:00:10.72 | Rendering 20 / 20 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-proofs/lorrie_legs.png'
-Time: 00:10.56 (Saving: 00:00.08)
+Time: 00:10.82 (Saving: 00:00.09)
 
-Fra:1 Mem:158.79M (Peak 175.58M) | Time:00:04.03 | Rendering 1 / 20 samples
-Fra:1 Mem:158.79M (Peak 175.58M) | Time:00:18.88 | Rendering 20 / 20 samples
+Fra:1 Mem:162.63M (Peak 179.92M) | Time:00:03.85 | Rendering 1 / 20 samples
+Fra:1 Mem:162.63M (Peak 179.92M) | Time:00:18.89 | Rendering 20 / 20 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-proofs/lineup.png'
-Time: 00:19.04 (Saving: 00:00.15)
+Time: 00:19.06 (Saving: 00:00.16)
 
 Info: Total files 0 | Changed 0 | Failed 0
 BUILD_START
-STUDIO_DONE 4.6
+STUDIO_DONE 5.1
 AUTO_WEIGHTS CHR_lorrie_Body groups 21 ok True
-LORRIE_DONE 6.9 verts 8161 keys ['jiggle_bust', 'jiggle_bust_side', 'jiggle_glute', 'jiggle_glute_side'] headverts 14700
-RENDERED lorrie_front 38.1 s 572262
-RENDERED lorrie_threequarter 9.5 s 606837
-RENDERED lorrie_back 11.3 s 604060
-RENDERED lorrie_face 12.5 s 495151
-RENDERED lorrie_legs 10.6 s 562075
+LORRIE_DONE 7.5 verts 10564 keys ['jiggle_bust', 'jiggle_bust_side', 'jiggle_glute', 'jiggle_glute_side'] headverts 14700
+RENDERED lorrie_front 40.0 s 572650
+RENDERED lorrie_threequarter 9.4 s 604977
+RENDERED lorrie_back 11.6 s 598101
+RENDERED lorrie_face 12.8 s 494938
+RENDERED lorrie_legs 10.8 s 551676
 AUTO_WEIGHTS CHR_mina_Body groups 21 ok True
-CHAR_DONE mina 91.9 verts 8861
+CHAR_DONE mina 95.0 verts 8861
 AUTO_WEIGHTS CHR_aeri_Body groups 21 ok True
-CHAR_DONE aeri 94.9 verts 8546
+CHAR_DONE aeri 98.0 verts 8546
 AUTO_WEIGHTS CHR_nova_Body groups 21 ok True
-CHAR_DONE nova 98.4 verts 8128
-CAST_DONE 98.4
-RENDERED lineup 19.1 s 1108432
+CHAR_DONE nova 101.2 verts 8128
+CAST_DONE 101.2
+RENDERED lineup 19.1 s 1109004
 Info: Saved "proof.blend"
-SAVED_BLEND 24120740
-TOTAL 117.5
+SAVED_BLEND 25635688
+TOTAL 120.3
 
 Blender quit
 PROOFS_STATUS=0
