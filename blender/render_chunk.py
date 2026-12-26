@@ -28,7 +28,7 @@ try:
 except Exception:
     pass
 try:
-    scene.view_settings.exposure = 0.0
+    scene.view_settings.exposure = -0.12
 except Exception:
     pass
 try:

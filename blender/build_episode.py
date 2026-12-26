@@ -35,7 +35,7 @@ def main():
     w.use_nodes = True
     bg = w.node_tree.nodes.get('Background')
     bg.inputs['Color'].default_value = (0.56, 0.63, 0.72, 1.0)
-    bg.inputs['Strength'].default_value = 0.42
+    bg.inputs['Strength'].default_value = 0.35
     scene.world = w
 
     studio = build_studio()

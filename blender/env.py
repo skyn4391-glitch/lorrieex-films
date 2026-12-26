@@ -182,13 +182,13 @@ def build_studio():
 
     # ---- huge back windows with daylight sky, hills and sheer curtains ----
     sky_mat = flat_mat("Studio_Sky", hex_rgb("#cfe7fb")[:3], rough=0.5,
-                       emission=hex_rgb("#d6ebff")[:3], strength=2.6)
+                       emission=hex_rgb("#cfe6ff")[:3], strength=1.5)
     sky_low = flat_mat("Studio_SkyWarm", hex_rgb("#ffe9c9")[:3], rough=0.5,
-                       emission=hex_rgb("#ffe3bd")[:3], strength=2.2)
+                       emission=hex_rgb("#ffe3bd")[:3], strength=1.3)
     hill_mat = flat_mat("Studio_Hills", hex_rgb("#5d7d63")[:3], rough=0.8,
-                        emission=hex_rgb("#4b6c55")[:3], strength=0.45)
+                        emission=hex_rgb("#4b6c55")[:3], strength=0.3)
     cloud_mat = flat_mat("Studio_Clouds", hex_rgb("#ffffff")[:3], rough=0.7,
-                         emission=(1.0, 1.0, 1.0), strength=3.0)
+                         emission=(1.0, 1.0, 1.0), strength=1.7)
     window_parts = []
     # sky backdrop plane behind the openings
     window_parts.append(add_cube("sky_plane", (0, back_y + 0.02, 2.0), (9.2, 0.03, 3.2), sky_mat))
@@ -380,15 +380,15 @@ def build_studio():
     # ---- bright natural lighting ----
     # window daylight flood from the back wall
     window_light = add_area_light("LIGHT_Studio_Window", (0.0, back_y - 0.35, 2.15), (0.0, -1.2, 1.15),
-                                  520, color=(0.92, 0.96, 1.0), size=7.4)
+                                  430, color=(0.92, 0.96, 1.0), size=7.4)
     key = add_area_light("LIGHT_Studio_Key", (-2.9, -2.9, 3.30), (0.0, 0.05, 1.25),
-                         480, color=(1.0, 0.94, 0.86), size=3.4)
+                         430, color=(1.0, 0.94, 0.86), size=3.4)
     fill = add_area_light("LIGHT_Studio_Fill", (3.4, -2.4, 2.55), (0.0, 0.05, 1.20),
-                          175, color=(0.86, 0.92, 1.0), size=3.8)
+                          150, color=(0.86, 0.92, 1.0), size=3.8)
     rim = add_area_light("LIGHT_Studio_Rim", (0.6, 2.4, 3.10), (0.0, 0.0, 1.40),
-                         260, color=(1.0, 0.88, 0.72), size=2.2)
+                         220, color=(1.0, 0.88, 0.72), size=2.2)
     floor_bounce = add_area_light("LIGHT_Studio_Bounce", (0.0, -2.2, 0.25), (0.0, 0.0, 1.4),
-                                  65, color=(1.0, 0.92, 0.82), size=4.0)
+                                  50, color=(1.0, 0.92, 0.82), size=4.0)
     # visually bright practical softboxes in the ceiling (also light sources)
     for sx in (-1, 1):
         add_cube(f"ENV_Softbox_{sx}", (sx * 2.2, -0.8, height - 0.3), (0.9, 0.6, 0.08),
@@ -493,11 +493,11 @@ def build_stage(offset=(22.0, 0.0, 0.0)):
     audience = join_objects(aud_parts, "ENV_Stage_Audience")
     audience.parent = root
 
-    key = add_area_light("LIGHT_Stage_Key", (-2.8, -3.4, 4.2), (0, 0, 1.25), 900, color=(1.0, 0.93, 0.84), size=2.8)
-    fill = add_area_light("LIGHT_Stage_Fill", (3.6, -2.2, 2.9), (0, 0, 1.15), 250, color=(0.82, 0.90, 1.0), size=3.2)
-    rim_p = add_area_light("LIGHT_Stage_RimPink", (-3.2, 2.0, 3.3), (0, 0, 1.35), 360, color=(1.0, 0.42, 0.68), size=1.8)
-    rim_c = add_area_light("LIGHT_Stage_RimCyan", (3.2, 2.0, 3.3), (0, 0, 1.35), 360, color=(0.42, 0.82, 1.0), size=1.8)
-    back = add_area_light("LIGHT_Stage_BackWash", (0, 2.0, 3.8), (0, 0, 0.9), 180, color=(0.8, 0.82, 1.0), size=2.4)
+    key = add_area_light("LIGHT_Stage_Key", (-2.8, -3.4, 4.2), (0, 0, 1.25), 820, color=(1.0, 0.93, 0.84), size=2.8)
+    fill = add_area_light("LIGHT_Stage_Fill", (3.6, -2.2, 2.9), (0, 0, 1.15), 210, color=(0.82, 0.90, 1.0), size=3.2)
+    rim_p = add_area_light("LIGHT_Stage_RimPink", (-3.2, 2.0, 3.3), (0, 0, 1.35), 300, color=(1.0, 0.42, 0.68), size=1.8)
+    rim_c = add_area_light("LIGHT_Stage_RimCyan", (3.2, 2.0, 3.3), (0, 0, 1.35), 300, color=(0.42, 0.82, 1.0), size=1.8)
+    back = add_area_light("LIGHT_Stage_BackWash", (0, 2.0, 3.8), (0, 0, 0.9), 140, color=(0.8, 0.82, 1.0), size=2.4)
     for l in (key, fill, rim_p, rim_c, back):
         l.parent = root
     spot_p = add_spot_light("LIGHT_Stage_SpotPink", (-2.6, -1.6, 3.2), (-0.4, 0.2, 0.0), 600, color=(1.0, 0.42, 0.66), angle=34, blend=0.55)
