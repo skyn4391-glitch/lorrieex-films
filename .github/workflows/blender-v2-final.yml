@@ -70,7 +70,7 @@ jobs:
           npm install --no-audit --no-fund
           echo "FFMPEG_BIN=$(node --input-type=module -e "import ffmpeg from 'ffmpeg-static'; console.log(ffmpeg)")" >> "$GITHUB_ENV"
           python3 -m pip install --quiet --upgrade pip
-          python3 -m pip install --quiet edge-tts gtts numpy
+          python3 -m pip install --quiet edge-tts gtts numpy fonttools
           echo "ffmpeg filters:"; "$FFMPEG_BIN" -hide_banner -filters 2>/dev/null | grep -E " (ass|subtitles|drawtext) " || true
 
       - name: Generate narration, original music and captions
@@ -203,6 +203,24 @@ jobs:
           echo "FFMPEG_BIN=$FFMPEG_BIN" >> "$GITHUB_ENV"
           "$FFMPEG_BIN" -version | head -n 2
           "$FFMPEG_BIN" -hide_banner -filters 2>/dev/null | grep -E " (ass|subtitles) " || true
+
+      - name: Build bold caption font
+        run: |
+          python3 -m pip install --quiet fonttools
+          python3 - <<'PY'
+          from fontTools.ttLib import TTFont
+          from fontTools.varLib.instancer import instantiateVariableFont
+          f = TTFont('assets/fonts/Fredoka.ttf')
+          inst = instantiateVariableFont(f, {'wght': 700, 'wdth': 100})
+          for rec in inst['name'].names:
+              if rec.nameID in (2, 17):
+                  rec.string = 'Bold'
+              elif rec.nameID == 6:
+                  rec.string = 'Fredoka-Bold'
+          inst['OS/2'].usWeightClass = 700
+          inst.save('assets/fonts/Fredoka-Bold.ttf')
+          print('Fredoka-Bold.ttf written')
+          PY
 
       - name: Download frames and prep
         uses: actions/download-artifact@v4

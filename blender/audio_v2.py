@@ -43,6 +43,28 @@ BEAT = 60.0 / BPM
 STEP = BEAT / 2.0
 
 
+def ensure_bold_font():
+    """Instantiate a static 700-weight Fredoka so libass renders chunky captions."""
+    src = ROOT / "assets" / "fonts" / "Fredoka.ttf"
+    dst = ROOT / "assets" / "fonts" / "Fredoka-Bold.ttf"
+    try:
+        from fontTools.ttLib import TTFont
+        from fontTools.varLib.instancer import instantiateVariableFont
+        f = TTFont(str(src))
+        inst = instantiateVariableFont(f, {"wght": 700, "wdth": 100})
+        for rec in inst["name"].names:
+            if rec.nameID in (2, 17):
+                rec.string = "Bold"
+            elif rec.nameID == 6:
+                rec.string = "Fredoka-Bold"
+        inst["OS/2"].usWeightClass = 700
+        inst.save(str(dst))
+        return True
+    except Exception as exc:
+        print("BOLD_FONT_SKIPPED", exc)
+        return False
+
+
 def run(cmd):
     return subprocess.run(cmd, check=True, capture_output=True)
 
@@ -260,7 +282,7 @@ def write_captions(cues):
         "WrapStyle: 2", "ScaledBorderAndShadow: yes", "",
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        "Style: Caption,Fredoka,80,&H00FFFFFF,&H00FFFFFF,&H00121014,&H90000000,-1,0,0,0,100,100,1.5,0,1,6,4,2,60,60,430,1",
+        "Style: Caption,Fredoka,84,&H00FFFFFF,&H00FFFFFF,&H00121014,&H90000000,-1,0,0,0,100,100,1.2,0,1,7,4,2,56,56,420,1",
         "",
         "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
@@ -568,6 +590,7 @@ def write_wav(path, stereo):
 
 
 def main():
+    ensure_bold_font()
     vo = synth_voice()
     lines, total = build_timeline(vo)
     total_secs[0] = total

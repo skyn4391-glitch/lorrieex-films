@@ -57,7 +57,7 @@ jobs:
           npm install --no-audit --no-fund
           echo "FFMPEG_BIN=$(node --input-type=module -e "import ffmpeg from 'ffmpeg-static'; console.log(ffmpeg)")" >> "$GITHUB_ENV"
           python3 -m pip install --quiet --upgrade pip
-          python3 -m pip install --quiet edge-tts gtts numpy
+          python3 -m pip install --quiet edge-tts gtts numpy fonttools
 
       - name: Generate audio and timing
         run: |
