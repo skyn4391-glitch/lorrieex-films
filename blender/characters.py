@@ -85,11 +85,11 @@ def build_materials(spec):
     S = spec["height"] / 1.68
     cid = spec["id"]
     m = {}
-    m["skin"] = make_mat(f"{cid}_skin", hex_rgb(spec["skin"])[:3], rough=0.48,
-                         subsurface=0.14, spec=0.42, bump_strength=0.04)
-    m["skin_deep"] = make_mat(f"{cid}_skin_deep", hex_rgb(spec["skin"])[:3], rough=0.52, spec=0.38)
-    m["hair"] = make_mat(f"{cid}_hair", hex_rgb(spec["hair"])[:3], rough=0.34, spec=0.5,
-                         coat=0.18, bump_strength=0.04)
+    m["skin"] = make_mat(f"{cid}_skin", hex_rgb(spec["skin"])[:3], rough=0.57,
+                         subsurface=0.12, spec=0.28, bump_strength=0.035)
+    m["skin_deep"] = make_mat(f"{cid}_skin_deep", hex_rgb(spec["skin"])[:3], rough=0.58, spec=0.26)
+    m["hair"] = make_mat(f"{cid}_hair", hex_rgb(spec["hair"])[:3], rough=0.44, spec=0.30,
+                         coat=0.10, bump_strength=0.04)
     m["hair_hi"] = make_mat(f"{cid}_hair_hi", hex_rgb(spec["brunette_tip"])[:3], rough=0.38, spec=0.45)
     m["eye_white"] = flat_mat(f"{cid}_eye_white", (0.62, 0.60, 0.58), rough=0.22)
     m["iris"] = flat_mat(f"{cid}_iris", hex_rgb(spec["eye"])[:3], rough=0.12)
@@ -313,15 +313,22 @@ def _outfit_parts(spec, mats):
     # =================== BOTTOMS ===================
     bot_parts = []
     if bottom == "lingerie_bottom":
-        # high-cut front brief, exposed buttocks with a back thong, thigh-high stockings
-        bot_parts.append(add_sphere("brief_front", sk(spec, 0, -0.076, 0.958), (0.148 * S, 0.052 * S, 0.098 * S), bot_main))
-        bot_parts.append(add_sphere("brief_crotch", sk(spec, 0, -0.004, 0.905), (0.062 * S, 0.086 * S, 0.052 * S), bot_main))
+        # high-cut satin front brief, narrow gusset and bare buttocks with a
+        # thin back thong; the hip straps ride the hip bone so the glutes stay
+        # exposed from the rear three-quarter shot.
+        bot_parts.append(add_sphere("brief_front", sk(spec, 0, -0.086, 0.975),
+                                    (0.142 * S, 0.034 * S, 0.066 * S), bot_main))
+        bot_parts += add_capsule("brief_gusset", sk(spec, 0, -0.073, 0.930),
+                                 sk(spec, 0, 0.020, 0.900), 0.030 * S, 0.024 * S, bot_main, vertices=16)
         # thin back strap sitting in the glute cleft
-        bot_parts += add_capsule("thong_back", sk(spec, 0, 0.135, 1.010), sk(spec, 0, 0.085, 0.890),
-                                 0.011 * S, 0.009 * S, bot_main, vertices=12)
+        bot_parts += add_capsule("thong_back", sk(spec, 0, 0.156, 1.010), sk(spec, 0, 0.128, 0.905),
+                                 0.010 * S, 0.007 * S, bot_main, vertices=12)
         for side, sx in (("L", 1), ("R", -1)):
-            bot_parts += add_capsule(f"thong_string_{side}", sk(spec, sx * 0.150, 0.035, 1.018),
-                                     sk(spec, sx * 0.020, 0.128, 0.966), 0.007 * S, 0.006 * S, bot_main, vertices=10)
+            # high-cut hip straps: front waist -> hip bone -> back thong
+            bot_parts += add_capsule(f"thong_side_f_{side}", sk(spec, sx * 0.102, -0.078, 1.020),
+                                     sk(spec, sx * 0.184, 0.010, 1.006), 0.006 * S, 0.006 * S, bot_main, vertices=12)
+            bot_parts += add_capsule(f"thong_side_b_{side}", sk(spec, sx * 0.184, 0.010, 1.006),
+                                     sk(spec, sx * 0.044, 0.148, 0.982), 0.006 * S, 0.006 * S, bot_main, vertices=12)
             # thigh-high stockings from upper thigh to ankle
             hx = hw * sx
             hipj = Vector(sk(spec, hx, 0.0, 0.92))
@@ -469,10 +476,27 @@ def _build_hair_and_face(spec, mats):
         objs.append(add_tube_curve(name, [pts], r * S, m or hair, resolution=res))
 
     if style == "ponytail":
-        # sleek pulled-back hair with high ponytail
+        # sleek pulled-back hair with a high ponytail and a glossy side-swept
+        # fringe + face-framing locks (soft, feminine Asian glam)
         tie = Vector(sk(spec, 0, 0.100, 1.680))
         objs.append(add_torus("hair_tie", tie, 0.034 * S, 0.011 * S, mats["top_accent"],
                               rot=(math.radians(70), 0, 0)))
+        for k in range(5):
+            t = k / 4.0
+            strand(f"pony_fringe_{k}", [
+                sk(spec, -0.074 + 0.012 * k, -0.066 + 0.014 * t, 1.736),
+                sk(spec, -0.004 + 0.028 * t, -0.094, 1.714),
+                sk(spec, 0.060 + 0.024 * t, -0.090, 1.682),
+                sk(spec, 0.090 + 0.010 * t, -0.066, 1.646),
+            ], 0.0092, hair if k % 3 else hi, res=4)
+        for side in (-1, 1):
+            for k in range(2):
+                strand(f"pony_face_lock_{side}_{k}", [
+                    sk(spec, side * (0.084 + 0.008 * k), -0.022, 1.688),
+                    sk(spec, side * (0.095 + 0.010 * k), -0.060, 1.610),
+                    sk(spec, side * (0.092 + 0.014 * k), -0.064, 1.520),
+                    sk(spec, side * (0.086 + 0.014 * k), -0.050, 1.380),
+                ], 0.0088, hair if k else hi, res=4)
         # ponytail: layered strands flowing from the tie
         for k in range(28):
             ang = k / 28.0 * math.pi * 2

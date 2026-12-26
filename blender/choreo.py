@@ -279,12 +279,14 @@ def formation(line_idx, key, u, style):
         idx = {"mina": 0, "aeri": 1, "nova": 2}[key]
         return (-1.9, -0.55 + idx * 0.55, 0.0, math.radians(35))
     if line_idx == 5:
-        x, y, yaw = STUDIO_ROW[key]
-        # spacing correction during the overhead formation beat
-        offs = {"lorrie": (0.42, -0.38), "mina": (-0.35, 0.40), "aeri": (0.38, 0.42), "nova": (-0.42, -0.34)}
-        ox, oy = offs[key]
-        k = 1.0 - smooth((u - 0.04) / 0.36)
-        return (x + ox * k, y + oy * k, 0.0, math.degrees(yaw))
+        row = STUDIO_ROW[key]
+        # wide, staggered start slots that glide into the exact floor marks
+        # (visible in the high-angle formation shot)
+        starts = {"lorrie": (0.95, 0.26), "aeri": (0.36, 0.56),
+                  "mina": (-0.36, 0.56), "nova": (-0.95, 0.26)}
+        sx, sy = starts[key]
+        k = smooth(max(0.0, min(1.0, (u - 0.04) / 0.36)))
+        return (sx + (row[0] - sx) * k, sy + (row[1] - sy) * k, 0.0, math.degrees(row[2]))
     # stage lines 6-7
     x, y, yaw = STAGE_ROW[key]
     return (STAGE_X + x, y, 0.0, math.degrees(yaw))
