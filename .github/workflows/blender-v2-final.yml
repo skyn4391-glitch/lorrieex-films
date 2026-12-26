@@ -3,6 +3,7 @@ name: Blender v2 final film
 # Full bible-v2 cloud render: audio -> Blender project/bake -> parallel EEVEE
 # frame chunks -> FFmpeg encode with captions + release + commit.
 # Trigger with [v2final] in the commit message, or run manually.
+# Chunks are 64 frames (19 parallel jobs) to keep the software EEVEE wall time low.
 
 on:
   push:
