@@ -15,7 +15,7 @@ scene = bpy.context.scene
 scene.render.engine = 'BLENDER_EEVEE_NEXT'
 scene.render.resolution_x = 1080
 scene.render.resolution_y = 1920
-scene.render.resolution_percentage = 100
+scene.render.resolution_percentage = int(os.environ.get('PROOF_PERCENT','100'))
 scene.render.image_settings.file_format = 'PNG'
 scene.render.image_settings.color_mode = 'RGB'
 try:

@@ -163,7 +163,7 @@ jobs:
       - name: Render chunk ${{ matrix.chunk.index }}
         run: |
           mkdir -p frames
-          cp prep/project_master.blend blender/episode/project_master.blend
+          cp prep/blender/episode/project_master.blend blender/episode/project_master.blend
           /opt/blender/blender -b blender/episode/project_master.blend \
             --python blender/render_chunk.py -- \
             ${{ matrix.chunk.start }} ${{ matrix.chunk.end }} frames \
@@ -198,7 +198,8 @@ jobs:
           PUPPETEER_SKIP_DOWNLOAD: 'true'
         run: |
           npm install --no-audit --no-fund
-          echo "FFMPEG_BIN=$(node --input-type=module -e "import ffmpeg from 'ffmpeg-static'; console.log(ffmpeg)")" >> "$GITHUB_ENV"
+          FFMPEG_BIN=$(node --input-type=module -e "import ffmpeg from 'ffmpeg-static'; console.log(ffmpeg)")
+          echo "FFMPEG_BIN=$FFMPEG_BIN" >> "$GITHUB_ENV"
           "$FFMPEG_BIN" -version | head -n 2
           "$FFMPEG_BIN" -hide_banner -filters 2>/dev/null | grep -E " (ass|subtitles) " || true
 

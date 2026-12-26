@@ -588,7 +588,11 @@ def apply_pose(arm, pose):
         knee = hip + dn * a + pole * h
         # thigh pose matrix
         y1 = (knee - hip).normalized()
-        M1 = y1.to_track_quat('Y', 'Z').to_matrix().to_4x4()
+        def swing(bone, direction):
+            rest = bone.matrix_local.to_3x3()
+            axis = rest @ Vector((0, 1, 0))
+            return (axis.rotation_difference(direction).to_matrix() @ rest).to_4x4()
+        M1 = swing(th_b, y1)
         M1.translation = hip
         b1 = M_th0.inverted() @ M1
         loc1, rot1, _s = b1.decompose()
@@ -597,7 +601,7 @@ def apply_pose(arm, pose):
         # shin
         M_sh0 = M1 @ th_b.matrix_local.inverted() @ sh_b.matrix_local
         y2 = (ankle - knee).normalized()
-        M2 = y2.to_track_quat('Y', 'Z').to_matrix().to_4x4()
+        M2 = swing(sh_b, y2)
         M2.translation = knee
         b2 = M_sh0.inverted() @ M2
         loc2, rot2, _s = b2.decompose()

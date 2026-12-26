@@ -5,6 +5,7 @@
   "type": "module",
   "description": "LorrieEX Films — Zack D. Films-style 3D Shorts pipeline and the first Mai Linhi film.",
   "scripts": {
+    "build": "node renderer/site.mjs",
     "render:test": "node renderer/render.mjs --mode test",
     "render:final": "node renderer/render.mjs --mode final",
     "serve": "node renderer/server.mjs"

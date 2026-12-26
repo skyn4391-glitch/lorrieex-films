@@ -270,7 +270,10 @@ def formation(line_idx, key, u, style):
         return (x, y, 0.0, math.degrees(yaw))
     if line_idx == 4:
         if key == "lorrie":
-            return (0.0, -0.08, 0.0, 0.0)
+            # Each rehearsal pass turns her further; the last pass ends in a
+            # flirty rear three-quarter turn so the stage look reads from behind.
+            turn = 152.0 * smooth(max(0.0, min(1.0, (u - 0.42) / 0.48)))
+            return (0.0, -0.08, 0.0, math.radians(turn))
         # spectators in the back line, mostly out of the locked side view
         idx = {"mina": 0, "aeri": 1, "nova": 2}[key]
         return (-1.9, -0.55 + idx * 0.55, 0.0, math.radians(35))
@@ -552,7 +555,7 @@ class JiggleSim:
                 kspring = 64.0 / self.soft
                 damp = 4.2 / max(0.6, self.soft)
                 gain = 38.0 * self.amp
-            force = gain * drive + (12.0 * self.amp if flirty else 5.0 * self.amp) * math.sin(2 * math.pi * beat_t / 0.5555556 + (0.9 if "glute" in k else 0.0))
+            force = gain * drive + (15.0 * self.amp if flirty else 9.0 * self.amp) * math.sin(2 * math.pi * beat_t / 0.5555556 + (0.9 if "glute" in k else 0.0))
             acc = -kspring * st[0] - damp * st[1] + force
             st[1] += acc * dt
             st[0] += st[1] * dt
@@ -606,6 +609,23 @@ def bake_frame(chars, cam, line_idx, t, line, timing, jiggles, frame):
         root.rotation_euler = (0.0, 0.0, math.radians(yaw))
         root.keyframe_insert(data_path="location", frame=frame)
         root.keyframe_insert(data_path="rotation_euler", frame=frame)
+        if key == 'lorrie':
+            # Lead the wrist flourish with the eyes; settle into a tilted smile.
+            cue = math.sin(math.pi * u) ** 2
+            phase = 2 * math.pi * beat_t / (4 * timing['beat'])
+            beat_phase = 2 * math.pi * beat_t / 0.5555556
+            sway = math.sin(beat_phase * 0.5)
+            pose['hips'][1] += 3.4 * sway
+            pose['hips'][2] += 1.9 * math.sin(beat_phase * 0.5 + 0.7)
+            pose['chest'][0] += -2.2 * abs(math.sin(beat_phase * 0.5))
+            pose['head'][2] += 2.6 * math.cos(beat_phase * 0.5 + 0.5)
+            pose['head'][1] += 8 * cue * math.cos(phase + .4)
+            pose['hand_R'][2] += 26 * cue * math.sin(phase - .5)
+            pose['shoulder_L'][1] -= 6 * cue * math.sin(phase)
+            for name, value in [('Smile', .45 + .5 * cue), ('Wink', math.exp(-((t-line['start']-.82)/.105)**2) if line_idx in (0,3,7) else 0)]:
+                block = ch['head'].data.shape_keys.key_blocks[name]
+                block.value = value
+                block.keyframe_insert(data_path='value', frame=frame)
         apply_pose(ch["arm"], pose)
         arm = ch["arm"]
         for pb in arm.pose.bones:

@@ -673,16 +673,17 @@ def _add_jiggle_shape_keys(mesh_obj, spec):
 
     bcen = [(0.074 * S, -0.082 * S, 1.288 * S), (-0.074 * S, -0.082 * S, 1.288 * S)]
     brad = (0.060 * bust * S * 1.85, 0.066 * bust * S * 1.85, 0.066 * bust * S * 1.85)
-    b_amp = (0.042 if curvy else 0.018) * S
+    b_amp = (0.048 if curvy else 0.030) * S
     specs.append(("jiggle_bust", (0.0, -0.42, 0.38), bcen, brad, b_amp))
     specs.append(("jiggle_bust_side", (0.55, 0.0, 0.05), bcen, brad, b_amp * 0.85))
 
     gcen = [(0.070 * S, 0.070 * S, 0.952 * S), (-0.070 * S, 0.070 * S, 0.952 * S)]
     grad = (0.078 * glute_m * S * 1.75, 0.078 * glute_m * S * 1.75, 0.090 * glute_m * S * 1.75)
-    g_amp = (0.042 if curvy else 0.019) * S
+    g_amp = (0.050 if curvy else 0.032) * S
     specs.append(("jiggle_glute", (0.0, 0.32, 0.36), gcen, grad, g_amp))
     specs.append(("jiggle_glute_side", (0.55, 0.0, 0.02), gcen, grad, g_amp * 0.85))
 
+    mesh_obj.shape_key_add(name='Basis', from_mix=False)
     for name, direction, centers, rad, amp in specs:
         key = mesh_obj.shape_key_add(name=name, from_mix=False)
         key.slider_min = -1.0
@@ -763,7 +764,23 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
     body.data.materials.append(mats["skin"])
     for p in body.data.polygons:
         p.use_smooth = True
-    prune_hidden_body(body, spec)
+    if spec['id'] == 'lorrie':
+        root['identity'] = 'Lorrie, Korean American, 24, dance captain'
+        # Keep the underlying silhouette continuous. Match fabric under the
+        # seams so a deep bend cannot expose an open edge.
+        S = spec['height'] / 1.68
+        def lining(c):
+            x,y,z = abs(c.x)/S,c.y/S,c.z/S
+            if x > .213: return 0
+            if z < .62: return 3
+            if z < 1.05:
+                return 2 if z > .85 and (y < 0 or x < .027 or z > 1.0) else 0
+            if z < 1.215: return 2
+            if y < -.06 and z < 1.31 + .38*x: return 1
+            return 0
+        assign_materials(body,[mats['skin'],mats['top_main'],mats['top_trim'],mats['stocking']],lining)
+    else:
+        prune_hidden_body(body, spec)
 
     top_parts, bot_parts, shoes, trims = _outfit_parts(spec, mats)
     top = voxel_union(top_parts, f"CHR_{spec['id']}_Top",
@@ -889,6 +906,19 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
     bpy.ops.object.convert(target='MESH')
     head_rigid = join_objects(list(bpy.context.selected_objects), f"CHR_{spec['id']}_HeadDetails")
     move_to_coll(head_rigid, collection)
+    select_only(head_rigid)
+    bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+    if spec['id'] == 'lorrie':
+        head_rigid.shape_key_add(name='Basis')
+        smile = head_rigid.shape_key_add(name='Smile', from_mix=False)
+        wink = head_rigid.shape_key_add(name='Wink', from_mix=False)
+        for v in head_rigid.data.vertices:
+            x,y,z = v.co / S
+            if y < -.094 and 1.547 < z < 1.571:
+                smile.data[v.index].co.z += .005*S*(abs(x)/.019)**2
+                smile.data[v.index].co.x *= 1.14
+            if y < -.08 and .008 < x < .061 and 1.615 < z < 1.651:
+                wink.data[v.index].co.z = S*(1.631+.09*(z-1.631))
     for p in head_rigid.data.polygons:
         p.use_smooth = True
     vg = head_rigid.vertex_groups.new(name="head")

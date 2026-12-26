@@ -70,8 +70,8 @@ def main():
         ch = chars[key]
         lorrie = key == "lorrie"
         jiggles[key] = JiggleSim(ch["jiggle_keys"], fps=fps,
-                                 soft=1.35 if lorrie else 1.0,
-                                 amp=1.22 if lorrie else 0.78)
+                                 soft=1.45 if lorrie else 1.15,
+                                 amp=1.35 if lorrie else 1.08)
 
     print("BAKE_START", nframes, "frames")
     # precompute line boundaries for lookup
@@ -95,8 +95,9 @@ def main():
         "fps": fps, "frames": nframes, "duration": total,
         "resolution": [1080, 1920], "render_engine": "BLENDER_EEVEE_NEXT",
         "cast": [{"id": s["id"], "name": s["name"], "age": s["age"], "height": s["height"],
+                  "ethnicity": "Korean American" if s["id"] == "lorrie" else "fictional adult",
                   "personality": s["personality"]} for s in CAST_SPECS],
-        "note": "All performers are fictional adults. Choreography is original.",
+        "note": "All performers are fictional adults (21+). Lorrie is Korean American; choreography is original.",
         "collections": [c.name for c in bpy.data.collections],
     }
     with open(os.path.join(EP, "episode_manifest.json"), "w", encoding="utf-8") as fh:
@@ -109,6 +110,8 @@ def main():
         print("COLLECTION", c.name, len(c.objects))
 
     blend_path = os.path.join(EP, "project_master.blend")
+    scene.frame_set(0)
+    bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=blend_path, compress=True)
     print("SAVED", blend_path, os.path.getsize(blend_path))
     print("BUILD_TOTAL", round(time.time() - t0, 1))

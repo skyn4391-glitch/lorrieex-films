@@ -1,0 +1,79 @@
+name: Zach D Films study sheets
+
+# Turns the user-added Zach D. Films reference clips into per-second and
+# dense first-14-second contact sheets plus a scene-cut list, so the exact
+# camera/edit grammar can be studied frame by frame.
+
+on:
+  push:
+    paths:
+      - '_references/zach_films/**'
+      - '.github/workflows/zach-study.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install ffmpeg
+        run: |
+          npm install --no-audit --no-fund
+          FFMPEG_BIN=$(node --input-type=module -e "import ffmpeg from 'ffmpeg-static'; console.log(ffmpeg)")
+          echo "FFMPEG_BIN=$FFMPEG_BIN" >> "$GITHUB_ENV"
+
+      - name: Extract sheets, cuts and metadata
+        run: |
+          set -e
+          OUT=_references/zach_films/analysis
+          mkdir -p "$OUT"
+          rm -f "$OUT"/*
+          : > "$OUT/metadata.txt"
+          for f in _references/zach_films/*.mp4; do
+            base=$(basename "$f" .mp4)
+            echo "=== $base ===" >> "$OUT/metadata.txt"
+            "$FFMPEG_BIN" -hide_banner -i "$f" 2>&1 | head -n 24 >> "$OUT/metadata.txt" || true
+            echo "--- audio loudness ---" >> "$OUT/metadata.txt"
+            "$FFMPEG_BIN" -hide_banner -i "$f" -af volumedetect -vn -f null - 2>&1 | grep -E "mean_volume|max_volume|Duration" >> "$OUT/metadata.txt" || true
+            "$FFMPEG_BIN" -hide_banner -i "$f" -vf "select='gt(scene,0.28)',showinfo" -an -f null - 2>&1 \
+              | grep -oP 'pts_time:\K[0-9.]+' | tr '\n' ' ' > "$OUT/${base}_cuts.txt" || true
+            "$FFMPEG_BIN" -y -v error -i "$f" \
+              -vf "fps=1,scale=240:-2,tile=6x8:padding=4:margin=4:color=0x101418" \
+              -frames:v 1 "$OUT/${base}_sheet.jpg" || true
+            "$FFMPEG_BIN" -y -v error -i "$f" -t 14 \
+              -vf "fps=3,scale=210:-2,tile=7x6:padding=3:margin=3:color=0x101418" \
+              -frames:v 1 "$OUT/${base}_first14s.jpg" || true
+            "$FFMPEG_BIN" -y -v error -i "$f" -ss 14 -t 14 \
+              -vf "fps=3,scale=210:-2,tile=7x6:padding=3:margin=3:color=0x101418" \
+              -frames:v 1 "$OUT/${base}_14to28s.jpg" || true
+          done
+          ls -la "$OUT"
+
+      - name: Commit study assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _references/zach_films/analysis
+          if git diff --cached --quiet; then echo "nothing"; exit 0; fi
+          git commit -m "Add Zach D Films study sheets [skip ci]"
+          git fetch origin main
+          git rebase origin/main || true
+          for i in 1 2 3; do
+            git push && exit 0
+            sleep 4
+            git pull --rebase origin main || true
+          done
+          exit 1

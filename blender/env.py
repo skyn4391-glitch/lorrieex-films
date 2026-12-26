@@ -234,7 +234,9 @@ def build_studio():
             parts.append(add_tube_curve(f"{name}_strap_{sx}", [[
                 (sx * 0.17 * S, -0.20 * S, 0.33 * S), (sx * 0.15 * S, 0, 0.46 * S), (sx * 0.17 * S, 0.20 * S, 0.33 * S)
             ]], 0.018 * S, strap))
-        obj = join_objects(parts, name)
+        select_only(parts)
+        bpy.ops.object.convert(target='MESH')
+        obj = join_objects(list(bpy.context.selected_objects), name)
         obj.location = loc
         obj.rotation_euler = rot
         obj.parent = root
