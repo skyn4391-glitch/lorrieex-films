@@ -22,4 +22,4 @@ contact sheet: output/test/contact-sheet.jpg
 hero: output/test/hero.jpg @ t=47.31s
 page errors:
 CONSOLE: Failed to load resource: the server responded with a status of 404 (Not Found)
-elapsed: 67.3 s
+elapsed: 64.0 s
