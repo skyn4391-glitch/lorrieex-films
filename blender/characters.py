@@ -643,15 +643,25 @@ def rigidify_trims(trims, spec):
         vg.add(list(range(len(obj.data.vertices))), 1.0, 'REPLACE')
 
 
-def transfer_weights_nearest(src, dst, arm):
-    """Copy armature weights of the nearest source-surface vertex onto dst."""
+def transfer_weights_nearest(src, dst, arm, exclude=()):
+    """Copy smooth armature weights of the nearest source-surface vertices onto dst."""
     from mathutils.kdtree import KDTree
     src_mesh = src.data
     weights = []
     kd = KDTree(len(src_mesh.vertices))
     for v in src_mesh.vertices:
-        weights.append([(src.vertex_groups[g.group].name, g.weight) for g in v.groups if g.weight > 0.001])
-        kd.insert(v.co, v.index)
+        ws = []
+        for g in v.groups:
+            if g.weight <= 0.001:
+                continue
+            nm = src.vertex_groups[g.group].name
+            if exclude and any(nm.startswith(pre) for pre in exclude):
+                continue
+            ws.append((nm, g.weight))
+        if not ws:
+            continue
+        weights.append(ws)
+        kd.insert(v.co, len(weights) - 1)
     kd.balance()
     names = [vg.name for vg in src.vertex_groups]
     for n in names:
@@ -816,16 +826,20 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
     else:
         prune_hidden_body(body, spec)
 
-    # armature first: bind the clean one-piece body, then let every garment
-    # inherit the exact body weights (no bone-heat failure on multi-shell meshes)
-    arm = create_humanoid_armature(f"RIG_{spec['id']}", h=S,
-                                   shoulder_w=spec["shoulder"], hip_w=spec["hip"])
-    move_to_coll(arm, collection)
-    ok = parent_mesh_auto(body, arm)
-    unweighted = any(sum(g.weight for g in v.groups) < 1e-3 for v in body.data.vertices)
-    if (not ok) or unweighted:
-        print("BODY_WEIGHT_FALLBACK", spec["id"], "ok", ok, "unweighted", unweighted)
-        fallback_skin(body, arm)
+    # Lorrie's multi-shell satin/stocking mesh is bound from the clean body
+    # surface (bone heat on the joined mesh failed on some Blender builds);
+    # the other dancers' loose hoodie/track garments use Blender's regular
+    # auto weights on the joined mesh, as before.
+    arm = None
+    if spec['id'] == 'lorrie':
+        arm = create_humanoid_armature(f"RIG_{spec['id']}", h=S,
+                                       shoulder_w=spec["shoulder"], hip_w=spec["hip"])
+        move_to_coll(arm, collection)
+        ok = parent_mesh_auto(body, arm)
+        unweighted = any(sum(g.weight for g in v.groups) < 1e-3 for v in body.data.vertices)
+        if (not ok) or unweighted:
+            print("BODY_WEIGHT_FALLBACK", spec["id"], "ok", ok, "unweighted", unweighted)
+            fallback_skin(body, arm)
 
     top_parts, top_trim_parts, bot_parts, bot_stockings, shoes, trims = _outfit_parts(spec, mats)
     if spec["top"] == "lingerie_corset":
@@ -908,9 +922,11 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
         bot_mats = [mats["bottom_main"], mats["bottom_trim"], mats["bottom_accent"]]
         assign_materials(bot, bot_mats, bot_chooser)
 
-    # garments inherit smooth weights from the body surface
-    transfer_weights_nearest(body, top, arm)
-    transfer_weights_nearest(body, bot, arm)
+    if spec['id'] == 'lorrie':
+        # garment shells follow the torso/leg bones only, never nearby hands
+        skip_arms = ("shoulder", "upperarm", "forearm", "hand")
+        transfer_weights_nearest(body, top, arm, exclude=skip_arms)
+        transfer_weights_nearest(body, bot, arm, exclude=skip_arms)
 
     # main deformable mesh: body + garments (body stays active so its clean
     # auto-weight armature modifier and groups win)
@@ -921,6 +937,15 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
     char_mesh.name = f"CHR_{spec['id']}_Body"
     bpy.context.scene.cursor.location = (0, 0, 0)
     bpy.ops.object.origin_set(type='ORIGIN_CURSOR')
+    if arm is None:
+        arm = create_humanoid_armature(f"RIG_{spec['id']}", h=S,
+                                       shoulder_w=spec["shoulder"], hip_w=spec["hip"])
+        move_to_coll(arm, collection)
+        ok = parent_mesh_auto(char_mesh, arm)
+        unweighted = any(sum(g.weight for g in v.groups) < 1e-3 for v in char_mesh.data.vertices)
+        if (not ok) or unweighted:
+            print("BODY_WEIGHT_FALLBACK", spec["id"], "ok", ok, "unweighted", unweighted)
+            fallback_skin(char_mesh, arm)
     char_mesh.modifiers[0].use_deform_preserve_volume = True
     move_to_coll(char_mesh, collection)
     jiggle_keys = _add_jiggle_shape_keys(char_mesh, spec)
