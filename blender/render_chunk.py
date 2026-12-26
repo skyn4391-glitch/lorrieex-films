@@ -19,13 +19,19 @@ scene.render.resolution_percentage = int(os.environ.get('PROOF_PERCENT','100'))
 scene.render.image_settings.file_format = 'PNG'
 scene.render.image_settings.color_mode = 'RGB'
 try:
-    scene.eevee.taa_render_samples = 16
+    scene.eevee.taa_render_samples = int(os.environ.get('PROOF_SAMPLES', '16'))
 except Exception:
     pass
 try:
     scene.view_settings.view_transform = 'AgX'
-    scene.view_settings.look = 'AgX - Medium High Contrast'
-    scene.view_settings.exposure = -0.35
+    scene.view_settings.look = 'AgX - Punchy'
+except Exception:
+    try:
+        scene.view_settings.look = 'AgX - Medium High Contrast'
+    except Exception:
+        pass
+try:
+    scene.view_settings.exposure = 0.18
 except Exception:
     pass
 os.makedirs(outdir, exist_ok=True)

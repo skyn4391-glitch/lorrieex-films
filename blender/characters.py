@@ -908,17 +908,16 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
     move_to_coll(head_rigid, collection)
     select_only(head_rigid)
     bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
-    if spec['id'] == 'lorrie':
-        head_rigid.shape_key_add(name='Basis')
-        smile = head_rigid.shape_key_add(name='Smile', from_mix=False)
-        wink = head_rigid.shape_key_add(name='Wink', from_mix=False)
-        for v in head_rigid.data.vertices:
-            x,y,z = v.co / S
-            if y < -.094 and 1.547 < z < 1.571:
-                smile.data[v.index].co.z += .005*S*(abs(x)/.019)**2
-                smile.data[v.index].co.x *= 1.14
-            if y < -.08 and .008 < x < .061 and 1.615 < z < 1.651:
-                wink.data[v.index].co.z = S*(1.631+.09*(z-1.631))
+    head_rigid.shape_key_add(name='Basis')
+    smile = head_rigid.shape_key_add(name='Smile', from_mix=False)
+    wink = head_rigid.shape_key_add(name='Wink', from_mix=False)
+    for v in head_rigid.data.vertices:
+        x,y,z = v.co / S
+        if y < -.094 and 1.547 < z < 1.571:
+            smile.data[v.index].co.z += .005*S*(abs(x)/.019)**2
+            smile.data[v.index].co.x *= 1.14
+        if y < -.08 and .008 < x < .061 and 1.615 < z < 1.651:
+            wink.data[v.index].co.z = S*(1.631+.09*(z-1.631))
     for p in head_rigid.data.polygons:
         p.use_smooth = True
     vg = head_rigid.vertex_groups.new(name="head")

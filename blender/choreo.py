@@ -2,9 +2,10 @@
 import bpy
 import math
 import copy
-from mathutils import Vector, Matrix
+from mathutils import Vector, Matrix, Quaternion
 
 from common import apply_pose
+import editplan
 
 STAGE_X = 22.0
 FPS = 30
@@ -272,7 +273,7 @@ def formation(line_idx, key, u, style):
         if key == "lorrie":
             # Each rehearsal pass turns her further; the last pass ends in a
             # flirty rear three-quarter turn so the stage look reads from behind.
-            turn = 152.0 * smooth(max(0.0, min(1.0, (u - 0.42) / 0.48)))
+            turn = -138.0 * smooth(max(0.0, min(1.0, (u - 0.42) / 0.48)))
             return (0.0, -0.08, 0.0, math.radians(turn))
         # spectators in the back line, mostly out of the locked side view
         idx = {"mina": 0, "aeri": 1, "nova": 2}[key]
@@ -446,72 +447,8 @@ def eval_dancer_pose(line_idx, key, u, t, line, flirty_style=True):
 # ---------------------------------------------------------------------------
 
 def cam_state(line_idx, u, t, line):
-    dur = max(0.1, line["end"] - line["start"])
-    def L(a, b, s):
-        return [a[i] + (b[i] - a[i]) * s for i in range(3)]
-    def C(loc, target, lens, fstop, focus=None, rot=None):
-        d = dict(loc=loc, target=target, lens=lens, fstop=fstop, rot=rot)
-        if focus is not None:
-            d["focus"] = focus
-        else:
-            d["focus"] = Vector(target)
-        return d
-    if line_idx == 0:
-        if u < 0.42:
-            s = smooth(u / 0.42)
-            loc = L((2.15, -3.35, 1.34), (-0.55, -3.70, 1.22), s)
-            tgt = L((-0.75, 0.12, 1.00), (0.0, 0.12, 1.02), s)
-            return C(loc, tgt, 27.0, 4.2)
-        s = smooth((u - 0.42) / 0.58)
-        return C(L((-0.30, -3.85, 1.22), (0.0, -4.05, 1.18), s), (0.0, 0.12, 0.98), 25.0, 4.5)
-    if line_idx == 1:
-        lx = 0.30
-        ly = 0.05
-        if u < 0.28:
-            return C((lx + 0.45, -1.00, 0.30), (lx, ly, 0.15), 54.0, 5.0, focus=(lx, ly, 0.15))
-        if u < 0.55:
-            s = smooth((u - 0.28) / 0.27)
-            return C(L((lx + 0.55, -1.45, 1.24), (lx + 0.40, -1.35, 1.28), s), (lx, ly + 0.05, 1.20), 58.0, 2.8, focus=(lx, ly, 1.25))
-        if u < 0.80:
-            s = smooth((u - 0.55) / 0.25)
-            return C(L((lx + 0.60, -1.85, 1.40), (lx + 0.42, -1.65, 1.38), s), (lx, ly + 0.02, 1.34), 62.0, 2.4, focus=(lx, ly, 1.36))
-        return C((0.0, -3.95, 1.22), (0.0, 0.15, 0.98), 25.0, 4.5)
-    if line_idx == 2:
-        if u < 0.50:
-            s = smooth(u / 0.50)
-            return C(L((0.42, -1.12, 0.30), (0.10, -1.24, 0.34), s), (0.0, -0.10, 0.16), 55.0, 4.6, focus=(0.0, -0.05, 0.18))
-        s = smooth((u - 0.50) / 0.50)
-        return C(L((2.85, -0.45, 1.08), (2.55, -0.40, 1.05), s), (0.0, -0.05, 0.96), 48.0, 3.4, focus=(0.0, -0.05, 1.02))
-    if line_idx == 3:
-        if u < 0.60:
-            s = ease_io(u / 0.60)
-            az = math.radians(30.0 - 20.0 * s)
-            dist = 2.15
-            loc = [math.sin(az) * dist, -math.cos(az) * dist - 0.15, 1.24]
-            tgt = [0.0, -0.05, 1.22]
-            return C(loc, tgt, 52.0, 2.6, focus=(0.0, -0.05, 1.26))
-        s = smooth((u - 0.60) / 0.40)
-        return C(L((0.88, -1.60, 1.34), (0.58, -1.40, 1.32), s), (0.0, -0.02, 1.30), 68.0, 2.2, focus=(0.0, -0.02, 1.32))
-    if line_idx == 4:
-        s = smooth(u)
-        return C(L((2.95, -0.35, 1.14), (2.78, -0.32, 1.12), s), (0.0, -0.05, 0.96), 48.0, 4.0, focus=(0.0, -0.05, 1.0))
-    if line_idx == 5:
-        if u < 0.42:
-            return C((0.0, 0.55, 3.42), (0.0, 0.55, 0.0), 22.0, 5.6, focus=(0.0, 0.2, 1.0), rot=(0.0, 0.0, 0.0))
-        s = smooth((u - 0.42) / 0.58)
-        return C(L((0.0, -3.95, 1.22), (0.0, -3.70, 1.18), s), (0.0, 0.15, 1.02), 25.0, 4.6)
-    if line_idx == 6:
-        if u < 0.55:
-            s = smooth(u / 0.55)
-            loc = L((STAGE_X - 2.1, -3.7, 1.38), (STAGE_X + 0.55, -4.0, 1.24), s)
-            tgt = L((STAGE_X - 0.62, 0.25, 1.02), (STAGE_X + 0.28, 0.25, 1.06), s)
-            return C(loc, tgt, 26.0, 4.2)
-        s = smooth((u - 0.55) / 0.45)
-        return C(L((STAGE_X + 0.55, -4.05, 1.22), (STAGE_X, -4.25, 1.18), s), (STAGE_X, 0.25, 1.06), 25.0, 4.4)
-    if line_idx == 7:
-        s = smooth(u)
-        return C(L((STAGE_X, -4.30, 1.20), (STAGE_X, -3.80, 1.15), s), (STAGE_X, 0.20, 1.06), 25.0, 4.2)
-    return C((0.0, -4.15, 1.2), (0.0, 0.1, 1.0), 28.0, 4.2)
+    """Zack-style rapid-cut camera edit (see editplan.py) sampled at time t."""
+    return editplan.cam_state(line_idx, t, line)
 
 
 # ---------------------------------------------------------------------------
@@ -581,13 +518,16 @@ def bake_frame(chars, cam, line_idx, t, line, timing, jiggles, frame):
     u = max(0.0, min(1.0, (t - line["start"]) / line_dur))
     beat_t = t - line["start"]
 
-    # camera
+    # camera (rapid-cut Zack-style edit from editplan)
     cs = cam_state(line_idx, u, t, line)
     cam.location = Vector(cs["loc"])
     if cs.get("rot") is not None:
         cam.rotation_euler = cs["rot"]
     else:
-        cam.rotation_euler = (Vector(cs["target"]) - Vector(cs["loc"])).to_track_quat('-Z', 'Y').to_euler()
+        q = (Vector(cs["target"]) - Vector(cs["loc"])).to_track_quat('-Z', 'Y')
+        if cs.get("roll"):
+            q = q @ Quaternion((0.0, 0.0, 1.0), math.radians(cs["roll"]))
+        cam.rotation_euler = q.to_euler('XYZ')
     cam.data.lens = cs["lens"]
     cam.data.dof.use_dof = True
     cam.data.dof.aperture_fstop = cs["fstop"]
@@ -622,10 +562,16 @@ def bake_frame(chars, cam, line_idx, t, line, timing, jiggles, frame):
             pose['head'][1] += 8 * cue * math.cos(phase + .4)
             pose['hand_R'][2] += 26 * cue * math.sin(phase - .5)
             pose['shoulder_L'][1] -= 6 * cue * math.sin(phase)
-            for name, value in [('Smile', .45 + .5 * cue), ('Wink', math.exp(-((t-line['start']-.82)/.105)**2) if line_idx in (0,3,7) else 0)]:
-                block = ch['head'].data.shape_keys.key_blocks[name]
-                block.value = value
-                block.keyframe_insert(data_path='value', frame=frame)
+        # facial life for every dancer (Lorrie gets the bigger smile + wink)
+        if ch['head'].data.shape_keys:
+            cue = math.sin(math.pi * u) ** 2
+            smile_v = (.45 + .50 * cue) if key == 'lorrie' else (.28 + .30 * cue)
+            wink_v = math.exp(-((t - line['start'] - .82) / .105) ** 2) if (key == 'lorrie' and line_idx in (0, 3, 7)) else 0.0
+            for name, value in (('Smile', smile_v), ('Wink', wink_v)):
+                block = ch['head'].data.shape_keys.key_blocks.get(name)
+                if block is not None:
+                    block.value = value
+                    block.keyframe_insert(data_path='value', frame=frame)
         apply_pose(ch["arm"], pose)
         arm = ch["arm"]
         for pb in arm.pose.bones:

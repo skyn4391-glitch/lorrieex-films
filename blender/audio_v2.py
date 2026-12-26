@@ -12,6 +12,8 @@ from pathlib import Path
 import numpy as np
 import edge_tts
 
+import editplan
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output" / "v2"
 AUDIO = ROOT / "blender" / "episode" / "audio"
@@ -20,7 +22,7 @@ for d in (OUT, AUDIO):
 SR = 48000
 FFMPEG = os.environ.get("FFMPEG_BIN", "ffmpeg")
 VOICE = os.environ.get("TTS_VOICE", "en-US-AvaNeural")
-BASE_RATE = 14  # percent faster, energetic Shorts delivery
+BASE_RATE = 16  # percent faster, energetic Shorts delivery
 
 LINES = [
     "How can a K-pop cover team hit a move like they share one body?",
@@ -32,8 +34,10 @@ LINES = [
     "So the secret isn't magic. It's balance, control, repetition, and a team moving on the same count.",
     "That's how effort turns into effortless.",
 ]
-# Target slot lengths in eighth-note steps (108 bpm -> 0.2778 s per step)
-TARGET_STEPS = [12, 18, 27, 26, 26, 29, 29, 8]
+# Target slot lengths in eighth-note steps (108 bpm -> 0.2778 s per step).
+# Tight 39-40 s Shorts pace, matching the supplied Zach D. Films references
+# (30-42 s, every line cut to a fast 0.5-1.5 s shot).
+TARGET_STEPS = [12, 15, 21, 20, 20, 22, 22, 8]
 BPM = 108.0
 BEAT = 60.0 / BPM
 STEP = BEAT / 2.0
@@ -227,7 +231,7 @@ def caption_cues(lines):
         if e - s < 0.25:
             e = s + 0.25
         # wrap to two short lines at <=12 chars/line when possible
-        text = c["text"].upper()
+        text = c["text"]
         if len(text) > 18 and " " in text:
             parts = text.rsplit(" ", 1)
             if len(parts[0]) <= 16 and len(parts[1]) <= 12:
@@ -260,7 +264,7 @@ def write_captions(cues):
         "WrapStyle: 2", "ScaledBorderAndShadow: yes", "",
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        "Style: Caption,Fredoka,78,&H00FFFFFF,&H00FFFFFF,&H00262424,&H80000000,-1,0,0,0,100,100,1,0,1,6,2,2,60,60,190,1",
+        "Style: Caption,Fredoka,66,&H00FFFFFF,&H00FFFFFF,&H00141418,&H80000000,-1,0,0,0,100,100,1,0,1,5,3,2,70,70,470,1",
         "",
         "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
@@ -488,22 +492,60 @@ def make_sfx(total, lines):
     n = int(total * SR)
     sfx = np.zeros((n, 2), dtype=np.float32)
     rng = np.random.default_rng(77)
-    # soft whooshes on line changes
-    for ln in lines[1:]:
-        t = ln["start"] - 0.12
-        ns = int(0.34 * SR)
-        tt = np.linspace(0, 1, ns, dtype=np.float32)
+
+    def put(sig_l, sig_r, t, gain=1.0):
+        i0 = int(max(0.0, t) * SR)
+        i1 = min(n, i0 + len(sig_l))
+        if i1 <= i0:
+            return
+        sfx[i0:i1, 0] += sig_l[:i1 - i0] * gain
+        sfx[i0:i1, 1] += sig_r[:i1 - i0] * gain
+
+    def whoosh(gain=1.0, dur=0.26):
+        ns = int(dur * SR)
+        tt = np.linspace(0, 1, ns, endpoint=False, dtype=np.float32)
         nz = rng.standard_normal(ns).astype(np.float32)
-        nz = lowpass(nz, 0.08)
-        env = np.sin(tt * np.pi) ** 2
-        sig = nz * env * 0.055
-        i0 = max(0, int(t * SR))
-        i1 = min(n, i0 + ns)
-        sfx[i0:i1, 0] += sig[:i1 - i0] * (0.9 - 0.3 * rng.random())
-        sfx[i0:i1, 1] += sig[:i1 - i0] * (0.9 - 0.3 * rng.random())
-    # sneaker contact / count ticks at line starts and a few beat marks
+        hi = nz - lowpass(nz, 0.12)
+        lo = lowpass(nz, 0.05)
+        env = np.sin(tt * np.pi) ** 1.6
+        # sweep from dark to bright
+        sig = (lo * (1 - tt) + hi * tt) * env * 0.5
+        return sig * gain
+
+    def impact(gain=1.0):
+        ns = int(0.34 * SR)
+        tt = np.linspace(0, 0.34, ns, endpoint=False, dtype=np.float32)
+        f = 82.0 * np.exp(-tt * 14.0) + 38.0
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        sub = np.sin(ph) * np.exp(-tt * 11.0)
+        snap = rng.standard_normal(ns).astype(np.float32) * np.exp(-tt * 90.0) * 0.35
+        return (sub * 0.95 + snap) * gain
+
+    def tick(gain=1.0):
+        ns = int(0.075 * SR)
+        tt = np.linspace(0, 0.075, ns, endpoint=False, dtype=np.float32)
+        nz = rng.standard_normal(ns).astype(np.float32)
+        nz = lowpass(nz, 0.45) - lowpass(nz, 0.08)
+        snap = np.exp(-tt * 85.0)
+        return (nz * 0.35 + np.sin(2 * np.pi * 140 * tt) * 0.25) * snap * gain
+
+    # sound-edited cut punctuation on every shot boundary from editplan
+    for t, kind, gain in editplan.sfx_events(lines):
+        if t > total - 0.12:
+            continue
+        if kind == "whoosh":
+            w = whoosh(gain)
+            put(w * 0.95, w * 0.82, t, 0.14)
+        elif kind == "impact":
+            b = impact(gain)
+            put(b, b, t, 0.30)
+        else:
+            k = tick(gain)
+            put(k, k * 0.9, t, 0.16)
+
+    # sneaker contact / count ticks at line starts and key beat marks
     for ln in lines:
-        for off, amp in ((0.0, 0.10), (0.5 * BEAT, 0.06), (1.0 * BEAT, 0.08)):
+        for off, amp in ((0.0, 0.08), (0.5 * BEAT, 0.05), (1.0 * BEAT, 0.06)):
             t = ln["start"] + 0.05 + off
             if t > total - 0.3:
                 continue
@@ -549,7 +591,7 @@ def main():
     music = make_music(total, lines)
     sfx = make_sfx(total, lines)
     music *= 0.30
-    sfx *= 0.35
+    sfx *= 0.52
     # voice centered, slight stereo width
     mix = music + sfx
     mix[:, 0] += voice * 0.95
