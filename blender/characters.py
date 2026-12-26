@@ -898,6 +898,28 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
             fallback_skin(body, arm)
         else:
             fix_unweighted(body, arm)
+        # delete skin that sits under the opaque corset/brief/stockings so it
+        # can never poke through the satin shells when the torso bends
+        import bmesh
+        bm = bmesh.new()
+        bm.from_mesh(body.data)
+        kill = []
+        for f in bm.faces:
+            c = f.calc_center_median()
+            ax, y, z = abs(c.x) / S, c.y / S, c.z / S
+            hidden = False
+            if 0.99 < z < 1.242 and ax < 0.165:
+                hidden = True
+            if y > 0.01 and z < 1.312 and ax < 0.136:
+                hidden = True
+            if z < 0.675:
+                hidden = True
+            if hidden:
+                kill.append(f)
+        if kill:
+            bmesh.ops.delete(bm, geom=kill, context='FACES')
+            bm.to_mesh(body.data)
+        bm.free()
 
     top_parts, top_trim_parts, bot_parts, bot_stockings, shoes, trims = _outfit_parts(spec, mats)
     if spec["top"] == "lingerie_corset":
