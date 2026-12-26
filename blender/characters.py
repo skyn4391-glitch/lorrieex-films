@@ -335,8 +335,8 @@ def _outfit_parts(spec, mats):
             knee = Vector(sk(spec, hx + 0.006 * sx, 0.0, 0.50))
             ankle = Vector(sk(spec, hx + 0.006 * sx, 0.006, 0.095))
             top_p = hipj + (knee - hipj) * 0.70
-            bot_stockings += add_capsule(f"stocking_thigh_{side}", top_p, knee, 0.082 * S, 0.070 * S, mats["stocking"], vertices=24)
-            bot_stockings += add_capsule(f"stocking_shin_{side}", knee, ankle, 0.072 * S, 0.046 * S, mats["stocking"], vertices=24)
+            bot_stockings += add_capsule(f"stocking_thigh_{side}", top_p, knee, 0.085 * S, 0.073 * S, mats["stocking"], vertices=24)
+            bot_stockings += add_capsule(f"stocking_shin_{side}", knee, ankle, 0.075 * S, 0.049 * S, mats["stocking"], vertices=24)
             # crisp crimson stocking-top band with a gold charm
             band = add_torus(f"TRIM_stocktop_{side}", (top_p.x, top_p.y, top_p.z), 0.083 * S, 0.011 * S, mats["bottom_trim"], seg=28, ring=10)
             trims.append(band)
@@ -481,11 +481,11 @@ def _build_hair_and_face(spec, mats):
         tie = Vector(sk(spec, 0, 0.100, 1.680))
         objs.append(add_torus("hair_tie", tie, 0.034 * S, 0.011 * S, mats["top_accent"],
                               rot=(math.radians(70), 0, 0)))
-        # soft side-swept bangs hugging the forehead (smooth shells, no tube noodles)
-        objs.append(add_sphere("pony_bang_L", sk(spec, 0.042, -0.080, 1.692),
-                               (0.052 * S, 0.026 * S, 0.038 * S), hair, 28, 16))
-        objs.append(add_sphere("pony_bang_R", sk(spec, -0.030, -0.082, 1.698),
-                               (0.038 * S, 0.024 * S, 0.032 * S), hair, 24, 14))
+        # soft side-swept bangs sitting high on the forehead above the brows
+        objs.append(add_sphere("pony_bang_L", sk(spec, 0.040, -0.072, 1.706),
+                               (0.050 * S, 0.022 * S, 0.030 * S), hair, 28, 16))
+        objs.append(add_sphere("pony_bang_R", sk(spec, -0.032, -0.073, 1.711),
+                               (0.036 * S, 0.020 * S, 0.026 * S), hair, 24, 14))
         # ponytail: layered strands flowing from the tie
         for k in range(28):
             ang = k / 28.0 * math.pi * 2
@@ -808,9 +808,9 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
                 wb = (1.0 - sstep(-0.01, 0.04, y)) * sstep(1.21, 1.26, z) * (1.0 - sstep(1.34, 1.39, z))
                 f -= 0.09 * wb
             # lower legs are inside the stockings
-            if z < 0.68:
-                wl = 1.0 - sstep(0.60, 0.68, z)
-                f -= 0.11 * wl
+            if z < 0.72:
+                wl = 1.0 - sstep(0.58, 0.72, z)
+                f -= 0.22 * wl
             if f < 0.98:
                 v.co.x *= f
                 v.co.y *= f
@@ -911,9 +911,16 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
     arm = create_humanoid_armature(f"RIG_{spec['id']}", h=spec["height"] / 1.68,
                                    shoulder_w=spec["shoulder"], hip_w=spec["hip"])
     move_to_coll(arm, collection)
-    ok = parent_mesh_auto(char_mesh, arm)
-    if not ok:
+    if spec['id'] == 'lorrie':
+        # Lorrie's multi-shell satin/stocking mesh defeats bone-heat on some
+        # Blender builds (unweighted head), so use the deterministic nearest
+        # two-bone skinning for her - the head then follows the head bone
+        # exactly like the rigid head details.
         fallback_skin(char_mesh, arm)
+    else:
+        ok = parent_mesh_auto(char_mesh, arm)
+        if (not ok) or any(sum(g.weight for g in v.groups) < 1e-3 for v in char_mesh.data.vertices):
+            fallback_skin(char_mesh, arm)
     char_mesh.modifiers[0].use_deform_preserve_volume = True
     move_to_coll(char_mesh, collection)
     jiggle_keys = _add_jiggle_shape_keys(char_mesh, spec)
