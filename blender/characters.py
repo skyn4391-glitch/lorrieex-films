@@ -155,7 +155,7 @@ def _body_parts(spec, mats):
     parts.append(add_sphere("shoulder_L", sk(spec, sw, 0.0, 1.374), (0.048 * S, 0.046 * S, 0.046 * S), skin))
     parts.append(add_sphere("shoulder_R", sk(spec, -sw, 0.0, 1.374), (0.048 * S, 0.046 * S, 0.046 * S), skin))
     parts.append(add_sphere("trap", sk(spec, 0, 0.010, 1.394), (0.118 * S, 0.062 * S, 0.042 * S), skin))
-    parts.append(add_capsule("neck", sk(spec, 0, 0.004, 1.415), sk(spec, 0, 0.0, 1.532), 0.040 * S, 0.035 * S, skin, vertices=24))
+    parts += add_capsule("neck", sk(spec, 0, 0.004, 1.415), sk(spec, 0, 0.0, 1.532), 0.040 * S, 0.035 * S, skin, vertices=24)
     for sx in (-1, 1):
         parts += add_capsule(f"clav_{sx}", sk(spec, sx * 0.018, -0.057, 1.392), sk(spec, sx * 0.086, -0.048, 1.384),
                              0.0062 * S, 0.0048 * S, skin, vertices=10)
