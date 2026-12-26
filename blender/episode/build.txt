@@ -1,28 +1,29 @@
 Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
 Info: Total files 0 | Changed 0 | Failed 0
-SETS_DONE 5.8
+SETS_DONE 5.4
+Warning: Bone Heat Weighting: failed to find solution for one or more bones
 AUTO_WEIGHTS CHR_lorrie_Body groups 21 ok True
-CHAR lorrie 8.6 verts 14104
+CHAR lorrie 7.9 verts 14032
 AUTO_WEIGHTS CHR_mina_Body groups 21 ok True
-CHAR mina 11.5 verts 8861
+CHAR mina 10.8 verts 8861
 AUTO_WEIGHTS CHR_aeri_Body groups 21 ok True
-CHAR aeri 14.5 verts 8546
+CHAR aeri 13.8 verts 8546
 AUTO_WEIGHTS CHR_nova_Body groups 21 ok True
-CHAR nova 17.8 verts 8128
-CAST_DONE 17.8
+CHAR nova 17.0 verts 8128
+CAST_DONE 17.0
 BAKE_START 1210 frames
-BAKED 0 / 1210 line 0 17.8
-BAKED 120 / 1210 line 1 18.1
-BAKED 240 / 1210 line 2 18.8
-BAKED 360 / 1210 line 2 20.4
-BAKED 480 / 1210 line 3 22.4
-BAKED 600 / 1210 line 4 24.8
-BAKED 720 / 1210 line 4 27.4
-BAKED 840 / 1210 line 5 30.3
-BAKED 960 / 1210 line 6 33.6
-BAKED 1080 / 1210 line 6 37.4
-BAKED 1200 / 1210 line 7 41.7
-BAKE_DONE 42.3
+BAKED 0 / 1210 line 0 17.0
+BAKED 120 / 1210 line 1 17.4
+BAKED 240 / 1210 line 2 18.2
+BAKED 360 / 1210 line 2 19.9
+BAKED 480 / 1210 line 3 22.2
+BAKED 600 / 1210 line 4 24.9
+BAKED 720 / 1210 line 4 27.9
+BAKED 840 / 1210 line 5 31.3
+BAKED 960 / 1210 line 6 35.1
+BAKED 1080 / 1210 line 6 39.4
+BAKED 1200 / 1210 line 7 44.0
+BAKE_DONE 44.7
 COLLECTION 00_SCENE_ROOT 20
 COLLECTION 01_CHARACTERS_HERO 24
 COLLECTION 03_ENVIRONMENT_ARCHITECTURE 4
@@ -30,8 +31,8 @@ COLLECTION 05_PROPS_SET_DRESSING 16
 COLLECTION 06_LIGHTS 11
 COLLECTION 07_CAMERAS 1
 Info: Saved "project_master.blend"
-SAVED /home/runner/work/lorrieex-films/lorrieex-films/blender/episode/project_master.blend 12713291
-BUILD_TOTAL 42.4
+SAVED /home/runner/work/lorrieex-films/lorrieex-films/blender/episode/project_master.blend 12481961
+BUILD_TOTAL 44.8
 
 Blender quit
 BUILD_STATUS=0
