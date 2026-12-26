@@ -282,8 +282,8 @@ def formation(line_idx, key, u, style):
         row = STUDIO_ROW[key]
         # wide, staggered start slots that glide into the exact floor marks
         # (visible in the high-angle formation shot)
-        starts = {"lorrie": (0.95, 0.26), "aeri": (0.36, 0.56),
-                  "mina": (-0.36, 0.56), "nova": (-0.95, 0.26)}
+        starts = {"lorrie": (0.78, 0.24), "aeri": (0.30, 0.50),
+                  "mina": (-0.30, 0.50), "nova": (-0.78, 0.24)}
         sx, sy = starts[key]
         k = smooth(max(0.0, min(1.0, (u - 0.04) / 0.36)))
         return (sx + (row[0] - sx) * k, sy + (row[1] - sy) * k, 0.0, math.degrees(row[2]))

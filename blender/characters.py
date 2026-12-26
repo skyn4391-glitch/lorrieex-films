@@ -316,19 +316,19 @@ def _outfit_parts(spec, mats):
         # high-cut satin front brief, narrow gusset and bare buttocks with a
         # thin back thong; the hip straps ride the hip bone so the glutes stay
         # exposed from the rear three-quarter shot.
-        bot_parts.append(add_sphere("brief_front", sk(spec, 0, -0.086, 0.975),
-                                    (0.142 * S, 0.034 * S, 0.066 * S), bot_main))
-        bot_parts += add_capsule("brief_gusset", sk(spec, 0, -0.073, 0.930),
-                                 sk(spec, 0, 0.020, 0.900), 0.030 * S, 0.024 * S, bot_main, vertices=16)
-        # thin back strap sitting in the glute cleft
-        bot_parts += add_capsule("thong_back", sk(spec, 0, 0.156, 1.010), sk(spec, 0, 0.128, 0.905),
-                                 0.010 * S, 0.007 * S, bot_main, vertices=12)
+        bot_parts.append(add_sphere("brief_front", sk(spec, 0, -0.080, 0.978),
+                                    (0.138 * S, 0.025 * S, 0.060 * S), bot_main))
+        bot_parts += add_capsule("brief_gusset", sk(spec, 0, -0.062, 0.930),
+                                 sk(spec, 0, 0.012, 0.902), 0.024 * S, 0.020 * S, bot_main, vertices=16)
+        # thin back strap sitting on the glute cleft
+        bot_parts += add_capsule("thong_back", sk(spec, 0, 0.160, 1.012), sk(spec, 0, 0.152, 0.905),
+                                 0.009 * S, 0.007 * S, bot_main, vertices=12)
         for side, sx in (("L", 1), ("R", -1)):
             # high-cut hip straps: front waist -> hip bone -> back thong
             bot_parts += add_capsule(f"thong_side_f_{side}", sk(spec, sx * 0.102, -0.078, 1.020),
-                                     sk(spec, sx * 0.184, 0.010, 1.006), 0.006 * S, 0.006 * S, bot_main, vertices=12)
-            bot_parts += add_capsule(f"thong_side_b_{side}", sk(spec, sx * 0.184, 0.010, 1.006),
-                                     sk(spec, sx * 0.044, 0.148, 0.982), 0.006 * S, 0.006 * S, bot_main, vertices=12)
+                                     sk(spec, sx * 0.188, 0.010, 1.006), 0.006 * S, 0.006 * S, bot_main, vertices=12)
+            bot_parts += add_capsule(f"thong_side_b_{side}", sk(spec, sx * 0.188, 0.010, 1.006),
+                                     sk(spec, sx * 0.046, 0.152, 0.982), 0.006 * S, 0.006 * S, bot_main, vertices=12)
             # thigh-high stockings from upper thigh to ankle
             hx = hw * sx
             hipj = Vector(sk(spec, hx, 0.0, 0.92))
@@ -481,22 +481,11 @@ def _build_hair_and_face(spec, mats):
         tie = Vector(sk(spec, 0, 0.100, 1.680))
         objs.append(add_torus("hair_tie", tie, 0.034 * S, 0.011 * S, mats["top_accent"],
                               rot=(math.radians(70), 0, 0)))
-        for k in range(5):
-            t = k / 4.0
-            strand(f"pony_fringe_{k}", [
-                sk(spec, -0.074 + 0.012 * k, -0.066 + 0.014 * t, 1.736),
-                sk(spec, -0.004 + 0.028 * t, -0.094, 1.714),
-                sk(spec, 0.060 + 0.024 * t, -0.090, 1.682),
-                sk(spec, 0.090 + 0.010 * t, -0.066, 1.646),
-            ], 0.0092, hair if k % 3 else hi, res=4)
-        for side in (-1, 1):
-            for k in range(2):
-                strand(f"pony_face_lock_{side}_{k}", [
-                    sk(spec, side * (0.084 + 0.008 * k), -0.022, 1.688),
-                    sk(spec, side * (0.095 + 0.010 * k), -0.060, 1.610),
-                    sk(spec, side * (0.092 + 0.014 * k), -0.064, 1.520),
-                    sk(spec, side * (0.086 + 0.014 * k), -0.050, 1.380),
-                ], 0.0088, hair if k else hi, res=4)
+        # soft side-swept bangs hugging the forehead (smooth shells, no tube noodles)
+        objs.append(add_sphere("pony_bang_L", sk(spec, 0.042, -0.080, 1.692),
+                               (0.052 * S, 0.026 * S, 0.038 * S), hair, 28, 16))
+        objs.append(add_sphere("pony_bang_R", sk(spec, -0.030, -0.082, 1.698),
+                               (0.038 * S, 0.024 * S, 0.032 * S), hair, 24, 14))
         # ponytail: layered strands flowing from the tie
         for k in range(28):
             ang = k / 28.0 * math.pi * 2

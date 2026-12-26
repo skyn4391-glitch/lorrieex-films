@@ -106,6 +106,19 @@ jobs:
           "$FFMPEG_BIN" -y -v error -framerate 30 -i /tmp/motion/frame_%05d.png -i output/v2/narration.wav -t 4 -c:v libx264 -pix_fmt yuv420p -c:a aac -movflags +faststart output/blender-v2-proofs/motion.mp4
           "$FFMPEG_BIN" -y -v error -i output/blender-v2-proofs/motion.mp4 -vf 'fps=3,tile=6x2' -frames:v 1 output/blender-v2-proofs/motion.jpg
 
+      - name: Caption burn-in check
+        run: |
+          if "$FFMPEG_BIN" -hide_banner -filters 2>/dev/null | grep -qE " (ass|subtitles) "; then
+            "$FFMPEG_BIN" -y -v error -i output/blender-v2-proofs/motion.mp4 \
+              -vf "ass=output/v2/captions.ass:fontsdir=assets/fonts" \
+              -c:v libx264 -pix_fmt yuv420p -an output/blender-v2-proofs/caption-test.mp4
+            "$FFMPEG_BIN" -y -v error -ss 0.9 -i output/blender-v2-proofs/caption-test.mp4 \
+              -frames:v 1 -q:v 2 output/blender-v2-proofs/caption-test.jpg
+          else
+            "$FFMPEG_BIN" -hide_banner -filters > output/blender-v2-proofs/ffmpeg-filters.txt 2>&1 || true
+            echo "NO_ASS_FILTER" > output/blender-v2-proofs/caption-test.txt
+          fi
+
       - name: Commit v2 build artifacts
         run: |
           git config user.name "github-actions[bot]"
