@@ -490,12 +490,8 @@ def _build_hair_and_face(spec, mats):
                                (0.040 * S, 0.040 * S, 0.046 * S), hair, 24, 14))
         objs.append(add_torus("hair_tie", tie, 0.034 * S, 0.010 * S, mats["top_accent"],
                               rot=(math.radians(70), 0, 0)))
-        # soft side-swept curtain fringe lying flat along the hairline
+        # sleek pulled-back crown with long face-framing locks (no heavy fringe)
         for side in (1, -1):
-            bang = add_sphere(f"pony_bang_{side}", sk(spec, side * 0.040, -0.064, 1.686),
-                              (0.042 * S, 0.014 * S, 0.021 * S), hair, 24, 14)
-            bang.rotation_euler = (0.0, math.radians(side * 24), 0.0)
-            objs.append(bang)
             for k in range(2):
                 off = 0.010 * k
                 strand(f"pony_face_{side}_{k}", [
