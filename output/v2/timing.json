@@ -3,7 +3,7 @@
   "bpm": 108.0,
   "beat": 0.5555555555555556,
   "step": 0.2777777777777778,
-  "total": 49.5167,
+  "total": 40.35,
   "voice": "en-US-AvaNeural",
   "lines": [
     {
@@ -92,586 +92,586 @@
       "index": 1,
       "text": "It looks effortless, but every clean move is built from tiny pieces.",
       "start": 3.6111,
-      "end": 8.6111,
+      "end": 7.7778,
       "speechStart": 3.8311,
-      "speechEnd": 7.9591,
+      "speechEnd": 7.6231,
       "words": [
         {
           "w": "It",
           "s": 3.851,
-          "e": 4.018
+          "e": 4.004
         },
         {
           "w": "looks",
-          "s": 4.028,
-          "e": 4.373
+          "s": 4.014,
+          "e": 4.329
         },
         {
           "w": "effortless,",
-          "s": 4.383,
-          "e": 5.082
+          "s": 4.339,
+          "e": 4.98
         },
         {
           "w": "but",
-          "s": 5.092,
-          "e": 5.319
+          "s": 4.99,
+          "e": 5.197
         },
         {
           "w": "every",
-          "s": 5.329,
-          "e": 5.673
+          "s": 5.207,
+          "e": 5.522
         },
         {
           "w": "clean",
-          "s": 5.683,
-          "e": 6.028
+          "s": 5.532,
+          "e": 5.848
         },
         {
           "w": "move",
-          "s": 6.038,
-          "e": 6.323
+          "s": 5.858,
+          "e": 6.119
         },
         {
           "w": "is",
-          "s": 6.333,
-          "e": 6.501
+          "s": 6.129,
+          "e": 6.282
         },
         {
           "w": "built",
-          "s": 6.511,
-          "e": 6.855
+          "s": 6.292,
+          "e": 6.607
         },
         {
           "w": "from",
-          "s": 6.865,
-          "e": 7.151
+          "s": 6.617,
+          "e": 6.878
         },
         {
           "w": "tiny",
-          "s": 7.161,
-          "e": 7.446
+          "s": 6.888,
+          "e": 7.149
         },
         {
           "w": "pieces.",
-          "s": 7.456,
-          "e": 7.919
+          "s": 7.159,
+          "e": 7.583
         }
       ],
       "engine": "edge-tts",
-      "steps": 18
+      "steps": 15
     },
     {
       "index": 2,
       "text": "First, they shift their weight before the next step. That keeps the movement grounded instead of wobbly.",
-      "start": 8.6111,
-      "end": 16.1111,
-      "speechStart": 8.8311,
-      "speechEnd": 14.2791,
+      "start": 7.7778,
+      "end": 13.6111,
+      "speechStart": 7.9978,
+      "speechEnd": 13.3498,
       "words": [
         {
           "w": "First,",
-          "s": 8.851,
-          "e": 9.201
+          "s": 8.018,
+          "e": 8.361
         },
         {
           "w": "they",
-          "s": 9.211,
-          "e": 9.458
+          "s": 8.371,
+          "e": 8.614
         },
         {
           "w": "shift",
-          "s": 9.468,
-          "e": 9.766
+          "s": 8.624,
+          "e": 8.917
         },
         {
           "w": "their",
-          "s": 9.776,
-          "e": 10.075
+          "s": 8.927,
+          "e": 9.22
         },
         {
           "w": "weight",
-          "s": 10.085,
-          "e": 10.435
+          "s": 9.23,
+          "e": 9.573
         },
         {
           "w": "before",
-          "s": 10.445,
-          "e": 10.795
+          "s": 9.583,
+          "e": 9.927
         },
         {
           "w": "the",
-          "s": 10.805,
-          "e": 11.0
+          "s": 9.937,
+          "e": 10.129
         },
         {
           "w": "next",
-          "s": 11.01,
-          "e": 11.257
+          "s": 10.139,
+          "e": 10.381
         },
         {
           "w": "step.",
-          "s": 11.267,
-          "e": 11.566
+          "s": 10.391,
+          "e": 10.684
         },
         {
           "w": "That",
-          "s": 11.576,
-          "e": 11.823
+          "s": 10.694,
+          "e": 10.937
         },
         {
           "w": "keeps",
-          "s": 11.833,
-          "e": 12.131
+          "s": 10.947,
+          "e": 11.239
         },
         {
           "w": "the",
-          "s": 12.141,
-          "e": 12.337
+          "s": 11.249,
+          "e": 11.441
         },
         {
           "w": "movement",
-          "s": 12.347,
-          "e": 12.8
+          "s": 11.451,
+          "e": 11.896
         },
         {
           "w": "grounded",
-          "s": 12.81,
-          "e": 13.262
+          "s": 11.906,
+          "e": 12.35
         },
         {
           "w": "instead",
-          "s": 13.272,
-          "e": 13.674
+          "s": 12.36,
+          "e": 12.754
         },
         {
           "w": "of",
-          "s": 13.684,
-          "e": 13.828
+          "s": 12.764,
+          "e": 12.906
         },
         {
           "w": "wobbly.",
-          "s": 13.838,
-          "e": 14.239
+          "s": 12.916,
+          "e": 13.31
         }
       ],
       "engine": "edge-tts",
-      "steps": 27
+      "steps": 21
     },
     {
       "index": 3,
       "text": "Then they control each section of the body: shoulders, chest, arms, so every shape lands exactly where it should.",
-      "start": 16.1111,
-      "end": 23.3333,
-      "speechStart": 16.3311,
-      "speechEnd": 23.1231,
+      "start": 13.6111,
+      "end": 19.7222,
+      "speechStart": 13.8311,
+      "speechEnd": 19.5911,
       "words": [
         {
           "w": "Then",
-          "s": 16.351,
-          "e": 16.637
+          "s": 13.851,
+          "e": 14.092
         },
         {
           "w": "they",
-          "s": 16.647,
-          "e": 16.933
+          "s": 14.102,
+          "e": 14.342
         },
         {
           "w": "control",
-          "s": 16.943,
-          "e": 17.406
+          "s": 14.352,
+          "e": 14.743
         },
         {
           "w": "each",
-          "s": 17.416,
-          "e": 17.701
+          "s": 14.753,
+          "e": 14.993
         },
         {
           "w": "section",
-          "s": 17.711,
-          "e": 18.174
+          "s": 15.003,
+          "e": 15.394
         },
         {
           "w": "of",
-          "s": 18.184,
-          "e": 18.352
+          "s": 15.404,
+          "e": 15.544
         },
         {
           "w": "the",
-          "s": 18.362,
-          "e": 18.588
+          "s": 15.554,
+          "e": 15.744
         },
         {
           "w": "body:",
-          "s": 18.598,
-          "e": 18.943
+          "s": 15.754,
+          "e": 16.045
         },
         {
           "w": "shoulders,",
-          "s": 18.953,
-          "e": 19.594
+          "s": 16.055,
+          "e": 16.596
         },
         {
           "w": "chest,",
-          "s": 19.604,
-          "e": 20.008
+          "s": 16.606,
+          "e": 16.947
         },
         {
           "w": "arms,",
-          "s": 20.018,
-          "e": 20.363
+          "s": 16.957,
+          "e": 17.247
         },
         {
           "w": "so",
-          "s": 20.373,
-          "e": 20.54
+          "s": 17.257,
+          "e": 17.397
         },
         {
           "w": "every",
-          "s": 20.55,
-          "e": 20.895
+          "s": 17.407,
+          "e": 17.698
         },
         {
           "w": "shape",
-          "s": 20.905,
-          "e": 21.25
+          "s": 17.708,
+          "e": 17.998
         },
         {
           "w": "lands",
-          "s": 21.26,
-          "e": 21.605
+          "s": 18.008,
+          "e": 18.299
         },
         {
           "w": "exactly",
-          "s": 21.615,
-          "e": 22.078
+          "s": 18.309,
+          "e": 18.7
         },
         {
           "w": "where",
-          "s": 22.088,
-          "e": 22.433
+          "s": 18.71,
+          "e": 19.0
         },
         {
           "w": "it",
-          "s": 22.443,
-          "e": 22.61
+          "s": 19.01,
+          "e": 19.15
         },
         {
           "w": "should.",
-          "s": 22.62,
-          "e": 23.083
+          "s": 19.16,
+          "e": 19.551
         }
       ],
       "engine": "edge-tts",
-      "steps": 26
+      "steps": 22
     },
     {
       "index": 4,
       "text": "They repeat the same counts until the transitions become consistent, not accidental.",
-      "start": 23.3333,
-      "end": 30.5556,
-      "speechStart": 23.5533,
-      "speechEnd": 28.5693,
+      "start": 19.7222,
+      "end": 25.2778,
+      "speechStart": 19.9422,
+      "speechEnd": 24.8622,
       "words": [
         {
           "w": "They",
-          "s": 23.573,
-          "e": 23.855
+          "s": 19.962,
+          "e": 20.239
         },
         {
           "w": "repeat",
-          "s": 23.865,
-          "e": 24.264
+          "s": 20.249,
+          "e": 20.64
         },
         {
           "w": "the",
-          "s": 24.274,
-          "e": 24.498
+          "s": 20.65,
+          "e": 20.869
         },
         {
           "w": "same",
-          "s": 24.508,
-          "e": 24.79
+          "s": 20.879,
+          "e": 21.155
         },
         {
           "w": "counts",
-          "s": 24.8,
-          "e": 25.199
+          "s": 21.165,
+          "e": 21.556
         },
         {
           "w": "until",
-          "s": 25.209,
-          "e": 25.55
+          "s": 21.566,
+          "e": 21.9
         },
         {
           "w": "the",
-          "s": 25.56,
-          "e": 25.783
+          "s": 21.91,
+          "e": 22.129
         },
         {
           "w": "transitions",
-          "s": 25.793,
-          "e": 26.485
+          "s": 22.139,
+          "e": 22.817
         },
         {
           "w": "become",
-          "s": 26.495,
-          "e": 26.893
+          "s": 22.827,
+          "e": 23.218
         },
         {
           "w": "consistent,",
-          "s": 26.903,
-          "e": 27.595
+          "s": 23.228,
+          "e": 23.906
         },
         {
           "w": "not",
-          "s": 27.605,
-          "e": 27.828
+          "s": 23.916,
+          "e": 24.135
         },
         {
           "w": "accidental.",
-          "s": 27.838,
-          "e": 28.529
+          "s": 24.145,
+          "e": 24.822
         }
       ],
       "engine": "edge-tts",
-      "steps": 26
+      "steps": 20
     },
     {
       "index": 5,
       "text": "And the group practices spacing and timing, so every dancer reaches the same picture at the same moment.",
-      "start": 30.5556,
-      "end": 38.6111,
-      "speechStart": 30.7756,
-      "speechEnd": 36.6076,
+      "start": 25.2778,
+      "end": 31.3889,
+      "speechStart": 25.4978,
+      "speechEnd": 31.2338,
       "words": [
         {
           "w": "And",
-          "s": 30.796,
-          "e": 31.006
+          "s": 25.518,
+          "e": 25.724
         },
         {
           "w": "the",
-          "s": 31.016,
-          "e": 31.226
+          "s": 25.734,
+          "e": 25.941
         },
         {
           "w": "group",
-          "s": 31.236,
-          "e": 31.556
+          "s": 25.951,
+          "e": 26.266
         },
         {
           "w": "practices",
-          "s": 31.566,
-          "e": 32.107
+          "s": 26.276,
+          "e": 26.807
         },
         {
           "w": "spacing",
-          "s": 32.117,
-          "e": 32.548
+          "s": 26.817,
+          "e": 27.241
         },
         {
           "w": "and",
-          "s": 32.558,
-          "e": 32.768
+          "s": 27.251,
+          "e": 27.457
         },
         {
           "w": "timing,",
-          "s": 32.778,
-          "e": 33.208
+          "s": 27.467,
+          "e": 27.89
         },
         {
           "w": "so",
-          "s": 33.218,
-          "e": 33.374
+          "s": 27.9,
+          "e": 28.053
         },
         {
           "w": "every",
-          "s": 33.384,
-          "e": 33.704
+          "s": 28.063,
+          "e": 28.378
         },
         {
           "w": "dancer",
-          "s": 33.714,
-          "e": 34.09
+          "s": 28.388,
+          "e": 28.757
         },
         {
           "w": "reaches",
-          "s": 34.1,
-          "e": 34.53
+          "s": 28.767,
+          "e": 29.19
         },
         {
           "w": "the",
-          "s": 34.54,
-          "e": 34.75
+          "s": 29.2,
+          "e": 29.407
         },
         {
           "w": "same",
-          "s": 34.76,
-          "e": 35.026
+          "s": 29.417,
+          "e": 29.678
         },
         {
           "w": "picture",
-          "s": 35.036,
-          "e": 35.466
+          "s": 29.688,
+          "e": 30.111
         },
         {
           "w": "at",
-          "s": 35.476,
-          "e": 35.631
+          "s": 30.121,
+          "e": 30.273
         },
         {
           "w": "the",
-          "s": 35.641,
-          "e": 35.852
+          "s": 30.283,
+          "e": 30.49
         },
         {
           "w": "same",
-          "s": 35.862,
-          "e": 36.127
+          "s": 30.5,
+          "e": 30.761
         },
         {
           "w": "moment.",
-          "s": 36.137,
-          "e": 36.568
+          "s": 30.771,
+          "e": 31.194
         }
       ],
       "engine": "edge-tts",
-      "steps": 29
+      "steps": 22
     },
     {
       "index": 6,
       "text": "So the secret isn't magic. It's balance, control, repetition, and a team moving on the same count.",
-      "start": 38.6111,
-      "end": 46.6667,
-      "speechStart": 38.8311,
-      "speechEnd": 45.4551,
+      "start": 31.3889,
+      "end": 37.5,
+      "speechStart": 31.6089,
+      "speechEnd": 37.3689,
       "words": [
         {
           "w": "So",
-          "s": 38.851,
-          "e": 39.04
+          "s": 31.629,
+          "e": 31.792
         },
         {
           "w": "the",
-          "s": 39.05,
-          "e": 39.306
+          "s": 31.802,
+          "e": 32.023
         },
         {
           "w": "secret",
-          "s": 39.316,
-          "e": 39.771
+          "s": 32.033,
+          "e": 32.426
         },
         {
           "w": "isn't",
-          "s": 39.781,
-          "e": 40.169
+          "s": 32.436,
+          "e": 32.772
         },
         {
           "w": "magic.",
-          "s": 40.179,
-          "e": 40.634
+          "s": 32.782,
+          "e": 33.176
         },
         {
           "w": "It's",
-          "s": 40.644,
-          "e": 40.966
+          "s": 33.186,
+          "e": 33.465
         },
         {
           "w": "balance,",
-          "s": 40.976,
-          "e": 41.564
+          "s": 33.475,
+          "e": 33.984
         },
         {
           "w": "control,",
-          "s": 41.574,
-          "e": 42.161
+          "s": 33.994,
+          "e": 34.503
         },
         {
           "w": "repetition,",
-          "s": 42.171,
-          "e": 42.958
+          "s": 34.513,
+          "e": 35.195
         },
         {
           "w": "and",
-          "s": 42.968,
-          "e": 43.224
+          "s": 35.205,
+          "e": 35.426
         },
         {
           "w": "a",
-          "s": 43.234,
-          "e": 43.357
+          "s": 35.436,
+          "e": 35.541
         },
         {
           "w": "team",
-          "s": 43.367,
-          "e": 43.689
+          "s": 35.551,
+          "e": 35.829
         },
         {
           "w": "moving",
-          "s": 43.699,
-          "e": 44.153
+          "s": 35.839,
+          "e": 36.233
         },
         {
           "w": "on",
-          "s": 44.163,
-          "e": 44.353
+          "s": 36.243,
+          "e": 36.406
         },
         {
           "w": "the",
-          "s": 44.363,
-          "e": 44.618
+          "s": 36.416,
+          "e": 36.637
         },
         {
           "w": "same",
-          "s": 44.628,
-          "e": 44.95
+          "s": 36.647,
+          "e": 36.925
         },
         {
           "w": "count.",
-          "s": 44.96,
-          "e": 45.415
+          "s": 36.935,
+          "e": 37.329
         }
       ],
       "engine": "edge-tts",
-      "steps": 29
+      "steps": 22
     },
     {
       "index": 7,
       "text": "That's how effort turns into effortless.",
-      "start": 46.6667,
-      "end": 49.1667,
-      "speechStart": 46.8867,
-      "speechEnd": 48.8547,
+      "start": 37.5,
+      "end": 40.0,
+      "speechStart": 37.72,
+      "speechEnd": 39.688,
       "words": [
         {
           "w": "That's",
-          "s": 46.907,
-          "e": 47.224
+          "s": 37.74,
+          "e": 38.057
         },
         {
           "w": "how",
-          "s": 47.234,
-          "e": 47.411
+          "s": 38.067,
+          "e": 38.245
         },
         {
           "w": "effort",
-          "s": 47.421,
-          "e": 47.739
+          "s": 38.255,
+          "e": 38.572
         },
         {
           "w": "turns",
-          "s": 47.749,
-          "e": 48.019
+          "s": 38.582,
+          "e": 38.853
         },
         {
           "w": "into",
-          "s": 48.029,
-          "e": 48.253
+          "s": 38.863,
+          "e": 39.087
         },
         {
           "w": "effortless.",
-          "s": 48.263,
-          "e": 48.815
+          "s": 39.097,
+          "e": 39.648
         }
       ],
       "engine": "edge-tts",
@@ -682,192 +682,192 @@
     {
       "start": 0.19999999999999998,
       "end": 0.964,
-      "text": "HOW CAN A K-POP"
+      "text": "How can a K-pop"
     },
     {
       "start": 0.944,
       "end": 1.753,
-      "text": "COVER TEAM HIT A"
+      "text": "cover team hit a"
     },
     {
       "start": 1.7329999999999999,
       "end": 2.729,
-      "text": "MOVE LIKE THEY\\NSHARE"
+      "text": "move like they\\Nshare"
     },
     {
       "start": 2.709,
       "end": 3.354,
-      "text": "ONE BODY?"
+      "text": "one body?"
     },
     {
       "start": 3.811,
-      "end": 5.072,
-      "text": "IT LOOKS\\NEFFORTLESS,"
+      "end": 4.970000000000001,
+      "text": "It looks\\Neffortless,"
     },
     {
-      "start": 5.052,
-      "end": 6.313000000000001,
-      "text": "BUT EVERY CLEAN\\NMOVE"
+      "start": 4.95,
+      "end": 6.109,
+      "text": "but every clean\\Nmove"
     },
     {
-      "start": 6.293,
-      "end": 7.436000000000001,
-      "text": "IS BUILT FROM TINY"
+      "start": 6.0889999999999995,
+      "end": 7.139,
+      "text": "is built from tiny"
     },
     {
-      "start": 7.416,
-      "end": 8.068999999999999,
-      "text": "PIECES."
+      "start": 7.119,
+      "end": 7.733,
+      "text": "pieces."
     },
     {
-      "start": 8.811000000000002,
-      "end": 9.756,
-      "text": "FIRST, THEY SHIFT"
+      "start": 7.978000000000001,
+      "end": 8.907,
+      "text": "First, they shift"
     },
     {
-      "start": 9.736,
-      "end": 10.785,
-      "text": "THEIR WEIGHT\\NBEFORE"
+      "start": 8.887,
+      "end": 9.917,
+      "text": "their weight\\Nbefore"
     },
     {
-      "start": 10.765,
-      "end": 11.813,
-      "text": "THE NEXT STEP.\\NTHAT"
+      "start": 9.897,
+      "end": 10.927,
+      "text": "the next step.\\NThat"
     },
     {
-      "start": 11.793000000000001,
-      "end": 12.790000000000001,
-      "text": "KEEPS THE MOVEMENT"
+      "start": 10.907,
+      "end": 11.886000000000001,
+      "text": "keeps the movement"
     },
     {
-      "start": 12.770000000000001,
-      "end": 13.818,
-      "text": "GROUNDED INSTEAD\\NOF"
+      "start": 11.866000000000001,
+      "end": 12.896,
+      "text": "grounded instead\\Nof"
     },
     {
-      "start": 13.798,
-      "end": 14.389000000000001,
-      "text": "WOBBLY."
+      "start": 12.876000000000001,
+      "end": 13.46,
+      "text": "wobbly."
     },
     {
-      "start": 16.311,
-      "end": 17.691,
-      "text": "THEN THEY CONTROL EACH"
+      "start": 13.811000000000002,
+      "end": 14.983,
+      "text": "Then they control each"
     },
     {
-      "start": 17.671,
-      "end": 18.933,
-      "text": "SECTION OF THE\\NBODY:"
+      "start": 14.963000000000001,
+      "end": 16.035,
+      "text": "section of the\\Nbody:"
     },
     {
-      "start": 18.913,
-      "end": 19.998,
-      "text": "SHOULDERS, CHEST,"
+      "start": 16.015,
+      "end": 16.937,
+      "text": "shoulders, chest,"
     },
     {
-      "start": 19.978,
-      "end": 21.240000000000002,
-      "text": "ARMS, SO EVERY\\NSHAPE"
+      "start": 16.917,
+      "end": 17.988,
+      "text": "arms, so every\\Nshape"
     },
     {
-      "start": 21.220000000000002,
-      "end": 22.6,
-      "text": "LANDS EXACTLY WHERE IT"
+      "start": 17.968,
+      "end": 19.14,
+      "text": "lands exactly where it"
     },
     {
-      "start": 22.580000000000002,
-      "end": 23.233,
-      "text": "SHOULD."
+      "start": 19.12,
+      "end": 19.701,
+      "text": "should."
     },
     {
-      "start": 23.533,
-      "end": 24.78,
-      "text": "THEY REPEAT THE\\NSAME"
+      "start": 19.922,
+      "end": 21.145,
+      "text": "They repeat the\\Nsame"
     },
     {
-      "start": 24.76,
-      "end": 25.773,
-      "text": "COUNTS UNTIL THE"
+      "start": 21.125,
+      "end": 22.119,
+      "text": "counts until the"
     },
     {
-      "start": 25.753,
-      "end": 26.883,
-      "text": "TRANSITIONS BECOME"
+      "start": 22.099,
+      "end": 23.208000000000002,
+      "text": "transitions become"
     },
     {
-      "start": 26.863,
-      "end": 27.818,
-      "text": "CONSISTENT, NOT"
+      "start": 23.188000000000002,
+      "end": 24.125,
+      "text": "consistent, not"
     },
     {
-      "start": 27.798000000000002,
-      "end": 28.679000000000002,
-      "text": "ACCIDENTAL."
+      "start": 24.105,
+      "end": 24.972,
+      "text": "accidental."
     },
     {
-      "start": 30.756,
-      "end": 31.546,
-      "text": "AND THE GROUP"
+      "start": 25.478,
+      "end": 26.256,
+      "text": "And the group"
     },
     {
-      "start": 31.526,
-      "end": 32.757999999999996,
-      "text": "PRACTICES SPACING AND"
+      "start": 26.236,
+      "end": 27.447,
+      "text": "practices spacing and"
     },
     {
-      "start": 32.738,
-      "end": 33.693999999999996,
-      "text": "TIMING, SO EVERY"
+      "start": 27.427,
+      "end": 28.368000000000002,
+      "text": "timing, so every"
     },
     {
-      "start": 33.674,
-      "end": 34.739999999999995,
-      "text": "DANCER REACHES THE"
+      "start": 28.348000000000003,
+      "end": 29.397000000000002,
+      "text": "dancer reaches the"
     },
     {
-      "start": 34.72,
-      "end": 35.842,
-      "text": "SAME PICTURE AT\\NTHE"
+      "start": 29.377000000000002,
+      "end": 30.48,
+      "text": "same picture at\\Nthe"
     },
     {
-      "start": 35.822,
-      "end": 36.717999999999996,
-      "text": "SAME MOMENT."
+      "start": 30.46,
+      "end": 31.344,
+      "text": "same moment."
     },
     {
-      "start": 38.811,
-      "end": 40.159,
-      "text": "SO THE SECRET\\NISN'T"
+      "start": 31.589000000000002,
+      "end": 32.76199999999999,
+      "text": "So the secret\\Nisn't"
     },
     {
-      "start": 40.139,
-      "end": 41.553999999999995,
-      "text": "MAGIC. IT'S\\NBALANCE,"
+      "start": 32.742,
+      "end": 33.974,
+      "text": "magic. It's\\Nbalance,"
     },
     {
-      "start": 41.534,
-      "end": 42.948,
-      "text": "CONTROL,\\NREPETITION,"
+      "start": 33.954,
+      "end": 35.184999999999995,
+      "text": "control,\\Nrepetition,"
     },
     {
-      "start": 42.928000000000004,
-      "end": 44.142999999999994,
-      "text": "AND A TEAM MOVING"
+      "start": 35.165,
+      "end": 36.223,
+      "text": "and a team moving"
     },
     {
-      "start": 44.123,
-      "end": 45.565,
-      "text": "ON THE SAME COUNT."
+      "start": 36.203,
+      "end": 37.479,
+      "text": "on the same count."
     },
     {
-      "start": 46.867,
-      "end": 47.729,
-      "text": "THAT'S HOW EFFORT"
+      "start": 37.7,
+      "end": 38.562,
+      "text": "That's how effort"
     },
     {
-      "start": 47.709,
-      "end": 48.964999999999996,
-      "text": "TURNS INTO\\NEFFORTLESS."
+      "start": 38.542,
+      "end": 39.798,
+      "text": "turns into\\Neffortless."
     }
   ]
 }
