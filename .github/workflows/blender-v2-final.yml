@@ -3,7 +3,7 @@ name: Blender v2 final film
 # Full bible-v2 cloud render: audio -> Blender project/bake -> parallel EEVEE
 # frame chunks -> FFmpeg encode with captions + release + commit.
 # Trigger with [v2final] in the commit message, or run manually.
-# Chunks are 64 frames (19 parallel jobs) to keep the software EEVEE wall time low.
+# Chunks are 76 frames (16 parallel jobs = runner limit) to keep EEVEE time low.
 
 on:
   push:
@@ -94,7 +94,7 @@ jobs:
           t = json.load(open('output/v2/timing.json'))
           fps = t.get('fps', 30)
           total = max(1, round(t['total'] * fps))
-          chunk_size = 64
+          chunk_size = 76
           chunks = []
           for s in range(0, total, chunk_size):
               e = min(total, s + chunk_size)
