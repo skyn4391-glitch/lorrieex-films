@@ -476,16 +476,10 @@ def _build_hair_and_face(spec, mats):
         objs.append(add_tube_curve(name, [pts], r * S, m or hair, resolution=res))
 
     if style == "ponytail":
-        # sleek pulled-back hair with a high ponytail and a glossy side-swept
-        # fringe + face-framing locks (soft, feminine Asian glam)
+        # sleek pulled-back hair with high ponytail
         tie = Vector(sk(spec, 0, 0.100, 1.680))
         objs.append(add_torus("hair_tie", tie, 0.034 * S, 0.011 * S, mats["top_accent"],
                               rot=(math.radians(70), 0, 0)))
-        # soft side-swept bangs sitting high on the forehead above the brows
-        objs.append(add_sphere("pony_bang_L", sk(spec, 0.040, -0.072, 1.706),
-                               (0.050 * S, 0.022 * S, 0.030 * S), hair, 28, 16))
-        objs.append(add_sphere("pony_bang_R", sk(spec, -0.032, -0.073, 1.711),
-                               (0.036 * S, 0.020 * S, 0.026 * S), hair, 24, 14))
         # ponytail: layered strands flowing from the tie
         for k in range(28):
             ang = k / 28.0 * math.pi * 2
@@ -664,12 +658,17 @@ def transfer_weights_nearest(src, dst, arm):
         if n not in dst.vertex_groups:
             dst.vertex_groups.new(name=n)
     for v in dst.data.vertices:
-        _co, idx, _dist = kd.find(v.co)
-        ws = weights[idx]
-        if not ws:
-            continue
-        tot = sum(w for _n, w in ws) or 1.0
-        for n, w in ws:
+        hits = kd.find_n(v.co, 4)
+        acc = {}
+        for _co, idx, dist in hits:
+            ws = weights[idx]
+            if not ws:
+                continue
+            wd = 1.0 / (dist * dist + 0.0004)
+            for n, w in ws:
+                acc[n] = acc.get(n, 0.0) + w * wd
+        tot = sum(acc.values()) or 1.0
+        for n, w in acc.items():
             dst.vertex_groups[n].add([v.index], w / tot, 'REPLACE')
     mod = dst.modifiers.new("Armature", "ARMATURE")
     mod.object = arm
@@ -817,6 +816,17 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
     else:
         prune_hidden_body(body, spec)
 
+    # armature first: bind the clean one-piece body, then let every garment
+    # inherit the exact body weights (no bone-heat failure on multi-shell meshes)
+    arm = create_humanoid_armature(f"RIG_{spec['id']}", h=S,
+                                   shoulder_w=spec["shoulder"], hip_w=spec["hip"])
+    move_to_coll(arm, collection)
+    ok = parent_mesh_auto(body, arm)
+    unweighted = any(sum(g.weight for g in v.groups) < 1e-3 for v in body.data.vertices)
+    if (not ok) or unweighted:
+        print("BODY_WEIGHT_FALLBACK", spec["id"], "ok", ok, "unweighted", unweighted)
+        fallback_skin(body, arm)
+
     top_parts, top_trim_parts, bot_parts, bot_stockings, shoes, trims = _outfit_parts(spec, mats)
     if spec["top"] == "lingerie_corset":
         # Separate red satin cups and black corset/straps unions: each stays
@@ -898,7 +908,12 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
         bot_mats = [mats["bottom_main"], mats["bottom_trim"], mats["bottom_accent"]]
         assign_materials(bot, bot_mats, bot_chooser)
 
-    # main deformable mesh: body + garments (auto weights)
+    # garments inherit smooth weights from the body surface
+    transfer_weights_nearest(body, top, arm)
+    transfer_weights_nearest(body, bot, arm)
+
+    # main deformable mesh: body + garments (body stays active so its clean
+    # auto-weight armature modifier and groups win)
     select_only([body, top, bot])
     bpy.context.view_layer.objects.active = body
     bpy.ops.object.join()
@@ -906,21 +921,6 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
     char_mesh.name = f"CHR_{spec['id']}_Body"
     bpy.context.scene.cursor.location = (0, 0, 0)
     bpy.ops.object.origin_set(type='ORIGIN_CURSOR')
-
-    # armature
-    arm = create_humanoid_armature(f"RIG_{spec['id']}", h=spec["height"] / 1.68,
-                                   shoulder_w=spec["shoulder"], hip_w=spec["hip"])
-    move_to_coll(arm, collection)
-    if spec['id'] == 'lorrie':
-        # Lorrie's multi-shell satin/stocking mesh defeats bone-heat on some
-        # Blender builds (unweighted head), so use the deterministic nearest
-        # two-bone skinning for her - the head then follows the head bone
-        # exactly like the rigid head details.
-        fallback_skin(char_mesh, arm)
-    else:
-        ok = parent_mesh_auto(char_mesh, arm)
-        if (not ok) or any(sum(g.weight for g in v.groups) < 1e-3 for v in char_mesh.data.vertices):
-            fallback_skin(char_mesh, arm)
     char_mesh.modifiers[0].use_deform_preserve_volume = True
     move_to_coll(char_mesh, collection)
     jiggle_keys = _add_jiggle_shape_keys(char_mesh, spec)
