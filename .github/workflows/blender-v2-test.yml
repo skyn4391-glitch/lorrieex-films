@@ -45,7 +45,7 @@ jobs:
             "https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz" \
             "https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz"; do
             echo "trying $url"
-            if curl -fSL -A "Mozilla/5.0" --retry 3 --retry-delay 2 -o /tmp/blender.tar.xz "$url"; then break; fi
+            if curl -fSL -A "Mozilla/5.0" --connect-timeout 20 --max-time 300 --speed-limit 30000 --speed-time 20 --retry 2 --retry-delay 2 -o /tmp/blender.tar.xz "$url"; then break; fi
           done
           test -s /tmp/blender.tar.xz
           mkdir -p /opt/blender
