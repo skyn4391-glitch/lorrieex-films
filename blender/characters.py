@@ -685,6 +685,37 @@ def transfer_weights_nearest(src, dst, arm, exclude=()):
     dst.parent = arm
 
 
+def fix_unweighted(mesh_obj, arm):
+    """Repair only the stray unweighted vertices after bone-heat weighting."""
+    from mathutils.kdtree import KDTree
+    src = mesh_obj.data
+    data = []
+    kd = KDTree(len(src.vertices))
+    unweighted = []
+    for v in src.vertices:
+        ws = [(mesh_obj.vertex_groups[g.group].name, g.weight) for g in v.groups if g.weight > 0.001]
+        tot = sum(w for _n, w in ws)
+        if tot > 1e-3:
+            data.append(ws)
+            kd.insert(v.co, len(data) - 1)
+        else:
+            unweighted.append(v)
+    if not unweighted:
+        return 0
+    if not data:
+        fallback_skin(mesh_obj, arm)
+        return len(unweighted)
+    kd.balance()
+    for v in unweighted:
+        _co, idx, _d = kd.find(v.co)
+        ws = data[idx]
+        tot = sum(w for _n, w in ws) or 1.0
+        for n, w in ws:
+            mesh_obj.vertex_groups[n].add([v.index], w / tot, 'REPLACE')
+    print("FIXED_UNWEIGHTED", mesh_obj.name, len(unweighted))
+    return len(unweighted)
+
+
 def _add_jiggle_shape_keys(mesh_obj, spec):
     """Soft-tissue jiggle shape keys driven by the animation's spring system."""
     S = spec["height"] / 1.68
@@ -836,10 +867,11 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
                                        shoulder_w=spec["shoulder"], hip_w=spec["hip"])
         move_to_coll(arm, collection)
         ok = parent_mesh_auto(body, arm)
-        unweighted = any(sum(g.weight for g in v.groups) < 1e-3 for v in body.data.vertices)
-        if (not ok) or unweighted:
-            print("BODY_WEIGHT_FALLBACK", spec["id"], "ok", ok, "unweighted", unweighted)
+        if not ok:
+            print("BODY_WEIGHT_FALLBACK", spec["id"], "ok", ok)
             fallback_skin(body, arm)
+        else:
+            fix_unweighted(body, arm)
 
     top_parts, top_trim_parts, bot_parts, bot_stockings, shoes, trims = _outfit_parts(spec, mats)
     if spec["top"] == "lingerie_corset":
@@ -942,10 +974,11 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
                                        shoulder_w=spec["shoulder"], hip_w=spec["hip"])
         move_to_coll(arm, collection)
         ok = parent_mesh_auto(char_mesh, arm)
-        unweighted = any(sum(g.weight for g in v.groups) < 1e-3 for v in char_mesh.data.vertices)
-        if (not ok) or unweighted:
-            print("BODY_WEIGHT_FALLBACK", spec["id"], "ok", ok, "unweighted", unweighted)
+        if not ok:
+            print("BODY_WEIGHT_FALLBACK", spec["id"], "ok", ok)
             fallback_skin(char_mesh, arm)
+        else:
+            fix_unweighted(char_mesh, arm)
     char_mesh.modifiers[0].use_deform_preserve_volume = True
     move_to_coll(char_mesh, collection)
     jiggle_keys = _add_jiggle_shape_keys(char_mesh, spec)

@@ -274,7 +274,7 @@ def formation(line_idx, key, u, style):
             # Each rehearsal pass turns her further; the last pass ends in a
             # flirty rear three-quarter turn so the stage look reads from behind.
             turn = -138.0 * smooth(max(0.0, min(1.0, (u - 0.42) / 0.48)))
-            return (0.0, -0.08, 0.0, math.radians(turn))
+            return (0.0, -0.08, 0.0, turn)
         # spectators in the back line, mostly out of the locked side view
         idx = {"mina": 0, "aeri": 1, "nova": 2}[key]
         return (-1.9, -0.55 + idx * 0.55, 0.0, math.radians(35))
@@ -282,8 +282,8 @@ def formation(line_idx, key, u, style):
         row = STUDIO_ROW[key]
         # wide, staggered start slots that glide into the exact floor marks
         # (visible in the high-angle formation shot)
-        starts = {"lorrie": (0.78, 0.24), "aeri": (0.30, 0.50),
-                  "mina": (-0.30, 0.50), "nova": (-0.78, 0.24)}
+        starts = {"lorrie": (0.68, 0.26), "aeri": (0.24, 0.52),
+                  "mina": (-0.24, 0.52), "nova": (-0.68, 0.26)}
         sx, sy = starts[key]
         k = smooth(max(0.0, min(1.0, (u - 0.04) / 0.36)))
         return (sx + (row[0] - sx) * k, sy + (row[1] - sy) * k, 0.0, math.degrees(row[2]))
