@@ -245,10 +245,9 @@ def _outfit_parts(spec, mats):
                                      sk(spec, sx * 0.088, 0.002, 1.438), 0.012 * S, 0.012 * S, mats["top_trim"], vertices=12)
             top_trim_parts += add_capsule(f"strap_back_{side}", sk(spec, sx * 0.088, 0.002, 1.438),
                                      sk(spec, sx * 0.080, 0.082, 1.305), 0.012 * S, 0.012 * S, mats["top_trim"], vertices=12)
-        # crisp corset trim bands and gold buckle
-        ring("trim_corset_top", sk(spec, 0, 0, 1.200), 0.131 * S, 0.009 * S, top_main, 0.77)
+        # crisp corset trim band and gold buckle (upper rigid hoops removed:
+        # they poked out as fins when the torso twisted)
         ring("trim_corset_bottom", sk(spec, 0, 0, 1.006), 0.144 * S, 0.010 * S, top_main, 0.77)
-        ring("trim_underbust", sk(spec, 0, 0, 1.208), 0.153 * S, 0.008 * S, mats["top_trim"], 0.76)
         trims.append(add_cube("buckle_corset", sk(spec, 0, -0.104, 1.108), (0.042 * S, 0.010 * S, 0.050 * S),
                               mats["top_accent"], bevel=0.006 * S))
 
