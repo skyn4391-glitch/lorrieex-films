@@ -61,3 +61,45 @@ if obj:
                 min(c.y for c in cs), max(c.y for c in cs),
                 min(c.z for c in cs), max(c.z for c in cs)))
         bm.free()
+
+# world bboxes of Lorrie sub-objects
+for name in ("CHR_lorrie_Body", "CHR_lorrie_HeadDetails", "CHR_lorrie_Shoes", "CHR_lorrie_Trims"):
+    o = bpy.data.objects.get(name)
+    if not o:
+        continue
+    pts = [o.matrix_world @ v.co for v in o.data.vertices]
+    print("WORLD", name, "scale", tuple(round(s, 4) for s in o.matrix_world.to_scale()),
+          "x[%.2f,%.2f] y[%.2f,%.2f] z[%.2f,%.2f]" % (
+              min(p.x for p in pts), max(p.x for p in pts),
+              min(p.y for p in pts), max(p.y for p in pts),
+              min(p.z for p in pts), max(p.z for p in pts)))
+
+# isolation renders to find stray geometry
+import os
+out = os.path.join(os.path.dirname(bpy.data.filepath), "..", "..", "output", "v2", "diag")
+os.makedirs(out, exist_ok=True)
+scene = bpy.context.scene
+scene.render.engine = 'BLENDER_EEVEE_NEXT'
+try:
+    scene.eevee.taa_render_samples = 8
+except Exception:
+    pass
+scene.render.resolution_x = 360
+scene.render.resolution_y = 640
+scene.render.resolution_percentage = 100
+scene.render.image_settings.file_format = 'PNG'
+scene.frame_set(0)
+for name in ("CHR_lorrie_Body", "CHR_lorrie_Shoes", "CHR_lorrie_Trims", "CHR_lorrie_HeadDetails"):
+    target = bpy.data.objects.get(name)
+    if not target:
+        continue
+    for o in bpy.data.objects:
+        if o.type in ('CAMERA', 'LIGHT'):
+            o.hide_render = False
+        elif o is target:
+            o.hide_render = False
+        else:
+            o.hide_render = True
+    scene.render.filepath = os.path.join(out, f"iso_{name}.png")
+    bpy.ops.render.render(write_still=True)
+    print("RENDERED", name)
