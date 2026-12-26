@@ -747,6 +747,7 @@ def prune_hidden_body(body_obj, spec):
 
 def build_character(spec, collection="01_CHARACTERS_HERO"):
     """Build one complete dancer: body, clothing, sneakers, face details, hair, rig."""
+    S = spec["height"] / 1.68
     mats = build_materials(spec)
     coll = get_coll(collection)
 
