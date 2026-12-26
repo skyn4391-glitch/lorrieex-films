@@ -1,55 +1,56 @@
 Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
-Fra:1 Mem:99.28M (Peak 106.14M) | Time:00:31.58 | Rendering 1 / 20 samples
-Fra:1 Mem:99.28M (Peak 106.14M) | Time:00:41.31 | Rendering 20 / 20 samples
+Fra:1 Mem:98.80M (Peak 105.62M) | Time:00:23.09 | Rendering 1 / 20 samples
+Fra:1 Mem:98.80M (Peak 105.62M) | Time:00:28.99 | Rendering 20 / 20 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-proofs/lorrie_front.png'
-Time: 00:41.51 (Saving: 00:00.19)
+Time: 00:29.12 (Saving: 00:00.12)
 
-Fra:1 Mem:99.30M (Peak 106.25M) | Time:00:01.10 | Rendering 1 / 20 samples
-Fra:1 Mem:99.30M (Peak 106.25M) | Time:00:10.72 | Rendering 20 / 20 samples
+Fra:1 Mem:98.82M (Peak 105.74M) | Time:00:00.65 | Rendering 1 / 20 samples
+Fra:1 Mem:98.82M (Peak 105.74M) | Time:00:06.39 | Rendering 20 / 20 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-proofs/lorrie_threequarter.png'
-Time: 00:10.82 (Saving: 00:00.10)
+Time: 00:06.46 (Saving: 00:00.07)
 
-Fra:1 Mem:99.32M (Peak 106.27M) | Time:00:01.23 | Rendering 1 / 20 samples
-Fra:1 Mem:99.32M (Peak 106.27M) | Time:00:13.20 | Rendering 20 / 20 samples
+Fra:1 Mem:98.84M (Peak 105.75M) | Time:00:00.71 | Rendering 1 / 20 samples
+Fra:1 Mem:98.84M (Peak 105.75M) | Time:00:07.61 | Rendering 20 / 20 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-proofs/lorrie_back.png'
-Time: 00:13.31 (Saving: 00:00.10)
+Time: 00:07.69 (Saving: 00:00.07)
 
-Fra:1 Mem:99.34M (Peak 106.28M) | Time:00:01.34 | Rendering 1 / 20 samples
-Fra:1 Mem:99.34M (Peak 106.28M) | Time:00:14.64 | Rendering 20 / 20 samples
+Fra:1 Mem:98.85M (Peak 105.77M) | Time:00:00.78 | Rendering 1 / 20 samples
+Fra:1 Mem:98.85M (Peak 105.77M) | Time:00:07.81 | Rendering 20 / 20 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-proofs/lorrie_face.png'
-Time: 00:14.75 (Saving: 00:00.10)
+Time: 00:07.89 (Saving: 00:00.06)
 
-Fra:1 Mem:99.35M (Peak 106.30M) | Time:00:01.19 | Rendering 1 / 20 samples
-Fra:1 Mem:99.35M (Peak 106.30M) | Time:00:12.42 | Rendering 20 / 20 samples
+Fra:1 Mem:98.87M (Peak 105.79M) | Time:00:00.70 | Rendering 1 / 20 samples
+Fra:1 Mem:98.87M (Peak 105.79M) | Time:00:07.19 | Rendering 20 / 20 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-proofs/lorrie_legs.png'
-Time: 00:12.53 (Saving: 00:00.10)
+Time: 00:07.26 (Saving: 00:00.06)
 
-Fra:1 Mem:169.00M (Peak 187.12M) | Time:00:04.30 | Rendering 1 / 20 samples
-Fra:1 Mem:169.00M (Peak 187.12M) | Time:00:21.70 | Rendering 20 / 20 samples
+Fra:1 Mem:168.51M (Peak 186.61M) | Time:00:02.79 | Rendering 1 / 20 samples
+Fra:1 Mem:168.51M (Peak 186.61M) | Time:00:13.03 | Rendering 20 / 20 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-proofs/lineup.png'
-Time: 00:21.89 (Saving: 00:00.18)
+Time: 00:13.17 (Saving: 00:00.13)
 
 Info: Total files 0 | Changed 0 | Failed 0
 BUILD_START
-STUDIO_DONE 5.6
+STUDIO_DONE 3.1
+Warning: Bone Heat Weighting: failed to find solution for one or more bones
 AUTO_WEIGHTS CHR_lorrie_Body groups 21 ok True
-LORRIE_DONE 8.6 verts 14104 keys ['jiggle_bust', 'jiggle_bust_side', 'jiggle_glute', 'jiggle_glute_side'] headverts 15708
-RENDERED lorrie_front 41.5 s 572875
-RENDERED lorrie_threequarter 10.8 s 605707
-RENDERED lorrie_back 13.3 s 597828
-RENDERED lorrie_face 14.8 s 508370
-RENDERED lorrie_legs 12.5 s 543786
+LORRIE_DONE 5.0 verts 14032 keys ['jiggle_bust', 'jiggle_bust_side', 'jiggle_glute', 'jiggle_glute_side'] headverts 15436
+RENDERED lorrie_front 29.1 s 570187
+RENDERED lorrie_threequarter 6.5 s 603478
+RENDERED lorrie_back 7.7 s 596531
+RENDERED lorrie_face 7.9 s 492458
+RENDERED lorrie_legs 7.3 s 542882
 AUTO_WEIGHTS CHR_mina_Body groups 21 ok True
-CHAR_DONE mina 104.8 verts 8861
+CHAR_DONE mina 65.4 verts 8861
 AUTO_WEIGHTS CHR_aeri_Body groups 21 ok True
-CHAR_DONE aeri 108.1 verts 8546
+CHAR_DONE aeri 67.4 verts 8546
 AUTO_WEIGHTS CHR_nova_Body groups 21 ok True
-CHAR_DONE nova 111.8 verts 8128
-CAST_DONE 111.8
-RENDERED lineup 21.9 s 1107533
+CHAR_DONE nova 69.6 verts 8128
+CAST_DONE 69.6
+RENDERED lineup 13.2 s 1107717
 Info: Saved "proof.blend"
-SAVED_BLEND 27581892
-TOTAL 133.7
+SAVED_BLEND 26877892
+TOTAL 82.8
 
 Blender quit
 PROOFS_STATUS=0
