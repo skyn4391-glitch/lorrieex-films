@@ -1,8 +1,17 @@
 # LorrieEX Films
 
-A Zack D. Films-style, frame-by-frame 3D Shorts pipeline built from the cinema-skill method and locked to one series look.
+A Zack D. Films-style 3D Shorts studio. Two render paths live in this repo:
 
-**First film:** How Mai Linhi and Other K-Pop Cover Dancers Make Dancing Look So Effortless  
+- **Blender v2 remake (current):** original cast, sets, props, choreography,
+  music and edit built entirely with Blender Python scripts in `blender/`,
+  rendered on the cloud with EEVEE Next. Deliverables and QA are in
+  [README_DELIVERY.md](README_DELIVERY.md), [qa/shot_review.md](qa/shot_review.md)
+  and [qa/asset_manifest.csv](qa/asset_manifest.csv); the reference study is in
+  [_references/zach_films/STUDY.md](_references/zach_films/STUDY.md).
+- **Original Three.js pipeline:** the first Mai Linhi film in `kit/`, rendered
+  with headless Chrome/SwiftShader (`preview.html`, `index.html`).
+
+**Film:** How Mai Linhi and Other K-pop Cover Dancers Make Dancing Look So Effortless  
 **Channel:** LorrieEX · **Recurring character:** Lorrie  
 **Repository:** https://github.com/skyn4391-glitch/lorrieex-films
 
@@ -11,6 +20,8 @@ A Zack D. Films-style, frame-by-frame 3D Shorts pipeline built from the cinema-s
 - `index.html` — film landing page. It plays the rendered MP4 when it exists and links to the live preview.
 - `preview.html` — the live Three.js engine (4 sub-frames), with captions and narration audio when available.
 - `output/lorrieex-mai-linhi-short.mp4` — the final cloud render (1080×1920, 30 fps, H.264 yuv420p, AAC).
+- `output/blender-v2-proofs/storyboard.jpg` — the Blender v2 16-shot storyboard, with `motion.mp4`, `motion.jpg` and caption burn-in proof alongside it.
+- `blender/episode/project_master.blend` — editable Blender 4.2 project (cast, sets, props, rigs, animation, cameras).
 - `output/poster.jpg`, `output/stills/` — poster and representative frames.
 - `output/test/contact-sheet.jpg` — the fast 15-frame test sheet used before the full render.
 

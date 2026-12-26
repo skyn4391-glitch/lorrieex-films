@@ -1,0 +1,20 @@
+category,asset,source,status,notes
+cast,Lorrie (Korean American adult 24),blender/characters.py,built,"animated original hero; corset, high-cut thong, stockings, heels; jiggle keys; rig RIG_lorrie"
+cast,Mina (adult 25),blender/characters.py,built,"original hero dancer; hoodie/cargo; jiggle keys"
+cast,Aeri (adult 23),blender/characters.py,built,"original hero dancer; tee/wide pants; jiggle keys"
+cast,Nova (adult 26),blender/characters.py,built,"original hero dancer; track jacket/track pants; jiggle keys"
+environment,Rehearsal studio,blender/env.py,built,"wood plank floor, mirror panels, acoustic slats, window, door, ceiling track lights, LORRIE EX 3D sign"
+environment,Performance stage,blender/env.py,built,"platform, LED wall, LORRIE EX sign, truss, moving heads, audience silhouettes, colour spots"
+prop,Wall clock / speaker / bench,blender/env.py,built,studio dressing
+prop,Dance bags / towels / water bottles,blender/env.py,built,studio dressing
+prop,Floor tape marks,blender/env.py,built,formation and spacing marks
+prop,Stiletto heels / sneakers,blender/characters.py,built,rigid to foot bones
+prop,Corset + cups + thong + stockings,blender/characters.py,built,Lorrie satin lingerie stage look
+rig,Humanoid armature (21 bones),blender/common.py,built,"clean body auto weights; garment transfer for Lorrie; rigid trims/shoes; head-rigid details"
+animation,Original choreography and jiggle bake,blender/choreo.py,built,"8 narration beats, 1210 frames at 30 fps; spring jiggle on every dancer"
+edit,Zack-style 37-shot rapid-cut edit plan,blender/editplan.py,built,"hard cuts, snap zooms, Dutch rolls, shake, overhead/high-angle, crane, rear hero"
+audio,Voiceover en-US-AvaNeural,blender/audio_v2.py,built,"edge-tts; ~40.4 s total"
+audio,Original 108 bpm instrumental,blender/audio_v2.py,built,"numpy synthesis; no third-party music"
+audio,Cut whooshes / impacts / ticks + sneaker accents,blender/audio_v2.py,built,"generated from every edit cut; -14 LUFS / -1.5 dB TP"
+captions,Burned-in captions,captions.ass + captions.srt,built,"Fredoka bold, sentence case, single line, ~75% height"
+render,Cloud final film,.github/workflows/blender-v2-final.yml,built,"Blender 4.2 EEVEE Next 1080x1920 16 samples, 64-frame chunks, ffmpeg H.264/AAC"
