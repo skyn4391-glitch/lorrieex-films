@@ -25,49 +25,49 @@ def hex_rgb(h, a=1.0):
 CAST_SPECS = [
     {
         "id": "lorrie", "name": "Lorrie", "age": "24", "height": 1.70,
-        "shoulder": 0.180, "hip": 0.114, "waist": 0.82, "bust": 1.32, "curvy": True,
-        "skin": "#d7a489", "hair": "#151015", "hair_style": "ponytail",
-        "brunette_tip": "#2a1c22", "lips": "#a84456", "eye": "#3f251a",
+        "shoulder": 0.174, "hip": 0.116, "waist": 0.78, "bust": 1.24, "curvy": True,
+        "skin": "#e3ad8b", "hair": "#191217", "hair_style": "ponytail",
+        "brunette_tip": "#3a2228", "lips": "#bb4a60", "eye": "#3a2318",
         "top": "lingerie_corset", "bottom": "lingerie_bottom", "shoes": "heels",
-        "top_main": "#7d1026", "top_trim": "#100c11", "top_accent": "#e3b75f",
-        "bottom_main": "#121016", "bottom_trim": "#8c142b", "bottom_accent": "#e3b75f",
-        "shoe_main": "#100e14", "shoe_trim": "#c21c30", "shoe_accent": "#e3b75f",
+        "top_main": "#941530", "top_trim": "#141015", "top_accent": "#e7bf6c",
+        "bottom_main": "#121016", "bottom_trim": "#a6192f", "bottom_accent": "#e7bf6c",
+        "shoe_main": "#141017", "shoe_trim": "#c22135", "shoe_accent": "#e7bf6c",
         "sleeve": "none", "waist_z": 1.06, "top_z": 1.43,
         "personality": "leader; precise and calm",
     },
     {
         "id": "mina", "name": "Mina", "age": "25", "height": 1.67,
-        "shoulder": 0.180, "hip": 0.098, "waist": 0.95, "bust": 1.02, "curvy": False,
-        "skin": "#dcb096", "hair": "#0d1015", "hair_style": "long_straight",
-        "brunette_tip": "#1b2a30", "lips": "#a84b5a", "eye": "#38221a",
+        "shoulder": 0.176, "hip": 0.100, "waist": 0.92, "bust": 1.03, "curvy": False,
+        "skin": "#e6b494", "hair": "#15100f", "hair_style": "long_straight",
+        "brunette_tip": "#3a2418", "lips": "#b8505f", "eye": "#3a241a",
         "top": "hoodie", "bottom": "cargo", "shoes": "sneakers",
-        "top_main": "#1c5d68", "top_trim": "#e9e4da", "top_accent": "#8ad6d1",
+        "top_main": "#207381", "top_trim": "#f2ede2", "top_accent": "#8ad6d1",
         "bottom_main": "#2b2c31", "bottom_trim": "#17181c", "bottom_accent": "#6fc7c2",
-        "shoe_main": "#e8e4dc", "shoe_trim": "#1f2227", "shoe_accent": "#1c5d68",
+        "shoe_main": "#f0ece4", "shoe_trim": "#1f2227", "shoe_accent": "#207381",
         "sleeve": "long", "waist_z": 1.02, "top_z": 1.43,
         "personality": "steady anchor; grounded weight transfer",
     },
     {
         "id": "aeri", "name": "Aeri", "age": "23", "height": 1.61,
-        "shoulder": 0.174, "hip": 0.096, "waist": 0.93, "bust": 1.04, "curvy": False,
-        "skin": "#d9ad90", "hair": "#33201d", "hair_style": "bob",
-        "brunette_tip": "#5b3a2e", "lips": "#b25a67", "eye": "#43291e",
+        "shoulder": 0.170, "hip": 0.097, "waist": 0.91, "bust": 1.04, "curvy": False,
+        "skin": "#e2b192", "hair": "#3a241e", "hair_style": "bob",
+        "brunette_tip": "#6b4433", "lips": "#c25a69", "eye": "#43291e",
         "top": "tee", "bottom": "wide", "shoes": "sneakers",
-        "top_main": "#d8c9ee", "top_trim": "#5b3e8c", "top_accent": "#f6f1ff",
-        "bottom_main": "#3a3458", "bottom_trim": "#d8c9ee", "bottom_accent": "#f0e7ff",
-        "shoe_main": "#f4f1ec", "shoe_trim": "#5b3e8c", "shoe_accent": "#b9a5e6",
+        "top_main": "#e3d6f5", "top_trim": "#6650a0", "top_accent": "#fbf7ff",
+        "bottom_main": "#443c66", "bottom_trim": "#e3d6f5", "bottom_accent": "#f0e7ff",
+        "shoe_main": "#f7f4ef", "shoe_trim": "#6650a0", "shoe_accent": "#b9a5e6",
         "sleeve": "elbow", "waist_z": 1.04, "top_z": 1.43,
         "personality": "expressive stylist; crisp arm shapes",
     },
     {
         "id": "nova", "name": "Nova", "age": "26", "height": 1.74,
-        "shoulder": 0.194, "hip": 0.103, "waist": 0.94, "bust": 1.10, "curvy": False,
-        "skin": "#c08f6d", "hair": "#0c0f1a", "hair_style": "waves",
-        "brunette_tip": "#1c2a4a", "lips": "#9c4055", "eye": "#2c1a14",
+        "shoulder": 0.188, "hip": 0.104, "waist": 0.93, "bust": 1.08, "curvy": False,
+        "skin": "#c99472", "hair": "#120f18", "hair_style": "waves",
+        "brunette_tip": "#2b2340", "lips": "#aa4a5c", "eye": "#2e1b15",
         "top": "track_jacket", "bottom": "track", "shoes": "sneakers",
-        "top_main": "#1b2f7a", "top_trim": "#eef0f7", "top_accent": "#7fc4ff",
-        "bottom_main": "#141826", "bottom_trim": "#c9d4f2", "bottom_accent": "#4f7dff",
-        "shoe_main": "#1a1d2a", "shoe_trim": "#f0f2f8", "shoe_accent": "#4f7dff",
+        "top_main": "#22409c", "top_trim": "#f1f3fa", "top_accent": "#86c8ff",
+        "bottom_main": "#161a2a", "bottom_trim": "#cfd9f4", "bottom_accent": "#5a86ff",
+        "shoe_main": "#1c2030", "shoe_trim": "#f2f4fa", "shoe_accent": "#5a86ff",
         "sleeve": "long", "waist_z": 1.03, "top_z": 1.43,
         "personality": "confident closer; long lines and big finish",
     },
@@ -85,35 +85,38 @@ def build_materials(spec):
     S = spec["height"] / 1.68
     cid = spec["id"]
     m = {}
-    m["skin"] = make_mat(f"{cid}_skin", hex_rgb(spec["skin"])[:3], rough=0.57,
-                         subsurface=0.12, spec=0.28, bump_strength=0.035)
-    m["skin_deep"] = make_mat(f"{cid}_skin_deep", hex_rgb(spec["skin"])[:3], rough=0.58, spec=0.26)
-    m["hair"] = make_mat(f"{cid}_hair", hex_rgb(spec["hair"])[:3], rough=0.44, spec=0.30,
-                         coat=0.10, bump_strength=0.04)
-    m["hair_hi"] = make_mat(f"{cid}_hair_hi", hex_rgb(spec["brunette_tip"])[:3], rough=0.38, spec=0.45)
-    m["eye_white"] = flat_mat(f"{cid}_eye_white", (0.62, 0.60, 0.58), rough=0.22)
-    m["iris"] = flat_mat(f"{cid}_iris", hex_rgb(spec["eye"])[:3], rough=0.12)
-    m["pupil"] = flat_mat(f"{cid}_pupil", (0.006, 0.005, 0.005), rough=0.1)
-    m["lash"] = flat_mat(f"{cid}_lash", (0.015, 0.012, 0.014), rough=0.45)
-    m["brow"] = flat_mat(f"{cid}_brow", hex_rgb(spec["hair"])[:3], rough=0.55)
-    m["lip"] = make_mat(f"{cid}_lip", hex_rgb(spec["lips"])[:3], rough=0.32, spec=0.5)
+    m["skin"] = make_mat(f"{cid}_skin", hex_rgb(spec["skin"])[:3], rough=0.46,
+                         subsurface=0.22, spec=0.34, bump_strength=0.018,
+                         subsurface_color=hex_rgb(spec["skin"])[:3])
+    m["skin_deep"] = make_mat(f"{cid}_skin_deep", hex_rgb(spec["skin"])[:3], rough=0.5, spec=0.3)
+    m["hair"] = make_mat(f"{cid}_hair", hex_rgb(spec["hair"])[:3], rough=0.34, spec=0.42,
+                         coat=0.14, bump_strength=0.06, sheen=0.25)
+    m["hair_hi"] = make_mat(f"{cid}_hair_hi", hex_rgb(spec["brunette_tip"])[:3], rough=0.3, spec=0.5, sheen=0.3)
+    m["eye_white"] = flat_mat(f"{cid}_eye_white", (0.74, 0.72, 0.69), rough=0.12)
+    m["iris"] = flat_mat(f"{cid}_iris", hex_rgb(spec["eye"])[:3], rough=0.06)
+    m["pupil"] = flat_mat(f"{cid}_pupil", (0.004, 0.003, 0.003), rough=0.05)
+    m["lash"] = flat_mat(f"{cid}_lash", (0.012, 0.010, 0.012), rough=0.4)
+    m["brow"] = flat_mat(f"{cid}_brow", hex_rgb(spec["hair"])[:3], rough=0.5)
+    m["lip"] = make_mat(f"{cid}_lip", hex_rgb(spec["lips"])[:3], rough=0.24, spec=0.6, coat=0.25)
+    is_lingerie = spec["top"] == "lingerie_corset"
     m["top_main"] = make_mat(f"{cid}_top_main", hex_rgb(spec["top_main"])[:3],
-                             rough=0.78 if spec["top"] in ("hoodie", "tee") else 0.5,
-                             spec=0.22, cloth=True, sheen=0.10 * (spec["top"] in ("hoodie", "tee")))
-    m["top_trim"] = make_mat(f"{cid}_top_trim", hex_rgb(spec["top_trim"])[:3], rough=0.62, spec=0.25, cloth=True)
+                             rough=0.38 if is_lingerie else (0.84 if spec["top"] in ("hoodie", "tee") else 0.62),
+                             spec=0.55 if is_lingerie else 0.24,
+                             cloth=True, sheen=0.45 if is_lingerie else (0.28 if spec["top"] in ("hoodie", "tee") else 0.1))
+    m["top_trim"] = make_mat(f"{cid}_top_trim", hex_rgb(spec["top_trim"])[:3], rough=0.56, spec=0.28, cloth=True, sheen=0.2)
     m["top_accent"] = make_mat(f"{cid}_top_accent", hex_rgb(spec["top_accent"])[:3],
-                               rough=0.55, spec=0.25, cloth=True, sheen=0.12)
+                               rough=0.5, spec=0.3, cloth=True, sheen=0.18)
     m["bottom_main"] = make_mat(f"{cid}_bottom_main", hex_rgb(spec["bottom_main"])[:3],
-                                 rough=0.86 if spec["bottom"] in ("cargo", "wide") else 0.62,
-                                 spec=0.2, cloth=True, sheen=0.08 if spec["bottom"] in ("cargo", "wide") else 0.0)
-    m["bottom_trim"] = make_mat(f"{cid}_bottom_trim", hex_rgb(spec["bottom_trim"])[:3], rough=0.62, spec=0.24, cloth=True)
-    m["bottom_accent"] = make_mat(f"{cid}_bottom_accent", hex_rgb(spec["bottom_accent"])[:3], rough=0.55, spec=0.24, cloth=True)
-    m["shoe_main"] = make_mat(f"{cid}_shoe_main", hex_rgb(spec["shoe_main"])[:3], rough=0.5, cloth=True)
-    m["shoe_trim"] = make_mat(f"{cid}_shoe_trim", hex_rgb(spec["shoe_trim"])[:3], rough=0.62, cloth=True)
-    m["shoe_accent"] = make_mat(f"{cid}_shoe_accent", hex_rgb(spec["shoe_accent"])[:3], rough=0.42)
-    m["sole"] = flat_mat(f"{cid}_sole", (0.72, 0.70, 0.66), rough=0.7)
-    m["stocking"] = make_mat(f"{cid}_stocking", (0.018, 0.016, 0.022), rough=0.43, spec=0.34,
-                             coat=0.08, sheen=0.15, cloth=True)
+                                 rough=0.88 if spec["bottom"] in ("cargo", "wide") else 0.66,
+                                 spec=0.2, cloth=True, sheen=0.25 if spec["bottom"] in ("cargo", "wide") else 0.08)
+    m["bottom_trim"] = make_mat(f"{cid}_bottom_trim", hex_rgb(spec["bottom_trim"])[:3], rough=0.58, spec=0.26, cloth=True)
+    m["bottom_accent"] = make_mat(f"{cid}_bottom_accent", hex_rgb(spec["bottom_accent"])[:3], rough=0.5, spec=0.26, cloth=True)
+    m["shoe_main"] = make_mat(f"{cid}_shoe_main", hex_rgb(spec["shoe_main"])[:3], rough=0.42, cloth=True, sheen=0.15)
+    m["shoe_trim"] = make_mat(f"{cid}_shoe_trim", hex_rgb(spec["shoe_trim"])[:3], rough=0.55, cloth=True)
+    m["shoe_accent"] = make_mat(f"{cid}_shoe_accent", hex_rgb(spec["shoe_accent"])[:3], rough=0.36, spec=0.4)
+    m["sole"] = flat_mat(f"{cid}_sole", (0.78, 0.76, 0.72), rough=0.66)
+    m["stocking"] = make_mat(f"{cid}_stocking", (0.016, 0.014, 0.020), rough=0.64, spec=0.2,
+                             coat=0.0, sheen=0.12, cloth=True)
     m["lace"] = make_mat(f"{cid}_lace", hex_rgb(spec["top_main"])[:3], rough=0.55, cloth=True, sheen=0.35)
     return m
 
@@ -131,77 +134,78 @@ def _body_parts(spec, mats):
     wst = spec["waist"]
     bust = spec["bust"]
 
-    # torso core (adult female, athletic dance build)
-    parts.append(add_sphere("torso_chest", sk(spec, 0, -0.005, 1.28), (0.160 * S, 0.105 * S, 0.175 * S), skin))
-    parts.append(add_sphere("torso_ribs", sk(spec, 0, 0.0, 1.18), (0.142 * S * wst, 0.094 * S, 0.13 * S), skin))
-    parts.append(add_sphere("torso_waist", sk(spec, 0, 0.0, 1.09), (0.128 * S * wst, 0.088 * S, 0.12 * S), skin))
+    # torso core: refined athletic hourglass silhouette
+    parts.append(add_sphere("torso_chest", sk(spec, 0, -0.004, 1.272), (0.144 * S, 0.096 * S, 0.164 * S), skin))
+    parts.append(add_sphere("torso_ribs", sk(spec, 0, 0.0, 1.162), (0.126 * S * wst, 0.085 * S, 0.120 * S), skin))
+    parts.append(add_sphere("torso_waist", sk(spec, 0, 0.002, 1.072), (0.104 * S * wst, 0.074 * S, 0.102 * S), skin))
     curvy = bool(spec.get("curvy"))
     glute_m = 1.28 if curvy else 1.0
-    parts.append(add_sphere("pelvis", sk(spec, 0, 0.008, 0.97), (0.155 * S * (hw / 0.095), 0.108 * S, 0.135 * S), skin))
-    parts.append(add_sphere("glute_L", sk(spec, 0.070, 0.070, 0.952),
-                            (0.078 * S * glute_m, 0.078 * S * glute_m, 0.090 * S * glute_m), skin))
-    parts.append(add_sphere("glute_R", sk(spec, -0.070, 0.070, 0.952),
-                            (0.078 * S * glute_m, 0.078 * S * glute_m, 0.090 * S * glute_m), skin))
+    parts.append(add_sphere("pelvis", sk(spec, 0, 0.008, 0.966), (0.144 * S * (hw / 0.095), 0.103 * S, 0.124 * S), skin))
+    parts.append(add_sphere("glute_L", sk(spec, 0.064, 0.064, 0.944),
+                            (0.074 * S * glute_m, 0.074 * S * glute_m, 0.084 * S * glute_m), skin))
+    parts.append(add_sphere("glute_R", sk(spec, -0.064, 0.064, 0.944),
+                            (0.074 * S * glute_m, 0.074 * S * glute_m, 0.084 * S * glute_m), skin))
     if bust > 0.9:
-        bx = 0.074
-        bz = 1.288
-        parts.append(add_sphere("bust_L", sk(spec, bx, -0.082, bz), (0.060 * S * bust, 0.066 * S * bust, 0.066 * S * bust), skin))
-        parts.append(add_sphere("bust_R", sk(spec, -bx, -0.082, bz), (0.060 * S * bust, 0.066 * S * bust, 0.066 * S * bust), skin))
+        bx = 0.066
+        bz = 1.282
+        parts.append(add_sphere("bust_L", sk(spec, bx, -0.076, bz), (0.054 * S * bust, 0.058 * S * bust, 0.058 * S * bust), skin))
+        parts.append(add_sphere("bust_R", sk(spec, -bx, -0.076, bz), (0.054 * S * bust, 0.058 * S * bust, 0.058 * S * bust), skin))
 
-    # shoulders and neck
-    parts.append(add_sphere("shoulder_L", sk(spec, sw, 0.0, 1.385), (0.055 * S, 0.052 * S, 0.052 * S), skin))
-    parts.append(add_sphere("shoulder_R", sk(spec, -sw, 0.0, 1.385), (0.055 * S, 0.052 * S, 0.052 * S), skin))
-    parts.append(add_sphere("trap", sk(spec, 0, 0.012, 1.40), (0.130 * S, 0.068 * S, 0.048 * S), skin))
-    parts += add_capsule("neck", sk(spec, 0, 0.004, 1.43), sk(spec, 0, 0.0, 1.545), 0.047 * S, 0.043 * S, skin, vertices=24)
+    # shoulders, collarbone and neck
+    parts.append(add_sphere("shoulder_L", sk(spec, sw, 0.0, 1.374), (0.048 * S, 0.046 * S, 0.046 * S), skin))
+    parts.append(add_sphere("shoulder_R", sk(spec, -sw, 0.0, 1.374), (0.048 * S, 0.046 * S, 0.046 * S), skin))
+    parts.append(add_sphere("trap", sk(spec, 0, 0.010, 1.394), (0.118 * S, 0.062 * S, 0.042 * S), skin))
+    parts.append(add_capsule("neck", sk(spec, 0, 0.004, 1.415), sk(spec, 0, 0.0, 1.532), 0.040 * S, 0.035 * S, skin, vertices=24))
+    for sx in (-1, 1):
+        parts += add_capsule(f"clav_{sx}", sk(spec, sx * 0.018, -0.057, 1.392), sk(spec, sx * 0.086, -0.048, 1.384),
+                             0.0062 * S, 0.0048 * S, skin, vertices=10)
 
-    # head (stylised realistic adult proportions)
-    parts.append(add_sphere("skull", sk(spec, 0, -0.004, 1.625), (0.086 * S, 0.097 * S, 0.113 * S), skin, 36, 20))
-    parts.append(add_sphere("jaw", sk(spec, 0, -0.020, 1.566), (0.060 * S, 0.072 * S, 0.058 * S), skin, 28, 16))
-    parts.append(add_sphere("chin", sk(spec, 0, -0.056, 1.535), (0.032 * S, 0.036 * S, 0.030 * S), skin, 20, 12))
-    parts.append(add_sphere("cheek_L", sk(spec, 0.043, -0.050, 1.590), (0.028 * S, 0.033 * S, 0.035 * S), skin))
-    parts.append(add_sphere("cheek_R", sk(spec, -0.043, -0.050, 1.590), (0.028 * S, 0.033 * S, 0.035 * S), skin))
-    parts.append(add_sphere("nose", sk(spec, 0, -0.101, 1.602), (0.010 * S, 0.016 * S, 0.020 * S), skin))
-    parts.append(add_sphere("nose_bridge", sk(spec, 0, -0.096, 1.622), (0.008 * S, 0.012 * S, 0.025 * S), skin))
-    parts.append(add_sphere("ear_L", sk(spec, 0.086, 0.003, 1.612), (0.012 * S, 0.021 * S, 0.031 * S), skin))
-    parts.append(add_sphere("ear_R", sk(spec, -0.086, 0.003, 1.612), (0.012 * S, 0.021 * S, 0.031 * S), skin))
+    # head (refined stylised adult proportions)
+    parts.append(add_sphere("skull", sk(spec, 0, -0.004, 1.620), (0.080 * S, 0.090 * S, 0.103 * S), skin, 36, 20))
+    parts.append(add_sphere("jaw", sk(spec, 0, -0.020, 1.560), (0.056 * S, 0.068 * S, 0.052 * S), skin, 28, 16))
+    parts.append(add_sphere("chin", sk(spec, 0, -0.054, 1.531), (0.026 * S, 0.030 * S, 0.024 * S), skin, 20, 12))
+    for sx in (-1, 1):
+        parts.append(add_sphere(f"cheek_{sx}", sk(spec, sx * 0.038, -0.050, 1.586), (0.026 * S, 0.030 * S, 0.030 * S), skin, 20, 12))
+        parts.append(add_sphere(f"ear_{sx}", sk(spec, sx * 0.083, 0.006, 1.606), (0.0095 * S, 0.017 * S, 0.028 * S), skin, 16, 10))
+    parts.append(add_sphere("nose_bridge", sk(spec, 0, -0.091, 1.617), (0.0068 * S, 0.010 * S, 0.024 * S), skin, 16, 10))
+    parts.append(add_sphere("nose", sk(spec, 0, -0.094, 1.596), (0.0090 * S, 0.013 * S, 0.017 * S), skin, 16, 12))
+    for sx in (-1, 1):
+        parts.append(add_sphere(f"nostril_{sx}", sk(spec, sx * 0.0078, -0.101, 1.590), (0.0052 * S, 0.0058 * S, 0.0048 * S), skin, 12, 8))
 
-    # arms and hands
+    # arms and hands (softly curled fingers)
     for side, sx in (("L", 1), ("R", -1)):
-        sh = Vector(sk(spec, sw * sx, 0.0, 1.385))
-        el = Vector(sk(spec, sw + 0.062, sx * 0, 0.0))
-        el = Vector(sk(spec, (sw + 0.062) * sx, 0.016 * sx, 1.10))
-        wr = Vector(sk(spec, (sw + 0.117) * sx, 0.0, 0.845))
-        parts += add_capsule(f"upperarm_{side}", sh, el, 0.052 * S, 0.044 * S, skin, vertices=24)
-        parts += add_capsule(f"forearm_{side}", el, wr, 0.043 * S, 0.032 * S, skin, vertices=24)
-        # palm
-        palm_c = wr + Vector((0.006 * sx * S, -0.008 * S, -0.052 * S))
-        parts.append(add_sphere(f"palm_{side}", palm_c, (0.040 * S, 0.024 * S, 0.062 * S), skin))
-        # fingers (softly curled, slightly separated)
+        sh = Vector(sk(spec, sw * sx, 0.0, 1.375))
+        el = Vector(sk(spec, (sw + 0.055) * sx, 0.012 * sx, 1.095))
+        wr = Vector(sk(spec, (sw + 0.105) * sx, -0.006, 0.842))
+        parts += add_capsule(f"upperarm_{side}", sh, el, 0.043 * S, 0.036 * S, skin, vertices=24)
+        parts += add_capsule(f"forearm_{side}", el, wr, 0.035 * S, 0.026 * S, skin, vertices=24)
+        palm_c = wr + Vector((0.004 * sx * S, -0.006 * S, -0.048 * S))
+        parts.append(add_sphere(f"palm_{side}", palm_c, (0.034 * S, 0.020 * S, 0.054 * S), skin))
         for fi in range(4):
-            fx = (-0.027 + fi * 0.018) * S
-            base = palm_c + Vector((fx, -0.004 * S, -0.050 * S))
-            tip = base + Vector((0.004 * sx * S, -0.020 * S, -0.068 * S + fi * 0.004 * S))
-            parts += add_capsule(f"finger_{side}_{fi}", base, tip, 0.0125 * S, 0.0095 * S, skin, vertices=12)
-        thumb_base = palm_c + Vector((-0.028 * sx * S, -0.012 * S, -0.010 * S))
-        thumb_tip = thumb_base + Vector((-0.028 * sx * S, -0.024 * S, -0.038 * S))
-        parts += add_capsule(f"thumb_{side}", thumb_base, thumb_tip, 0.013 * S, 0.010 * S, skin, vertices=12)
+            fx = (-0.0235 + fi * 0.0157) * S
+            base = palm_c + Vector((fx, -0.003 * S, -0.042 * S))
+            tip = base + Vector((0.003 * sx * S, -0.012 * S, -0.056 * S + fi * 0.003 * S))
+            parts += add_capsule(f"finger_{side}_{fi}", base, tip, 0.0105 * S, 0.0082 * S, skin, vertices=12)
+        thumb_base = palm_c + Vector((-0.026 * sx * S, -0.010 * S, -0.008 * S))
+        thumb_tip = thumb_base + Vector((-0.024 * sx * S, -0.020 * S, -0.032 * S))
+        parts += add_capsule(f"thumb_{side}", thumb_base, thumb_tip, 0.0115 * S, 0.009 * S, skin, vertices=12)
 
     # legs
     for side, sx in (("L", 1), ("R", -1)):
         hx = hw * sx
-        hipj = Vector(sk(spec, hx, 0.0, 0.92))
-        knee = Vector(sk(spec, hx + 0.006 * sx, 0.0, 0.50))
-        ankle = Vector(sk(spec, hx + 0.006 * sx, 0.006, 0.095))
-        parts += add_capsule(f"thigh_{side}", hipj, knee, (0.088 if curvy else 0.082) * S, (0.058 if curvy else 0.052) * S, skin, vertices=24)
-        parts += add_capsule(f"shin_{side}", knee, ankle, (0.054 if curvy else 0.050) * S, 0.033 * S, skin, vertices=24)
-        parts.append(add_sphere(f"calf_{side}", sk(spec, hx + 0.006 * sx, 0.022, 0.33), (0.050 * S, 0.052 * S, 0.085 * S), skin))
-        parts.append(add_sphere(f"ankle_{side}", ankle, (0.034 * S, 0.036 * S, 0.042 * S), skin))
-        parts.append(add_sphere(f"foot_{side}", sk(spec, hx + 0.006 * sx, -0.060, 0.045), (0.044 * S, 0.112 * S, 0.038 * S), skin))
+        hipj = Vector(sk(spec, hx, 0.0, 0.928))
+        knee = Vector(sk(spec, hx + 0.004 * sx, 0.0, 0.512))
+        ankle = Vector(sk(spec, hx + 0.004 * sx, 0.008, 0.100))
+        parts += add_capsule(f"thigh_{side}", hipj, knee, (0.086 if curvy else 0.080) * S, (0.056 if curvy else 0.050) * S, skin, vertices=24)
+        parts += add_capsule(f"shin_{side}", knee, ankle, 0.052 * S, 0.031 * S, skin, vertices=24)
+        parts.append(add_sphere(f"calf_{side}", sk(spec, hx + 0.004 * sx, 0.024, 0.345), (0.046 * S, 0.050 * S, 0.080 * S), skin))
+        parts.append(add_sphere(f"ankle_{side}", ankle, (0.031 * S, 0.033 * S, 0.040 * S), skin))
+        parts.append(add_sphere(f"foot_{side}", sk(spec, hx + 0.004 * sx, -0.058, 0.045), (0.042 * S, 0.108 * S, 0.036 * S), skin))
     return parts
 
 
 def _outfit_parts(spec, mats):
-    """Garments are real shells over the body, remeshed; crisp trims stay separate."""
+    """Garments are real shells over the body, remeshed; sleeves stay separate so they never webbing-fuse to the torso."""
     S = spec["height"] / 1.68
     sw = spec["shoulder"]
     hw = spec["hip"]
@@ -213,6 +217,7 @@ def _outfit_parts(spec, mats):
 
     trims = []
     top_trim_parts = []
+    sleeve_parts = []
     bot_stockings = []
 
     def ring(name, loc, major, minor, mat, scale_y=1.0, rot=(0, 0, 0)):
@@ -225,352 +230,404 @@ def _outfit_parts(spec, mats):
     if top == "lingerie_corset":
         top_parts = []
         bust = spec["bust"]
-        # two satin cups with an open sweetheart neckline for cleavage
+        bf = bust / 1.24
+        # two sculpted satin bustier cups with a sweetheart neckline and
+        # natural teardrop fullness (three merged ellipsoids per side)
         for sx in (-1, 1):
-            top_parts.append(add_sphere(f"cup_{sx}", sk(spec, sx * 0.092, -0.082, 1.288),
-                                        (0.082 * S, 0.080 * S * (bust / 1.32), 0.088 * S * (bust / 1.32)), top_main))
-        # satin bridge joining the cups into a bustier (sweetheart neckline)
-        top_parts.append(add_sphere("cup_bridge", sk(spec, 0, -0.072, 1.240),
-                                    (0.118 * S, 0.058 * S, 0.046 * S), top_main))
-        # fitted waist corset (black satin) — kept as its own clean mesh so the
-        # red satin cups and black corset never share a jagged material seam
-        top_trim_parts.append(add_sphere("corset_mid", sk(spec, 0, 0.0, 1.10), (0.121 * S, 0.094 * S, 0.125 * S), mats["top_trim"]))
-        top_trim_parts.append(add_sphere("corset_low", sk(spec, 0, 0.0, 1.025), (0.138 * S, 0.104 * S, 0.070 * S), mats["top_trim"]))
-        top_trim_parts.append(add_sphere("corset_high", sk(spec, 0, 0.0, 1.19), (0.132 * S, 0.100 * S, 0.065 * S), mats["top_trim"]))
-        # back band linking the cups
-        top_trim_parts.append(add_sphere("back_band", sk(spec, 0, 0.078, 1.262), (0.148 * S, 0.044 * S, 0.042 * S), mats["top_trim"]))
-        # strapless bustier: no thin shoulder-strap capsules (they broke up in
-        # the voxel union and poked out as dots / jagged fins on the back)
-        # crisp corset trim band and gold buckle (upper rigid hoops removed:
-        # they poked out as fins when the torso twisted)
-        ring("trim_corset_bottom", sk(spec, 0, 0, 1.006), 0.144 * S, 0.010 * S, top_main, 0.77)
-        trims.append(add_cube("buckle_corset", sk(spec, 0, -0.104, 1.108), (0.042 * S, 0.010 * S, 0.050 * S),
+            top_parts.append(add_sphere(f"cup_{sx}", sk(spec, sx * 0.080, -0.070, 1.282),
+                                        (0.070 * S * bf, 0.070 * S, 0.078 * S * bf), top_main))
+            top_parts.append(add_sphere(f"cup_low_{sx}", sk(spec, sx * 0.078, -0.064, 1.244),
+                                        (0.062 * S, 0.064 * S, 0.052 * S), top_main))
+            top_parts.append(add_sphere(f"cup_in_{sx}", sk(spec, sx * 0.056, -0.076, 1.296),
+                                        (0.048 * S, 0.058 * S, 0.060 * S * bf), top_main))
+        top_parts.append(add_sphere("cup_bridge", sk(spec, 0, -0.068, 1.228),
+                                    (0.098 * S, 0.048 * S, 0.038 * S), top_main))
+        # fitted black satin waist corset, cut clean and strapless
+        top_trim_parts.append(add_sphere("corset_mid", sk(spec, 0, 0.0, 1.086), (0.116 * S, 0.088 * S, 0.118 * S), mats["top_trim"]))
+        top_trim_parts.append(add_sphere("corset_low", sk(spec, 0, 0.0, 1.016), (0.134 * S, 0.100 * S, 0.060 * S), mats["top_trim"]))
+        top_trim_parts.append(add_sphere("corset_high", sk(spec, 0, 0.0, 1.172), (0.126 * S, 0.094 * S, 0.060 * S), mats["top_trim"]))
+        top_trim_parts.append(add_sphere("back_band", sk(spec, 0, 0.074, 1.256), (0.138 * S, 0.040 * S, 0.038 * S), mats["top_trim"]))
+        # thumb-sized gold rings up the corset front edges for a couture read
+        for sx in (-1, 1):
+            for kz in (1.035, 1.082, 1.129):
+                trims.append(add_cube(f"corset_gold_{sx}_{kz}", sk(spec, sx * 0.018, -0.091, kz),
+                                      (0.010 * S, 0.007 * S, 0.010 * S), mats["top_accent"], bevel=0.003 * S))
+        ring("trim_corset_bottom", sk(spec, 0, 0, 0.994), 0.140 * S, 0.010 * S, top_main, 0.78)
+        trims.append(add_cube("buckle_corset", sk(spec, 0, -0.096, 1.086), (0.040 * S, 0.010 * S, 0.046 * S),
                               mats["top_accent"], bevel=0.006 * S))
-
     else:
         top_parts = []
         crop = top == "crop_jacket"
         if crop:
-            top_parts.append(add_sphere("top_chest", sk(spec, 0, -0.012, 1.315), (0.178 * S, 0.128 * S, 0.125 * S), top_main))
-            top_parts.append(add_sphere("top_ribs", sk(spec, 0, -0.002, 1.205), (0.158 * S * max(wst, 0.88), 0.112 * S, 0.100 * S), top_main))
-            top_parts.append(add_sphere("top_waist", sk(spec, 0, 0.0, 1.155), (0.150 * S * max(wst, 0.88), 0.108 * S, 0.060 * S), top_main))
+            top_parts.append(add_sphere("top_chest", sk(spec, 0, -0.010, 1.305), (0.168 * S, 0.118 * S, 0.138 * S), top_main))
+            top_parts.append(add_sphere("top_ribs", sk(spec, 0, -0.002, 1.195), (0.146 * S * max(wst, 0.88), 0.104 * S, 0.105 * S), top_main))
+            top_parts.append(add_sphere("top_waist", sk(spec, 0, 0.0, 1.145), (0.132 * S * max(wst, 0.88), 0.096 * S, 0.070 * S), top_main))
         else:
-            top_parts.append(add_sphere("top_chest", sk(spec, 0, -0.012, 1.30), (0.184 * S, 0.128 * S, 0.155 * S), top_main))
-            top_parts.append(add_sphere("top_ribs", sk(spec, 0, -0.002, 1.19), (0.164 * S * max(wst, 0.88), 0.116 * S, 0.13 * S), top_main))
-            top_parts.append(add_sphere("top_waist", sk(spec, 0, 0.0, 1.11), (0.152 * S * max(wst, 0.88), 0.110 * S, 0.115 * S), top_main))
+            top_parts.append(add_sphere("top_chest", sk(spec, 0, -0.010, 1.292), (0.170 * S, 0.118 * S, 0.152 * S), top_main))
+            top_parts.append(add_sphere("top_ribs", sk(spec, 0, -0.002, 1.182), (0.150 * S * max(wst, 0.88), 0.106 * S, 0.128 * S), top_main))
+            top_parts.append(add_sphere("top_waist", sk(spec, 0, 0.0, 1.092), (0.132 * S * max(wst, 0.88), 0.098 * S, 0.118 * S), top_main))
         if top == "hoodie":
-            top_parts.append(add_sphere("top_hem", sk(spec, 0, 0.0, 1.04), (0.164 * S * (hw / 0.095), 0.118 * S, 0.09 * S), top_main))
-            top_parts.append(add_sphere("hood", sk(spec, 0, 0.095, 1.43), (0.105 * S, 0.075 * S, 0.080 * S), top_main))
+            top_parts.append(add_sphere("top_hem", sk(spec, 0, 0.0, 1.030), (0.150 * S * (hw / 0.095), 0.112 * S, 0.085 * S), top_main))
+            top_parts.append(add_sphere("hood", sk(spec, 0, 0.088, 1.425), (0.098 * S, 0.066 * S, 0.070 * S), top_main))
         elif top == "track_jacket":
-            top_parts.append(add_sphere("top_hem", sk(spec, 0, 0.0, 1.04), (0.160 * S * (hw / 0.095), 0.116 * S, 0.085 * S), top_main))
+            top_parts.append(add_sphere("top_hem", sk(spec, 0, 0.0, 1.030), (0.146 * S * (hw / 0.095), 0.110 * S, 0.080 * S), top_main))
         bust = spec["bust"]
-        loose = 0.012 if top in ("hoodie", "tee", "track_jacket") else 0.007
+        loose = 0.011 if top in ("hoodie", "tee", "track_jacket") else 0.007
         for sx in (-1, 1):
-            top_parts.append(add_sphere(f"top_bust_{sx}", sk(spec, sx * 0.074, -0.082, 1.288),
-                                        ((0.066 * bust + loose) * S, (0.062 * bust + loose) * S, (0.063 * bust + loose) * S),
+            top_parts.append(add_sphere(f"top_bust_{sx}", sk(spec, sx * 0.064, -0.076, 1.282),
+                                        ((0.055 * bust + loose) * S, (0.054 * bust + loose) * S, (0.057 * bust + loose) * S),
                                         top_main))
-        # sleeves
+        # sleeves built separately (clean capsules, unioned apart from torso)
         for side, sx in (("L", 1), ("R", -1)):
-            sh = Vector(sk(spec, sw * sx, 0.0, 1.385))
-            el = Vector(sk(spec, (sw + 0.062) * sx, 0.016 * sx, 1.10))
-            wr = Vector(sk(spec, (sw + 0.117) * sx, 0.0, 0.845))
-            r_sh, r_el, r_wr = 0.060, 0.052, 0.041
+            sh = Vector(sk(spec, sw * sx, 0.0, 1.375))
+            el = Vector(sk(spec, (sw + 0.055) * sx, 0.012 * sx, 1.095))
+            wr = Vector(sk(spec, (sw + 0.105) * sx, -0.006, 0.842))
+            r_sh, r_el, r_wr = 0.054, 0.047, 0.037
             if top in ("hoodie", "tee"):
-                r_sh, r_el, r_wr = 0.066, 0.059, 0.046
-            top_parts += add_capsule(f"sleeve_u_{side}", sh, sh + (el - sh) * 0.35, r_sh * S, (r_sh * 0.92) * S, top_main, vertices=24)
+                r_sh, r_el, r_wr = 0.060, 0.053, 0.042
+            sleeve_parts += add_capsule(f"sleeve_u_{side}", sh, sh + (el - sh) * 0.36, r_sh * S, (r_sh * 0.93) * S, top_main, vertices=24)
             if spec["sleeve"] == "long":
-                top_parts += add_capsule(f"sleeve_m_{side}", sh + (el - sh) * 0.30, el, r_sh * 0.92 * S, r_el * S, top_main, vertices=24)
-                top_parts += add_capsule(f"sleeve_f_{side}", el, wr, r_el * S, r_wr * S, top_main, vertices=24)
+                sleeve_parts += add_capsule(f"sleeve_m_{side}", sh + (el - sh) * 0.32, el, r_sh * 0.93 * S, r_el * S, top_main, vertices=24)
+                sleeve_parts += add_capsule(f"sleeve_f_{side}", el, wr, r_el * S, r_wr * S, top_main, vertices=24)
                 d = (wr - el).normalized()
                 cuff = add_torus(f"TRIM_cuff_{side}", wr, r_wr * S * 1.08, 0.010 * S, mats["top_trim"],
                                  rot=tuple(d.to_track_quat('Z', 'Y').to_euler()), seg=24, ring=8)
                 trims.append(cuff)
             elif spec["sleeve"] == "elbow":
-                top_parts += add_capsule(f"sleeve_m_{side}", sh + (el - sh) * 0.30, el, r_sh * 0.92 * S, r_el * S, top_main, vertices=24)
+                sleeve_parts += add_capsule(f"sleeve_m_{side}", sh + (el - sh) * 0.32, el, r_sh * 0.93 * S, r_el * S, top_main, vertices=24)
                 d = (el - sh).normalized()
                 cuff = add_torus(f"TRIM_cuff_{side}", el, r_el * S * 1.08, 0.010 * S, mats["top_trim"],
                                  rot=tuple(d.to_track_quat('Z', 'Y').to_euler()), seg=24, ring=8)
                 trims.append(cuff)
             else:
-                top_parts += add_capsule(f"sleeve_m_{side}", sh + (el - sh) * 0.30, sh + (el - sh) * 0.70, r_sh * 0.92 * S, r_el * S, top_main, vertices=24)
-        # crisp collar and hem band
+                sleeve_parts += add_capsule(f"sleeve_m_{side}", sh + (el - sh) * 0.32, sh + (el - sh) * 0.70, r_sh * 0.93 * S, r_el * S, top_main, vertices=24)
         if top in ("crop_jacket", "track_jacket", "hoodie"):
-            band = add_torus("TRIM_collar", sk(spec, 0, 0, 1.438), 0.062 * S, 0.017 * S, mats["top_trim"], seg=32, ring=10)
+            band = add_torus("TRIM_collar", sk(spec, 0, 0, 1.432), 0.056 * S, 0.016 * S, mats["top_trim"], seg=32, ring=10)
             band.scale = (1.0, 0.86, 1.0)
             trims.append(band)
         if crop:
-            ring("TRIM_hem_top", sk(spec, 0, 0, 1.116), 0.151 * S * max(wst, 0.88), 0.013 * S, mats["top_trim"], 0.72)
+            ring("TRIM_hem_top", sk(spec, 0, 0, 1.108), 0.132 * S * max(wst, 0.88), 0.012 * S, mats["top_trim"], 0.74)
         elif top == "tee":
-            ring("TRIM_hem_top", sk(spec, 0, 0, 1.018), 0.164 * S * (hw / 0.095), 0.014 * S, mats["top_trim"], 0.72)
+            ring("TRIM_hem_top", sk(spec, 0, 0, 1.010), 0.150 * S * (hw / 0.095), 0.013 * S, mats["top_trim"], 0.74)
         else:
-            ring("TRIM_hem_top", sk(spec, 0, 0, 1.024), 0.166 * S * (hw / 0.095), 0.014 * S, mats["top_trim"], 0.72)
+            ring("TRIM_hem_top", sk(spec, 0, 0, 1.016), 0.150 * S * (hw / 0.095), 0.013 * S, mats["top_trim"], 0.74)
 
     # =================== BOTTOMS ===================
     bot_parts = []
     if bottom == "lingerie_bottom":
-        # high-cut satin front brief, narrow gusset and bare buttocks with a
-        # thin back thong; the hip straps ride the hip bone so the glutes stay
-        # exposed from the rear three-quarter shot.
-        bot_parts.append(add_sphere("brief_front", sk(spec, 0, -0.080, 0.978),
-                                    (0.138 * S, 0.025 * S, 0.060 * S), bot_main))
-        bot_parts += add_capsule("brief_gusset", sk(spec, 0, -0.062, 0.930),
-                                 sk(spec, 0, 0.012, 0.902), 0.024 * S, 0.020 * S, bot_main, vertices=16)
-        # thin back strap sitting on the glute cleft
-        bot_parts += add_capsule("thong_back", sk(spec, 0, 0.160, 1.012), sk(spec, 0, 0.152, 0.905),
-                                 0.009 * S, 0.007 * S, bot_main, vertices=12)
+        # high-cut brief, narrow gusset and bare glutes with a thong back
+        bot_parts.append(add_sphere("brief_front", sk(spec, 0, -0.070, 0.982),
+                                    (0.124 * S, 0.024 * S, 0.052 * S), bot_main))
+        bot_parts += add_capsule("brief_gusset", sk(spec, 0, -0.054, 0.935),
+                                 sk(spec, 0, 0.012, 0.905), 0.022 * S, 0.018 * S, bot_main, vertices=16)
+        bot_parts += add_capsule("thong_back", sk(spec, 0, 0.156, 1.010), sk(spec, 0, 0.148, 0.900),
+                                 0.008 * S, 0.006 * S, bot_main, vertices=12)
         for side, sx in (("L", 1), ("R", -1)):
-            # high-cut hip straps: front waist -> hip bone -> back thong
-            bot_parts += add_capsule(f"thong_side_f_{side}", sk(spec, sx * 0.102, -0.078, 1.020),
-                                     sk(spec, sx * 0.188, 0.010, 1.006), 0.006 * S, 0.006 * S, bot_main, vertices=12)
-            bot_parts += add_capsule(f"thong_side_b_{side}", sk(spec, sx * 0.188, 0.010, 1.006),
-                                     sk(spec, sx * 0.046, 0.152, 0.982), 0.006 * S, 0.006 * S, bot_main, vertices=12)
-            # thigh-high stockings from upper thigh to ankle
+            bot_parts += add_capsule(f"thong_side_f_{side}", sk(spec, sx * 0.098, -0.070, 1.012),
+                                     sk(spec, sx * 0.175, 0.008, 1.002), 0.006 * S, 0.006 * S, bot_main, vertices=12)
+            bot_parts += add_capsule(f"thong_side_b_{side}", sk(spec, sx * 0.175, 0.008, 1.002),
+                                     sk(spec, sx * 0.040, 0.148, 0.978), 0.006 * S, 0.006 * S, bot_main, vertices=12)
             hx = hw * sx
-            hipj = Vector(sk(spec, hx, 0.0, 0.92))
-            knee = Vector(sk(spec, hx + 0.006 * sx, 0.0, 0.50))
-            ankle = Vector(sk(spec, hx + 0.006 * sx, 0.006, 0.095))
-            top_p = hipj + (knee - hipj) * 0.70
-            bot_stockings += add_capsule(f"stocking_thigh_{side}", top_p, knee, 0.085 * S, 0.073 * S, mats["stocking"], vertices=24)
-            bot_stockings += add_capsule(f"stocking_shin_{side}", knee, ankle, 0.075 * S, 0.049 * S, mats["stocking"], vertices=24)
-            # crisp crimson stocking-top band with a gold charm
-            band = add_torus(f"TRIM_stocktop_{side}", (top_p.x, top_p.y, top_p.z), 0.083 * S, 0.011 * S, mats["bottom_trim"], seg=28, ring=10)
+            hipj = Vector(sk(spec, hx, 0.0, 0.928))
+            knee = Vector(sk(spec, hx + 0.004 * sx, 0.0, 0.512))
+            ankle = Vector(sk(spec, hx + 0.004 * sx, 0.008, 0.100))
+            top_p = hipj + (knee - hipj) * 0.68
+            bot_stockings += add_capsule(f"stocking_thigh_{side}", top_p, knee, 0.089 * S, 0.076 * S, mats["stocking"], vertices=24)
+            bot_stockings += add_capsule(f"stocking_shin_{side}", knee, ankle, 0.078 * S, 0.050 * S, mats["stocking"], vertices=24)
+            band = add_torus(f"TRIM_stocktop_{side}", (top_p.x, top_p.y, top_p.z), 0.087 * S, 0.011 * S, mats["bottom_trim"], seg=28, ring=10)
             trims.append(band)
-            trims.append(add_sphere(f"TRIM_stockcharm_{side}", (top_p.x + sx * 0.081 * S, top_p.y - 0.010 * S, top_p.z),
+            trims.append(add_sphere(f"TRIM_stockcharm_{side}", (top_p.x + sx * 0.085 * S, top_p.y - 0.010 * S, top_p.z),
                                     (0.010 * S, 0.010 * S, 0.010 * S), mats["bottom_accent"], 12, 8))
-        ring("TRIM_thong_waist", sk(spec, 0, 0.005, 1.020), 0.146 * S, 0.007 * S, mats["bottom_trim"], 0.78)
-        trims.append(add_cube("TRIM_thong_buckle", sk(spec, 0, -0.128, 1.020), (0.036 * S, 0.009 * S, 0.034 * S),
+        ring("TRIM_thong_waist", sk(spec, 0, 0.004, 1.010), 0.140 * S, 0.007 * S, mats["bottom_trim"], 0.78)
+        trims.append(add_cube("TRIM_thong_buckle", sk(spec, 0, -0.108, 1.010), (0.034 * S, 0.009 * S, 0.032 * S),
                               mats["bottom_accent"], bevel=0.005 * S))
     else:
-        waist_top = 1.055 if bottom in ("leggings", "track") else 1.035
-        pelvis_r = 0.170 if bottom in ("leggings", "track") else 0.180
-        bot_parts.append(add_sphere("bot_pelvis", sk(spec, 0, 0.008, 0.985), (pelvis_r * S * (hw / 0.095), 0.122 * S, 0.125 * S), bot_main))
-        bot_parts.append(add_sphere("bot_glute_L", sk(spec, 0.070, 0.070, 0.955), (0.086 * S, 0.084 * S, 0.092 * S), bot_main))
-        bot_parts.append(add_sphere("bot_glute_R", sk(spec, -0.070, 0.070, 0.955), (0.086 * S, 0.084 * S, 0.092 * S), bot_main))
-        bot_parts.append(add_sphere("bot_crotch", sk(spec, 0, -0.012, 0.935), (0.136 * S * (hw / 0.095), 0.114 * S, 0.120 * S), bot_main))
-        bot_parts.append(add_sphere("bot_front", sk(spec, 0, -0.015, 0.99), (0.158 * S * (hw / 0.095), 0.114 * S, 0.112 * S), bot_main))
-        bot_parts.append(add_sphere("bot_waist", sk(spec, 0, 0.0, waist_top - 0.03), (0.150 * S * wst + 0.012 * S, 0.112 * S, 0.075 * S), bot_main))
+        waist_top = 1.050 if bottom in ("leggings", "track") else 1.030
+        pelvis_r = 0.160 if bottom in ("leggings", "track") else 0.170
+        bot_parts.append(add_sphere("bot_pelvis", sk(spec, 0, 0.008, 0.978), (pelvis_r * S * (hw / 0.095), 0.118 * S, 0.122 * S), bot_main))
+        bot_parts.append(add_sphere("bot_glute_L", sk(spec, 0.064, 0.064, 0.948), (0.082 * S, 0.080 * S, 0.088 * S), bot_main))
+        bot_parts.append(add_sphere("bot_glute_R", sk(spec, -0.064, 0.064, 0.948), (0.082 * S, 0.080 * S, 0.088 * S), bot_main))
+        bot_parts.append(add_sphere("bot_crotch", sk(spec, 0, -0.012, 0.932), (0.130 * S * (hw / 0.095), 0.110 * S, 0.116 * S), bot_main))
+        bot_parts.append(add_sphere("bot_front", sk(spec, 0, -0.014, 0.985), (0.150 * S * (hw / 0.095), 0.110 * S, 0.108 * S), bot_main))
+        bot_parts.append(add_sphere("bot_waist", sk(spec, 0, 0.0, waist_top - 0.03), (0.142 * S * wst + 0.012 * S, 0.108 * S, 0.072 * S), bot_main))
         for side, sx in (("L", 1), ("R", -1)):
             hx = hw * sx
-            hipj = Vector(sk(spec, hx, 0.0, 0.92))
-            knee = Vector(sk(spec, hx + 0.006 * sx, 0.0, 0.50))
-            ankle = Vector(sk(spec, hx + 0.006 * sx, 0.006, 0.095))
+            hipj = Vector(sk(spec, hx, 0.0, 0.928))
+            knee = Vector(sk(spec, hx + 0.004 * sx, 0.0, 0.512))
+            ankle = Vector(sk(spec, hx + 0.004 * sx, 0.008, 0.100))
             if bottom == "cargo":
-                r_h, r_k, r_a = 0.102, 0.086, 0.066
+                r_h, r_k, r_a = 0.100, 0.082, 0.062
                 bot_parts += add_capsule(f"bot_thigh_{side}", hipj, knee, r_h * S, r_k * S, bot_main, vertices=24)
                 bot_parts += add_capsule(f"bot_shin_{side}", knee, ankle, r_k * S, r_a * S, bot_main, vertices=24)
-                px = (hx + 0.072 * sx)
+                px = (hx + 0.070 * sx)
                 bot_parts.append(add_cube(f"cargo_pocket_{side}", sk(spec, px, -0.015, 0.72),
-                                          (0.055 * S, 0.12 * S, 0.14 * S), bot_main, bevel=0.018 * S))
+                                          (0.050 * S, 0.11 * S, 0.13 * S), bot_main, bevel=0.016 * S))
                 band = add_torus(f"TRIM_ankle_{side}", (ankle.x, ankle.y, ankle.z + 0.015), r_a * S * 1.07, 0.011 * S,
                                  mats["bottom_trim"], seg=24, ring=8)
                 trims.append(band)
             elif bottom == "wide":
-                r_h, r_k, r_a = 0.100, 0.096, 0.110
+                r_h, r_k, r_a = 0.098, 0.092, 0.105
                 bot_parts += add_capsule(f"bot_thigh_{side}", hipj, knee, r_h * S, r_k * S, bot_main, vertices=24)
                 bot_parts += add_capsule(f"bot_shin_{side}", knee, ankle, r_k * S, r_a * S, bot_main, vertices=24)
-                band = add_torus(f"TRIM_hem_leg_{side}", (ankle.x, ankle.y, 0.145), r_a * S * 0.99, 0.012 * S,
+                band = add_torus(f"TRIM_hem_leg_{side}", (ankle.x, ankle.y, 0.140), r_a * S * 0.99, 0.012 * S,
                                  mats["bottom_trim"], seg=28, ring=8)
                 trims.append(band)
             else:  # leggings / track
-                r_h, r_k, r_a = 0.094, 0.062, 0.043
+                r_h, r_k, r_a = 0.092, 0.060, 0.042
                 bot_parts += add_capsule(f"bot_thigh_{side}", hipj, knee, r_h * S, r_k * S, bot_main, vertices=24)
                 bot_parts += add_capsule(f"bot_shin_{side}", knee, ankle, r_k * S, r_a * S, bot_main, vertices=24)
                 band = add_torus(f"TRIM_ankle_{side}", (ankle.x, ankle.y, ankle.z + 0.012), r_a * S * 1.06, 0.010 * S,
                                  mats["bottom_trim"], seg=24, ring=8)
                 trims.append(band)
-        ring("TRIM_waist", sk(spec, 0, 0.0, waist_top - 0.012), (0.151 * S * wst + 0.012 * S), 0.013 * S,
-             mats["bottom_trim"], 0.745)
+        ring("TRIM_waist", sk(spec, 0, 0.0, waist_top - 0.012), (0.142 * S * wst + 0.012 * S), 0.013 * S,
+             mats["bottom_trim"], 0.75)
 
     # =================== SHOES ===================
     shoes = []
     for side, sx in (("L", 1), ("R", -1)):
-        hx = hw * sx + 0.006 * sx
+        hx = hw * sx + 0.004 * sx
         cx = hx
         if spec.get("shoes") == "heels":
-            # red-soled stiletto pumps
-            shoes.append(add_cube(f"heel_toesole_{side}", sk(spec, cx, -0.100, 0.016), (0.072 * S, 0.170 * S, 0.014 * S),
-                                  mats["shoe_trim"], bevel=0.020 * S))
-            shoes.append(add_sphere(f"heel_arch_{side}", sk(spec, cx, -0.010, 0.055), (0.034 * S, 0.088 * S, 0.028 * S), mats["shoe_main"]))
-            shoes.append(add_sphere(f"heel_vamp_{side}", sk(spec, cx, -0.092, 0.046), (0.036 * S, 0.075 * S, 0.026 * S), mats["shoe_main"]))
-            shoes.append(add_sphere(f"heel_toe_{side}", sk(spec, cx, -0.170, 0.036), (0.028 * S, 0.055 * S, 0.020 * S), mats["shoe_main"]))
-            shoes.append(add_sphere(f"heel_counter_{side}", sk(spec, cx, 0.020, 0.080), (0.032 * S, 0.038 * S, 0.042 * S), mats["shoe_main"]))
-            shoes.append(add_cone(f"heel_spike_{side}", sk(spec, cx, 0.022, 0.038), 0.0035 * S, 0.011 * S, 0.074 * S, mats["shoe_main"], vertices=12))
+            # refined red-soled stiletto pumps with a slim ankle strap
+            shoes.append(add_cube(f"heel_toesole_{side}", sk(spec, cx, -0.098, 0.014), (0.068 * S, 0.166 * S, 0.012 * S),
+                                  mats["shoe_trim"], bevel=0.018 * S))
+            shoes.append(add_sphere(f"heel_arch_{side}", sk(spec, cx, -0.008, 0.052), (0.032 * S, 0.086 * S, 0.026 * S), mats["shoe_main"]))
+            shoes.append(add_sphere(f"heel_vamp_{side}", sk(spec, cx, -0.088, 0.045), (0.034 * S, 0.070 * S, 0.024 * S), mats["shoe_main"]))
+            shoes.append(add_sphere(f"heel_toe_{side}", sk(spec, cx, -0.162, 0.034), (0.027 * S, 0.052 * S, 0.019 * S), mats["shoe_main"]))
+            shoes.append(add_sphere(f"heel_counter_{side}", sk(spec, cx, 0.020, 0.078), (0.031 * S, 0.037 * S, 0.040 * S), mats["shoe_main"]))
+            shoes.append(add_cone(f"heel_spike_{side}", sk(spec, cx, 0.022, 0.038), 0.0035 * S, 0.010 * S, 0.072 * S, mats["shoe_main"], vertices=12))
             shoes.append(add_sphere(f"heel_tip_{side}", sk(spec, cx, 0.022, 0.003), (0.006 * S, 0.006 * S, 0.004 * S), mats["shoe_trim"], 10, 8))
+            shoes.append(add_torus(f"heel_strap_{side}", sk(spec, cx, 0.006, 0.112), 0.0355 * S, 0.0055 * S, mats["shoe_main"]))
+            shoes.append(add_cube(f"heel_buckle_{side}", sk(spec, cx + 0.034 * sx, 0.006, 0.112),
+                                  (0.007 * S, 0.012 * S, 0.012 * S), mats["shoe_accent"], bevel=0.002 * S))
         else:
-            cy = -0.065
-            shoes.append(add_cube(f"shoe_sole_{side}", sk(spec, cx, cy - 0.020, 0.016), (0.104 * S, 0.292 * S, 0.032 * S),
+            cy = -0.062
+            shoes.append(add_cube(f"shoe_sole_{side}", sk(spec, cx, cy - 0.020, 0.016), (0.100 * S, 0.282 * S, 0.030 * S),
                                   mats["sole"], bevel=0.024 * S))
-            shoes.append(add_cube(f"shoe_midsole_{side}", sk(spec, cx, cy - 0.020, 0.038), (0.100 * S, 0.274 * S, 0.024 * S),
+            shoes.append(add_cube(f"shoe_midsole_{side}", sk(spec, cx, cy - 0.020, 0.036), (0.096 * S, 0.266 * S, 0.022 * S),
                                   mats["shoe_trim"], bevel=0.020 * S))
-            shoes.append(add_sphere(f"shoe_upper_{side}", sk(spec, cx, cy + 0.004, 0.070), (0.050 * S, 0.130 * S, 0.057 * S), mats["shoe_main"]))
-            shoes.append(add_sphere(f"shoe_toe_{side}", sk(spec, cx, cy - 0.102, 0.058), (0.045 * S, 0.055 * S, 0.043 * S), mats["shoe_trim"]))
-            shoes.append(add_sphere(f"shoe_heel_{side}", sk(spec, cx, cy + 0.094, 0.080), (0.045 * S, 0.047 * S, 0.064 * S), mats["shoe_main"]))
-            shoes.append(add_sphere(f"shoe_tongue_{side}", sk(spec, cx, cy + 0.022, 0.102), (0.030 * S, 0.055 * S, 0.033 * S), mats["shoe_accent"]))
-            shoes.append(add_torus(f"shoe_collar_{side}", sk(spec, cx, cy + 0.078, 0.114), 0.043 * S, 0.013 * S, mats["shoe_main"]))
+            shoes.append(add_sphere(f"shoe_upper_{side}", sk(spec, cx, cy + 0.004, 0.066), (0.048 * S, 0.126 * S, 0.054 * S), mats["shoe_main"]))
+            shoes.append(add_sphere(f"shoe_toe_{side}", sk(spec, cx, cy - 0.098, 0.056), (0.043 * S, 0.052 * S, 0.041 * S), mats["shoe_trim"]))
+            shoes.append(add_sphere(f"shoe_heel_{side}", sk(spec, cx, cy + 0.090, 0.078), (0.043 * S, 0.045 * S, 0.062 * S), mats["shoe_main"]))
+            shoes.append(add_sphere(f"shoe_tongue_{side}", sk(spec, cx, cy + 0.020, 0.100), (0.029 * S, 0.052 * S, 0.031 * S), mats["shoe_accent"]))
+            shoes.append(add_torus(f"shoe_collar_{side}", sk(spec, cx, cy + 0.076, 0.110), 0.042 * S, 0.012 * S, mats["shoe_main"]))
             for li in range(3):
-                ly = cy - 0.058 + li * 0.034
-                shoes.append(add_cylinder(f"shoe_lace_{side}_{li}", sk(spec, cx, ly, 0.112 - li * 0.008),
-                                          0.0055 * S, 0.056 * S, mats["shoe_trim"], rot=(0, math.radians(90), 0), vertices=8))
-    return top_parts, top_trim_parts, bot_parts, bot_stockings, shoes, trims
+                ly = cy - 0.056 + li * 0.032
+                shoes.append(add_cylinder(f"shoe_lace_{side}_{li}", sk(spec, cx, ly, 0.110 - li * 0.007),
+                                          0.0052 * S, 0.054 * S, mats["shoe_trim"], rot=(0, math.radians(90), 0), vertices=8))
+    return top_parts, top_trim_parts, sleeve_parts, bot_parts, bot_stockings, shoes, trims
 
 
 def _build_hair_and_face(spec, mats):
-    """Head-rigid detail: eyes, lids, brows, lashes, lips, designed hair."""
+    """Head-rigid detail: appealing stylised-real face, lashes, brows, lips and layered hair."""
     S = spec["height"] / 1.68
     objs = []
     skin = mats["skin"]
-    # almond eyes set into the face with sculpted lids (East Asian features)
-    for sx in (1, -1):
-        ex = 0.033 * sx
-        objs.append(add_sphere(f"eye_white_{sx}", sk(spec, ex, -0.0885, 1.632),
-                               (0.0155 * S, 0.010 * S, 0.0112 * S), mats["eye_white"], 24, 14))
-        objs.append(add_sphere(f"iris_{sx}", sk(spec, ex, -0.0960, 1.632),
-                               (0.0076 * S, 0.0042 * S, 0.0078 * S), mats["iris"], 20, 12))
-        objs.append(add_sphere(f"pupil_{sx}", sk(spec, ex, -0.0982, 1.632),
-                               (0.0034 * S, 0.0020 * S, 0.0036 * S), mats["pupil"], 16, 10))
-        objs.append(add_sphere(f"glint_{sx}", sk(spec, ex - 0.0028 * sx, -0.1000, 1.6340),
-                               (0.0013 * S, 0.0009 * S, 0.0013 * S), mats["eye_white"], 10, 8))
-        objs.append(add_sphere(f"lid_upper_{sx}", sk(spec, ex, -0.0935, 1.6415),
-                               (0.0190 * S, 0.0095 * S, 0.0068 * S), skin, 20, 12))
-        objs.append(add_sphere(f"lid_lower_{sx}", sk(spec, ex, -0.0928, 1.6215),
-                               (0.0165 * S, 0.0075 * S, 0.0038 * S), skin, 20, 12))
-        # soft epicanthic inner corner
-        objs.append(add_sphere(f"lid_inner_{sx}", sk(spec, sx * 0.0155, -0.0965, 1.6290),
-                               (0.0065 * S, 0.0055 * S, 0.0052 * S), skin, 16, 10))
-        # extended eyeliner flick at the outer corner
-        objs.append(add_tube_curve(f"lash_{sx}", [[
-            sk(spec, ex - 0.0165 * sx, -0.0988, 1.6380),
-            sk(spec, ex, -0.1030, 1.6428),
-            sk(spec, ex + 0.0180 * sx, -0.0988, 1.6400),
-            sk(spec, ex + 0.0230 * sx, -0.0950, 1.6435),
-        ]], 0.0017 * S, mats["lash"]))
-        objs.append(add_tube_curve(f"brow_{sx}", [[
-            sk(spec, ex - 0.020 * sx, -0.0940, 1.6570),
-            sk(spec, ex + 0.004 * sx, -0.0995, 1.6605),
-            sk(spec, ex + 0.024 * sx, -0.0945, 1.6560),
-        ]], 0.0024 * S, mats["brow"]))
-    # lips (soft, refined)
-    objs.append(add_sphere("lip_upper_L", sk(spec, 0.0075, -0.1020, 1.5635),
-                           (0.0105 * S, 0.0058 * S, 0.0038 * S), mats["lip"]))
-    objs.append(add_sphere("lip_upper_R", sk(spec, -0.0075, -0.1020, 1.5635),
-                           (0.0105 * S, 0.0058 * S, 0.0038 * S), mats["lip"]))
-    objs.append(add_sphere("lip_lower", sk(spec, 0, -0.1030, 1.5570),
-                           (0.0145 * S, 0.0068 * S, 0.0052 * S), mats["lip"]))
-
     hair = mats["hair"]
     hi = mats["hair_hi"]
     style = spec["hair_style"]
 
-    # single scalp cap (shared base); hair is pulled back/side-parted per style
-    if style != "bob":
-        cap = add_sphere("hair_cap", sk(spec, 0, 0.014, 1.648),
-                         (0.099 * S, 0.104 * S, 0.109 * S), hair, 32, 18)
-        objs.append(cap)
+    def strand(name, pts, r, mat=None, radii=None, res=3):
+        objs.append(add_tube_curve(name, [pts], r * S, mat or hair, resolution=res, bevel_res=2, radii=radii))
 
-    def strand(name, pts, r, m=None, res=3):
-        objs.append(add_tube_curve(name, [pts], r * S, m or hair, resolution=res))
+    # ---------------- eyes ----------------
+    for sx in (1, -1):
+        ex = 0.0335 * sx
+        objs.append(add_sphere(f"eye_white_{sx}", sk(spec, ex, -0.0855, 1.6335),
+                               (0.0190 * S, 0.0088 * S, 0.0122 * S), mats["eye_white"], 28, 16))
+        objs.append(add_sphere(f"iris_{sx}", sk(spec, ex, -0.0920, 1.6335),
+                               (0.0090 * S, 0.0038 * S, 0.0094 * S), mats["iris"], 24, 14))
+        objs.append(add_sphere(f"pupil_{sx}", sk(spec, ex, -0.0942, 1.6335),
+                               (0.0042 * S, 0.0018 * S, 0.0044 * S), mats["pupil"], 18, 10))
+        objs.append(add_sphere(f"glint_{sx}", sk(spec, ex - 0.0026 * sx, -0.0956, 1.6362),
+                               (0.0018 * S, 0.0010 * S, 0.0018 * S), mats["eye_white"], 10, 8))
+        # thin sculpted lids sitting above/below the eye (never covering the iris)
+        objs.append(add_sphere(f"lid_upper_{sx}", sk(spec, ex, -0.0890, 1.6434),
+                               (0.0212 * S, 0.0085 * S, 0.0068 * S), skin, 24, 14))
+        objs.append(add_sphere(f"lid_lower_{sx}", sk(spec, ex, -0.0884, 1.6232),
+                               (0.0178 * S, 0.0070 * S, 0.0034 * S), skin, 22, 12))
+        objs.append(add_sphere(f"lid_inner_{sx}", sk(spec, sx * 0.0158, -0.0912, 1.6300),
+                               (0.0060 * S, 0.0050 * S, 0.0052 * S), skin, 16, 10))
+        # upper lash line with a lifted wing
+        strand(f"lash_{sx}", [
+            sk(spec, ex - 0.0170 * sx, -0.0938, 1.6388),
+            sk(spec, ex - 0.0010 * sx, -0.0978, 1.6434),
+            sk(spec, ex + 0.0160 * sx, -0.0944, 1.6410),
+            sk(spec, ex + 0.0245 * sx, -0.0900, 1.6448),
+        ], 0.0023, mats["lash"], radii=[0.45, 1.0, 0.95, 0.15])
+        strand(f"lash_low_{sx}", [
+            sk(spec, ex - 0.0125 * sx, -0.0932, 1.6242),
+            sk(spec, ex + 0.0020 * sx, -0.0956, 1.6228),
+            sk(spec, ex + 0.0155 * sx, -0.0918, 1.6252),
+        ], 0.0008, mats["lash"], radii=[0.4, 0.8, 0.2])
+        # soft crease shadow above the eye
+        strand(f"crease_{sx}", [
+            sk(spec, ex - 0.0150 * sx, -0.0922, 1.6478),
+            sk(spec, ex + 0.0010 * sx, -0.0956, 1.6518),
+            sk(spec, ex + 0.0170 * sx, -0.0918, 1.6492),
+        ], 0.0014, mats["skin_deep"], radii=[0.3, 1.0, 0.2])
+        # arched brow
+        strand(f"brow_{sx}", [
+            sk(spec, ex - 0.0195 * sx, -0.0900, 1.6552),
+            sk(spec, ex + 0.0010 * sx, -0.0956, 1.6618),
+            sk(spec, ex + 0.0230 * sx, -0.0902, 1.6572),
+        ], 0.0026, mats["brow"], radii=[0.45, 1.0, 0.25])
+
+    # ---------------- lips ----------------
+    objs.append(add_sphere("lip_upper_L", sk(spec, 0.0072, -0.0918, 1.5560),
+                           (0.0112 * S, 0.0058 * S, 0.0042 * S), mats["lip"], 20, 12))
+    objs.append(add_sphere("lip_upper_R", sk(spec, -0.0072, -0.0918, 1.5560),
+                           (0.0112 * S, 0.0058 * S, 0.0042 * S), mats["lip"], 20, 12))
+    objs.append(add_sphere("lip_lower", sk(spec, 0, -0.0926, 1.5495),
+                           (0.0145 * S, 0.0066 * S, 0.0056 * S), mats["lip"], 22, 14))
+
+    # ---------------- hair base ----------------
+    objs.append(add_sphere("hair_cap", sk(spec, 0, 0.014, 1.650),
+                           (0.084 * S, 0.092 * S, 0.090 * S), hair, 32, 18))
+    objs.append(add_sphere("hair_crown", sk(spec, 0, 0.000, 1.700),
+                           (0.070 * S, 0.078 * S, 0.044 * S), hair, 28, 16))
 
     if style == "ponytail":
-        # sleek pulled-back hair with high ponytail
-        tie = Vector(sk(spec, 0, 0.100, 1.680))
-        objs.append(add_torus("hair_tie", tie, 0.034 * S, 0.011 * S, mats["top_accent"],
+        # sleek high ponytail: crown brushed back into a gold tie, long glossy waves
+        tie = Vector(sk(spec, 0, 0.100, 1.678))
+        objs.append(add_sphere("pony_root", sk(spec, 0, 0.108, 1.664),
+                               (0.040 * S, 0.040 * S, 0.046 * S), hair, 24, 14))
+        objs.append(add_torus("hair_tie", tie, 0.034 * S, 0.010 * S, mats["top_accent"],
                               rot=(math.radians(70), 0, 0)))
-        # ponytail: layered strands flowing from the tie
-        for k in range(28):
-            ang = k / 28.0 * math.pi * 2
-            rad = 0.016 + 0.012 * (k % 3) / 2.0
+        # brushed-back top strands from hairline to tie
+        for k in range(20):
+            u = k / 19.0
+            xx = (-0.070 + 0.140 * u)
             pts = []
-            for i in range(10):
-                u = i / 9.0
-                z = 1.672 - u * 0.66
-                y = 0.103 + 0.045 * math.sin(u * math.pi * 0.9) + 0.082 * u
-                wave = 0.018 * math.sin(u * 6.5 + k * 0.6) * (0.35 + u)
-                pts.append(sk(spec, math.cos(ang) * rad * (1 + 0.9 * u) + wave,
-                              y + math.sin(ang) * rad * 0.55, z))
-            strand(f"pony_strand_{k}", pts, 0.0125 * (1.05 - 0.45 * (k % 4) / 3.0),
-                   hair if k % 5 else hi, res=4)
-        for k in range(4):
+            for i in range(6):
+                t = i / 5.0
+                ang = 0.18 + t * 1.05
+                pts.append(sk(spec, xx * (1.0 - 0.75 * t), -0.074 + 0.170 * t,
+                              1.696 + 0.026 * math.sin(t * math.pi) - 0.030 * t))
+            strand(f"pony_crown_{k}", pts, 0.0095 * (1.0 - 0.35 * ((k % 3) / 2.0)),
+                   hair if k % 5 else hi, radii=[0.5, 1.0, 1.0, 0.95, 0.8, 0.5])
+        # face-framing curtain locks, swept out and down past the jaw
+        for side in (1, -1):
+            for k in range(3):
+                off = 0.008 * k
+                strand(f"pony_face_{side}_{k}", [
+                    sk(spec, side * (0.018 + off * 0.4), -0.072, 1.706),
+                    sk(spec, side * (0.062 + off), -0.078, 1.668),
+                    sk(spec, side * (0.079 + off), -0.062, 1.610),
+                    sk(spec, side * (0.076 + off), -0.046, 1.548),
+                    sk(spec, side * (0.088 + off), -0.022, 1.474),
+                    sk(spec, side * (0.104 + off), 0.004, 1.406),
+                ], 0.0078 - 0.0016 * k, hair if k else hi,
+                    radii=[0.45, 1.0, 1.0, 0.85, 0.55, 0.15])
+            for k in range(3):
+                strand(f"pony_wisp_{side}_{k}", [
+                    sk(spec, side * 0.070, -0.066, 1.686),
+                    sk(spec, side * (0.080 + 0.004 * k), -0.056, 1.640),
+                    sk(spec, side * (0.082 + 0.006 * k), -0.040, 1.590),
+                ], 0.0026, hair, radii=[0.6, 0.9, 0.15])
+        # long wavy ponytail made of tapered layered strands
+        for k in range(58):
+            ang = k / 58.0 * math.pi * 2
+            rad = 0.010 + 0.016 * ((k * 7) % 5) / 4.0
+            xoff = math.cos(ang) * rad
+            yoff = 0.10 + math.sin(ang) * rad * 0.6
             pts = []
-            for i in range(9):
-                u = i / 8.0
-                pts.append(sk(spec, 0.012 * math.sin(u * 5 + k),
-                              0.108 + 0.045 * math.sin(u * math.pi * 0.9) + 0.080 * u,
-                              1.670 - u * 0.64))
-            strand(f"pony_core_{k}", pts, 0.023, hair, res=4)
+            for i in range(11):
+                u = i / 10.0
+                z = 1.668 - u * 0.66
+                y = yoff + 0.052 * math.sin(u * math.pi * 0.85) + 0.070 * u
+                wave = 0.022 * math.sin(u * 7.0 + k * 0.42) * (0.25 + u)
+                pts.append(sk(spec, xoff * (1.0 + 1.0 * u) + wave, y, z))
+            strand(f"pony_strand_{k}", pts, 0.0058 + 0.0030 * ((k * 3) % 4) / 3.0,
+                   hair if k % 5 else hi,
+                   radii=[0.8, 1.0, 1.0, 0.95, 0.85, 0.75, 0.62, 0.48, 0.34, 0.2, 0.06])
+        # subtle gold hoop earrings
+        for side in (1, -1):
+            objs.append(add_torus(f"earring_{side}", sk(spec, side * 0.085, 0.004, 1.586),
+                                  0.011 * S, 0.0022 * S, mats["top_accent"],
+                                  rot=(0, math.radians(90), 0)))
+
     elif style == "long_straight":
-        # sleek long dark hair with curtain bangs
-        objs.append(add_sphere("hair_back", sk(spec, 0, 0.105, 1.385),
-                               (0.100 * S, 0.050 * S, 0.300 * S), hair, 28, 18))
-        for k in range(11):
-            xk = (-0.086 + 0.172 * k / 10.0)
+        objs.append(add_sphere("hair_back", sk(spec, 0, 0.088, 1.420),
+                               (0.098 * S, 0.056 * S, 0.290 * S), hair, 28, 18))
+        # center-parted curtain bangs framing the forehead and cheekbones
+        for side in (1, -1):
+            objs.append(add_sphere(f"curtain_{side}", sk(spec, side * 0.048, -0.060, 1.684),
+                                   (0.044 * S, 0.030 * S, 0.046 * S), hair, 24, 14))
+            for k in range(4):
+                strand(f"long_front_{side}_{k}", [
+                    sk(spec, side * (0.016 + 0.006 * k), -0.070, 1.712),
+                    sk(spec, side * (0.052 + 0.008 * k), -0.074, 1.678),
+                    sk(spec, side * (0.074 + 0.010 * k), -0.058, 1.622),
+                    sk(spec, side * (0.080 + 0.012 * k), -0.040, 1.556),
+                    sk(spec, side * (0.090 + 0.012 * k), -0.016, 1.478),
+                ], 0.0095 - 0.0012 * k, hair if k % 3 else hi,
+                    radii=[0.4, 1.0, 0.95, 0.75, 0.2])
+        for k in range(26):
+            xk = (-0.086 + 0.172 * k / 25.0)
+            side = 1 if xk >= 0 else -1
             pts = []
-            for i in range(7):
-                u = i / 6.0
-                z = 1.64 - u * 0.58
-                pts.append(sk(spec, xk * (1 + 0.16 * u), 0.153 + 0.014 * math.sin(u * 3 + k), z))
-            strand(f"long_back_strand_{k}", pts, 0.0090, hair if k % 5 else hi, res=4)
-        for side in (1, -1):
-            for k in range(2):
-                pts = []
-                for i in range(6):
-                    u = i / 5.0
-                    pts.append(sk(spec, side * (0.086 + 0.030 * u + k * 0.010),
-                                  -0.030 + 0.085 * u, 1.65 - 0.40 * u))
-                strand(f"long_front_{side}_{k}", pts, 0.0095, hair if k % 2 else hi, res=4)
-            # solid curtain-bang sweep framing the forehead
-            objs.append(add_sphere(f"curtain_{side}", sk(spec, side * 0.052, -0.082, 1.680),
-                                   (0.044 * S, 0.026 * S, 0.062 * S), hair, 24, 14))
+            for i in range(8):
+                u = i / 7.0
+                z = 1.66 - u * 0.62
+                pts.append(sk(spec, xk * (1.05 + 0.22 * u) + side * 0.02 * u,
+                              0.118 + 0.030 * math.sin(u * 3.4 + k * 0.3), z))
+            strand(f"long_back_strand_{k}", pts, 0.0105 - 0.0025 * ((k * 5) % 3) / 2.0,
+                   hair if k % 5 else hi,
+                   radii=[0.8, 1.0, 1.0, 0.95, 0.85, 0.65, 0.4, 0.08])
+
     elif style == "bob":
-        # chin-length bob with a clean straight fringe
-        objs.append(add_sphere("bob_volume", sk(spec, 0, 0.014, 1.612),
-                               (0.108 * S, 0.103 * S, 0.130 * S), hair, 30, 18))
+        objs.append(add_sphere("bob_shell", sk(spec, 0, 0.030, 1.612),
+                               (0.100 * S, 0.090 * S, 0.118 * S), hair, 30, 18))
         for side in (1, -1):
-            objs.append(add_sphere(f"bob_side_{side}", sk(spec, side * 0.078, -0.030, 1.592),
-                                   (0.036 * S, 0.062 * S, 0.108 * S), hair, 24, 14))
-        objs.append(add_sphere("bob_fringe", sk(spec, 0, -0.076, 1.698),
-                               (0.076 * S, 0.032 * S, 0.042 * S), hair, 28, 16))
-        for k in range(6):
-            xk = -0.058 + 0.116 * k / 5.0
-            strand(f"bob_fringe_detail_{k}", [sk(spec, xk, -0.104, 1.706),
-                                              sk(spec, xk * 0.98, -0.108, 1.672),
-                                              sk(spec, xk * 0.95, -0.106, 1.656)], 0.0032, hi if k % 3 == 0 else hair)
-        for k in range(10):
-            ang = -1.25 + 2.50 * k / 9.0
-            xk = 0.094 * math.sin(ang)
-            yy = 0.014 + 0.098 * math.cos(ang) * 0.72
-            strand(f"bob_end_{k}", [sk(spec, xk * 1.02, yy, 1.532),
-                                    sk(spec, xk * 1.03, yy - 0.004, 1.495),
-                                    sk(spec, xk * 1.00, yy + 0.004, 1.468)], 0.0075, hair if k % 4 else hi)
+            objs.append(add_sphere(f"bob_side_{side}", sk(spec, side * 0.078, -0.008, 1.588),
+                                   (0.030 * S, 0.058 * S, 0.096 * S), hair, 24, 14))
+        objs.append(add_sphere("bob_fringe", sk(spec, 0, -0.060, 1.692),
+                               (0.074 * S, 0.030 * S, 0.036 * S), hair, 28, 16))
+        for k in range(7):
+            xk = -0.060 + 0.120 * k / 6.0
+            strand(f"bob_fringe_{k}", [
+                sk(spec, xk, -0.076, 1.712),
+                sk(spec, xk * 0.98, -0.090, 1.682),
+                sk(spec, xk * 0.95, -0.088, 1.658),
+            ], 0.0042, hi if k % 3 == 0 else hair, radii=[0.6, 1.0, 0.15])
+        for k in range(14):
+            ang = -1.30 + 2.60 * k / 13.0
+            xk = 0.090 * math.sin(ang)
+            yy = 0.030 + 0.094 * math.cos(ang) * 0.70
+            strand(f"bob_end_{k}", [
+                sk(spec, xk, yy, 1.556),
+                sk(spec, xk * 1.03, yy - 0.006, 1.512),
+                sk(spec, xk * 0.99, yy + 0.006, 1.472),
+            ], 0.0088, hair if k % 4 else hi, radii=[0.9, 1.0, 0.2])
+
     else:  # waves
-        # long side-parted waves
-        objs.append(add_sphere("wave_back", sk(spec, 0, 0.105, 1.380),
-                               (0.105 * S, 0.054 * S, 0.320 * S), hair, 28, 18))
-        objs.append(add_sphere("wave_fringe", sk(spec, 0.040, -0.078, 1.688),
-                               (0.066 * S, 0.030 * S, 0.046 * S), hair, 24, 14))
-        for k in range(4):
-            strand(f"wave_fringe_detail_{k}", [sk(spec, 0.014 + k * 0.016, -0.104, 1.700),
-                                               sk(spec, 0.050 + k * 0.015, -0.106, 1.674),
-                                               sk(spec, 0.082 + k * 0.012, -0.094, 1.652)], 0.0032, hi if k == 0 else hair)
-        for k in range(16):
-            base_x = (-0.094 + 0.188 * k / 15.0)
+        objs.append(add_sphere("wave_back", sk(spec, 0, 0.090, 1.410),
+                               (0.102 * S, 0.058 * S, 0.310 * S), hair, 28, 18))
+        objs.append(add_sphere("wave_fringe", sk(spec, 0.038, -0.058, 1.690),
+                               (0.070 * S, 0.032 * S, 0.042 * S), hair, 24, 14))
+        for side in (1, -1):
+            for k in range(3):
+                strand(f"wave_fringe_{side}_{k}", [
+                    sk(spec, side * (0.014 + 0.010 * k), -0.064, 1.712),
+                    sk(spec, side * (0.050 + 0.012 * k), -0.072, 1.680),
+                    sk(spec, side * (0.076 + 0.014 * k), -0.052, 1.622),
+                    sk(spec, side * (0.084 + 0.016 * k), -0.030, 1.552),
+                ], 0.0082, hair if k else hi, radii=[0.4, 1.0, 0.9, 0.2])
+        for k in range(28):
+            base_x = (-0.094 + 0.188 * k / 27.0)
             side = 1 if base_x >= 0 else -1
             pts = []
             for i in range(9):
                 u = i / 8.0
-                wave = 0.032 * math.sin(u * 6.5 + k * 0.5) * (0.3 + u)
-                z = 1.65 - u * 0.55
-                pts.append(sk(spec, base_x * (1 + 0.24 * u) + wave + side * 0.02 * u,
-                              0.152 + 0.026 * math.cos(u * 5.5 + k * 0.4), z))
-            strand(f"wave_back_strand_{k}", pts, 0.0115, hair if k % 5 else hi, res=4)
-        for side in (1, -1):
-            for k in range(3):
-                pts = []
-                for i in range(8):
-                    u = i / 7.0
-                    wave = 0.024 * math.sin(u * 6.0 + k)
-                    pts.append(sk(spec, side * (0.094 + 0.034 * u + k * 0.011) + wave,
-                                  -0.018 + 0.080 * u, 1.63 - 0.46 * u))
-                strand(f"wave_lock_{side}_{k}", pts, 0.0125, hair if k % 3 else hi, res=4)
+                wave = 0.034 * math.sin(u * 6.2 + k * 0.38) * (0.25 + u)
+                z = 1.66 - u * 0.60
+                pts.append(sk(spec, base_x * (1.06 + 0.26 * u) + wave + side * 0.016 * u,
+                              0.118 + 0.030 * math.cos(u * 5.2 + k * 0.3), z))
+            strand(f"wave_back_strand_{k}", pts, 0.0100 - 0.0022 * ((k * 3) % 3) / 2.0,
+                   hair if k % 5 else hi,
+                   radii=[0.8, 1.0, 1.0, 0.95, 0.85, 0.68, 0.46, 0.26, 0.06])
+
     return objs
 
 
@@ -748,15 +805,15 @@ def _add_jiggle_shape_keys(mesh_obj, spec):
     keys = []
     specs = []
 
-    bcen = [(0.074 * S, -0.082 * S, 1.288 * S), (-0.074 * S, -0.082 * S, 1.288 * S)]
-    brad = (0.060 * bust * S * 1.85, 0.066 * bust * S * 1.85, 0.066 * bust * S * 1.85)
-    b_amp = (0.048 if curvy else 0.030) * S
+    bcen = [(0.066 * S, -0.076 * S, 1.282 * S), (-0.066 * S, -0.076 * S, 1.282 * S)]
+    brad = (0.054 * bust * S * 1.85, 0.058 * bust * S * 1.85, 0.058 * bust * S * 1.85)
+    b_amp = (0.044 if curvy else 0.028) * S
     specs.append(("jiggle_bust", (0.0, -0.42, 0.38), bcen, brad, b_amp))
     specs.append(("jiggle_bust_side", (0.55, 0.0, 0.05), bcen, brad, b_amp * 0.85))
 
-    gcen = [(0.070 * S, 0.070 * S, 0.952 * S), (-0.070 * S, 0.070 * S, 0.952 * S)]
-    grad = (0.078 * glute_m * S * 1.75, 0.078 * glute_m * S * 1.75, 0.090 * glute_m * S * 1.75)
-    g_amp = (0.050 if curvy else 0.032) * S
+    gcen = [(0.064 * S, 0.064 * S, 0.944 * S), (-0.064 * S, 0.064 * S, 0.944 * S)]
+    grad = (0.074 * glute_m * S * 1.75, 0.074 * glute_m * S * 1.75, 0.084 * glute_m * S * 1.75)
+    g_amp = (0.048 if curvy else 0.030) * S
     specs.append(("jiggle_glute", (0.0, 0.32, 0.36), gcen, grad, g_amp))
     specs.append(("jiggle_glute_side", (0.55, 0.0, 0.02), gcen, grad, g_amp * 0.85))
 
@@ -822,6 +879,32 @@ def prune_hidden_body(body_obj, spec):
         p.use_smooth = True
 
 
+def bind_torso_override(mesh_obj, S):
+    """Keep torso skin locked to hips/spine/chest so arms never drag it through the corset."""
+    vgs = {vg.name: vg for vg in mesh_obj.vertex_groups}
+    names = list(vgs.keys())
+    for v in mesh_obj.data.vertices:
+        x, y, z = v.co.x / S, v.co.y / S, v.co.z / S
+        ax = abs(x)
+        if 0.92 < z < 1.36 and ax < 0.150 and abs(y) < 0.130:
+            for nm in names:
+                if nm not in ("hips", "spine", "chest"):
+                    vgs[nm].remove([v.index])
+            if z <= 1.03:
+                ws = {"hips": 1.0}
+            elif z < 1.15:
+                t = (z - 1.03) / 0.12
+                ws = {"hips": 1.0 - t, "spine": t}
+            elif z < 1.28:
+                t = (z - 1.15) / 0.13
+                ws = {"spine": 1.0 - t, "chest": t}
+            else:
+                ws = {"chest": 1.0}
+            for nm, w in ws.items():
+                if w > 1e-4:
+                    vgs[nm].add([v.index], w, 'REPLACE')
+
+
 def build_character(spec, collection="01_CHARACTERS_HERO"):
     """Build one complete dancer: body, clothing, sneakers, face details, hair, rig."""
     S = spec["height"] / 1.68
@@ -859,7 +942,7 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
             # black corset band around waist/lower ribs
             if z > 0.95 and z < 1.26 and ax < (0.215 if z < 1.06 else 0.185):
                 wc = sstep(0.96, 1.02, z) * (1.0 - sstep(1.20, 1.25, z))
-                f -= 0.30 * wc
+                f -= 0.31 * wc
             # front brief area
             if y < 0.06 and 0.85 < z < 1.07 and ax < 0.215:
                 wf = (1.0 - sstep(0.00, 0.05, y)) * sstep(0.86, 0.91, z) * (1.0 - sstep(1.01, 1.06, z))
@@ -867,72 +950,47 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
             # bust skin tucked under the satin cups
             if y < 0.04 and 1.20 < z < 1.40 and ax < 0.175:
                 wb = (1.0 - sstep(-0.01, 0.04, y)) * sstep(1.21, 1.26, z) * (1.0 - sstep(1.34, 1.39, z))
-                f -= 0.09 * wb
-            # upper back tucked under the corset back band so bent/reaching
-            # poses never push skin spikes through the black satin
+                f -= 0.12 * wb
+            # upper back tucked under the corset back band
             if y > 0.035 and 0.96 < z < 1.33 and ax < 0.165:
                 wbb = sstep(0.96, 1.01, z) * (1.0 - sstep(1.27, 1.33, z))
-                f -= 0.20 * wbb
+                f -= 0.22 * wbb
             # lower legs are inside the stockings
             if z < 0.72:
-                wl = 1.0 - sstep(0.58, 0.72, z)
-                f -= 0.32 * wl
+                wl = 1.0 - sstep(0.56, 0.72, z)
+                f -= 0.24 * wl
             if f < 0.98:
                 v.co.x *= f
                 v.co.y *= f
+
+    # every character binds its clean body surface with bone heat, then the
+    # garments inherit those smooth weights (no multi-shell heat failures and
+    # no webbing between raised sleeves and the torso)
+    arm = create_humanoid_armature(f"RIG_{spec['id']}", h=S,
+                                   shoulder_w=spec["shoulder"], hip_w=spec["hip"])
+    move_to_coll(arm, collection)
+    ok = parent_mesh_auto(body, arm)
+    if not ok:
+        print("BODY_WEIGHT_FALLBACK", spec["id"], "ok", ok)
+        fallback_skin(body, arm)
+    else:
+        fix_unweighted(body, arm)
+    if spec['id'] == 'lorrie':
+        bind_torso_override(body, S)
     else:
         prune_hidden_body(body, spec)
 
-    # Lorrie's multi-shell satin/stocking mesh is bound from the clean body
-    # surface (bone heat on the joined mesh failed on some Blender builds);
-    # the other dancers' loose hoodie/track garments use Blender's regular
-    # auto weights on the joined mesh, as before.
-    arm = None
-    if spec['id'] == 'lorrie':
-        arm = create_humanoid_armature(f"RIG_{spec['id']}", h=S,
-                                       shoulder_w=spec["shoulder"], hip_w=spec["hip"])
-        move_to_coll(arm, collection)
-        ok = parent_mesh_auto(body, arm)
-        if not ok:
-            print("BODY_WEIGHT_FALLBACK", spec["id"], "ok", ok)
-            fallback_skin(body, arm)
-        else:
-            fix_unweighted(body, arm)
-        # delete skin that sits under the opaque corset/brief/stockings so it
-        # can never poke through the satin shells when the torso bends
-        import bmesh
-        bm = bmesh.new()
-        bm.from_mesh(body.data)
-        kill = []
-        for f in bm.faces:
-            c = f.calc_center_median()
-            ax, y, z = abs(c.x) / S, c.y / S, c.z / S
-            hidden = False
-            if 0.99 < z < 1.242 and ax < 0.165:
-                hidden = True
-            if y > 0.01 and z < 1.312 and ax < 0.136:
-                hidden = True
-            if z < 0.675:
-                hidden = True
-            if hidden:
-                kill.append(f)
-        if kill:
-            bmesh.ops.delete(bm, geom=kill, context='FACES')
-            bm.to_mesh(body.data)
-        bm.free()
-
-    top_parts, top_trim_parts, bot_parts, bot_stockings, shoes, trims = _outfit_parts(spec, mats)
+    top_parts, top_trim_parts, sleeve_parts, bot_parts, bot_stockings, shoes, trims = _outfit_parts(spec, mats)
     if spec["top"] == "lingerie_corset":
-        # Separate red satin cups and black corset/straps unions: each stays
-        # one smooth single-material mesh, so there is no zig-zag seam where
-        # the colours meet.
+        # Separate red satin cups and black corset unions: each stays one
+        # smooth single-material mesh, so colours never share a jagged seam.
         top_pieces = []
         if top_parts:
             top_pieces.append(voxel_union(top_parts, f"CHR_{spec['id']}_Top_Cups",
-                                          voxel=0.0096 * S, smooth=4, decimate=0.56, mat=mats["top_main"]))
+                                          voxel=0.0090 * S, smooth=4, decimate=0.62, mat=mats["top_main"]))
         if top_trim_parts:
             top_pieces.append(voxel_union(top_trim_parts, f"CHR_{spec['id']}_Top_Corset",
-                                          voxel=0.0100 * S, smooth=4, decimate=0.54, mat=mats["top_trim"]))
+                                          voxel=0.0094 * S, smooth=4, decimate=0.6, mat=mats["top_trim"]))
         if len(top_pieces) > 1:
             top = join_objects(top_pieces, f"CHR_{spec['id']}_Top")
         else:
@@ -940,6 +998,14 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
     else:
         top = voxel_union(top_parts, f"CHR_{spec['id']}_Top",
                           voxel=0.0086 * spec["height"] / 1.68, smooth=3, decimate=0.72)
+        if sleeve_parts:
+            sl = voxel_union(sleeve_parts, f"CHR_{spec['id']}_Sleeves",
+                             voxel=0.0090 * spec["height"] / 1.68, smooth=2, decimate=0.72,
+                             mat=mats["top_main"])
+            for p in sl.data.polygons:
+                p.material_index = 0
+                p.use_smooth = True
+            top = join_objects([top, sl], f"CHR_{spec['id']}_Top")
 
         def top_chooser(c):
             S = spec["height"] / 1.68
@@ -972,9 +1038,9 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
         assign_materials(top, [mats["top_main"], mats["top_trim"], mats["top_accent"]], top_chooser)
 
     bot = voxel_union(bot_parts, f"CHR_{spec['id']}_Bottom",
-                      voxel=(0.0112 if spec["bottom"] == "lingerie_bottom" else 0.0086) * spec["height"] / 1.68,
+                      voxel=(0.0110 if spec["bottom"] == "lingerie_bottom" else 0.0086) * spec["height"] / 1.68,
                       smooth=(2 if spec["bottom"] == "lingerie_bottom" else 3),
-                      decimate=(0.30 if spec["bottom"] == "lingerie_bottom" else 0.72))
+                      decimate=(0.34 if spec["bottom"] == "lingerie_bottom" else 0.72))
 
     if spec["bottom"] == "lingerie_bottom":
         # black brief/thong shell, clean single material
@@ -985,7 +1051,7 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
             p.use_smooth = True
         if bot_stockings:
             st = voxel_union(bot_stockings, f"CHR_{spec['id']}_Stockings",
-                             voxel=0.0098 * S, smooth=3, decimate=0.48, mat=mats["stocking"])
+                             voxel=0.0096 * S, smooth=3, decimate=0.55, mat=mats["stocking"])
             for p in st.data.polygons:
                 p.material_index = 0
                 p.use_smooth = True
@@ -995,22 +1061,22 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
             S = spec["height"] / 1.68
             z = c.z / S
             ax = abs(c.x) / S
-            wb = 1.025 if spec["bottom"] in ("leggings", "track") else 1.000
+            wb = 1.020 if spec["bottom"] in ("leggings", "track") else 1.000
             if z > wb:
                 return 1
-            if z < 0.135:
+            if z < 0.130:
                 return 1
             return 0
         bot_mats = [mats["bottom_main"], mats["bottom_trim"], mats["bottom_accent"]]
         assign_materials(bot, bot_mats, bot_chooser)
 
     if spec['id'] == 'lorrie':
-        # satin corset/cups use a smooth height-based torso bind (no lateral
-        # hand/arm weights -> no poking fins when the torso twists); the
-        # brief/stockings follow the torso and leg bones from the body.
         skip_arms = ("shoulder", "upperarm", "forearm", "hand")
         bind_torso_smooth(top, arm, S)
         transfer_weights_nearest(body, bot, arm, exclude=skip_arms)
+    else:
+        transfer_weights_nearest(body, top, arm)
+        transfer_weights_nearest(body, bot, arm)
 
     # main deformable mesh: body + garments (body stays active so its clean
     # auto-weight armature modifier and groups win)
@@ -1021,16 +1087,6 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
     char_mesh.name = f"CHR_{spec['id']}_Body"
     bpy.context.scene.cursor.location = (0, 0, 0)
     bpy.ops.object.origin_set(type='ORIGIN_CURSOR')
-    if arm is None:
-        arm = create_humanoid_armature(f"RIG_{spec['id']}", h=S,
-                                       shoulder_w=spec["shoulder"], hip_w=spec["hip"])
-        move_to_coll(arm, collection)
-        ok = parent_mesh_auto(char_mesh, arm)
-        if not ok:
-            print("BODY_WEIGHT_FALLBACK", spec["id"], "ok", ok)
-            fallback_skin(char_mesh, arm)
-        else:
-            fix_unweighted(char_mesh, arm)
     char_mesh.modifiers[0].use_deform_preserve_volume = True
     move_to_coll(char_mesh, collection)
     jiggle_keys = _add_jiggle_shape_keys(char_mesh, spec)
@@ -1079,11 +1135,11 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
     wink = head_rigid.shape_key_add(name='Wink', from_mix=False)
     for v in head_rigid.data.vertices:
         x,y,z = v.co / S
-        if y < -.094 and 1.547 < z < 1.571:
-            smile.data[v.index].co.z += .005*S*(abs(x)/.019)**2
-            smile.data[v.index].co.x *= 1.14
-        if y < -.08 and .008 < x < .061 and 1.615 < z < 1.651:
-            wink.data[v.index].co.z = S*(1.631+.09*(z-1.631))
+        if y < -.082 and 1.541 < z < 1.565 and abs(x) < .030:
+            smile.data[v.index].co.z += .006*S*(abs(x)/.019)**2
+            smile.data[v.index].co.x *= 1.12
+        if y < -.080 and .008 < x < .060 and 1.616 < z < 1.652:
+            wink.data[v.index].co.z = S*(1.6335+.06*(z-1.6335))
     for p in head_rigid.data.polygons:
         p.use_smooth = True
     vg = head_rigid.vertex_groups.new(name="head")

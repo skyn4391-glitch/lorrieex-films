@@ -24,14 +24,16 @@ except Exception:
     pass
 try:
     scene.view_settings.view_transform = 'AgX'
-    scene.view_settings.look = 'AgX - Punchy'
+    scene.view_settings.look = 'AgX - Medium High Contrast'
 except Exception:
-    try:
-        scene.view_settings.look = 'AgX - Medium High Contrast'
-    except Exception:
-        pass
+    pass
 try:
-    scene.view_settings.exposure = 0.18
+    scene.view_settings.exposure = 0.35
+except Exception:
+    pass
+try:
+    scene.render.use_motion_blur = True
+    scene.render.motion_blur_shutter = 0.35
 except Exception:
     pass
 os.makedirs(outdir, exist_ok=True)

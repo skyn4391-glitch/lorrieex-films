@@ -30,12 +30,12 @@ def main():
     clear_scene()
     scene = bpy.context.scene
     configure_render(scene, 1080, 1920, FPS, 'BLENDER_EEVEE_NEXT', samples=16)
-    # dark studio world; studio and stage have their own motivated lights
+    # bright high-key daylight world to match the airy studio
     w = bpy.data.worlds.new("LorrieEX_World")
     w.use_nodes = True
     bg = w.node_tree.nodes.get('Background')
-    bg.inputs['Color'].default_value = (0.020, 0.024, 0.032, 1.0)
-    bg.inputs['Strength'].default_value = 0.22
+    bg.inputs['Color'].default_value = (0.56, 0.63, 0.72, 1.0)
+    bg.inputs['Strength'].default_value = 0.85
     scene.world = w
 
     studio = build_studio()
@@ -50,7 +50,7 @@ def main():
     print("CAST_DONE", round(time.time() - t0, 1))
 
     # film camera
-    cam = add_camera("CAM_Film", (0.0, -4.0, 1.20), (0.0, 0.1, 1.0), lens=40.0)
+    cam = add_camera("CAM_Film", (0.0, -2.8, 1.28), (0.0, 0.1, 1.12), lens=45.0)
     scene.camera = cam
     cam.rotation_mode = 'XYZ'
     cam.data.dof.use_dof = True

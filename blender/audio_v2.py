@@ -209,7 +209,7 @@ def caption_cues(lines):
         for w in words:
             word = w["w"]
             add_len = len(word) + (1 if grp else 0)
-            if grp and (len(grp) >= 4 or cur_len + add_len > 24):
+            if grp and (len(grp) >= 4 or cur_len + add_len > 20):
                 cues.append({"start": grp[0]["s"], "end": grp[-1]["e"] + 0.05,
                              "text": " ".join(x["w"] for x in grp)})
                 grp = []
@@ -230,7 +230,7 @@ def caption_cues(lines):
             e = min(e, max(s + 0.16, cues[i + 1]["start"] - 0.06))
         if e - s < 0.22:
             e = s + 0.22
-        # keep each caption on one clean line (<=~24 chars fits at 64 px)
+        # keep each caption on one clean line (<=~20 chars fits at 80 px)
         text = c["text"]
         out.append({"start": s, "end": e, "text": text})
     return out
@@ -260,7 +260,7 @@ def write_captions(cues):
         "WrapStyle: 2", "ScaledBorderAndShadow: yes", "",
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        "Style: Caption,Fredoka,66,&H00FFFFFF,&H00FFFFFF,&H00141418,&H80000000,-1,0,0,0,100,100,1,0,1,5,3,2,70,70,470,1",
+        "Style: Caption,Fredoka,80,&H00FFFFFF,&H00FFFFFF,&H00121014,&H90000000,-1,0,0,0,100,100,1.5,0,1,6,4,2,60,60,430,1",
         "",
         "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",

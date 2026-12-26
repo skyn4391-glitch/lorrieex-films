@@ -213,19 +213,22 @@ def add_capsule(name, p1, p2, r1, r2, mat=None, vertices=20, sphere_ends=True):
     return parts
 
 
-def add_tube_curve(name, splines, radius, mat, resolution=4, bevel_res=2, cyclic=False):
+def add_tube_curve(name, splines, radius, mat, resolution=4, bevel_res=2, cyclic=False, radii=None):
     cu = bpy.data.curves.new(name, 'CURVE')
     cu.dimensions = '3D'
     cu.resolution_u = 8
     cu.bevel_depth = radius
     cu.bevel_resolution = bevel_res
     cu.use_fill_caps = True
-    for pts in splines:
+    for si, pts in enumerate(splines):
         sp = cu.splines.new('NURBS')
         sp.points.add(len(pts) - 1)
         for i, p in enumerate(pts):
             sp.points[i].co = (p[0], p[1], p[2], 1.0)
-            sp.points[i].radius = 1.0
+            if radii is not None and si == 0 and i < len(radii):
+                sp.points[i].radius = radii[i]
+            else:
+                sp.points[i].radius = 1.0
         sp.order_u = min(4, len(pts))
         sp.use_endpoint_u = True
         sp.resolution_u = resolution
@@ -712,7 +715,12 @@ def configure_render(scene, width=1080, height=1920, fps=30, engine='BLENDER_EEV
     try:
         scene.view_settings.view_transform = 'AgX'
         scene.view_settings.look = 'AgX - Medium High Contrast'
-        scene.view_settings.exposure = -0.35
+        scene.view_settings.exposure = 0.35
+    except Exception:
+        pass
+    try:
+        scene.render.use_motion_blur = True
+        scene.render.motion_blur_shutter = 0.35
     except Exception:
         pass
     try:
