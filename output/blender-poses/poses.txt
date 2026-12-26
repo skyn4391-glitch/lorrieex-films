@@ -1,41 +1,41 @@
 Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
-Fra:1 Mem:93.76M (Peak 100.53M) | Time:00:25.66 | Rendering 1 / 12 samples
-Fra:1 Mem:93.76M (Peak 100.53M) | Time:00:28.39 | Rendering 12 / 12 samples
+Fra:1 Mem:93.68M (Peak 100.45M) | Time:00:28.78 | Rendering 1 / 12 samples
+Fra:1 Mem:93.68M (Peak 100.45M) | Time:00:31.36 | Rendering 12 / 12 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-poses/pose_01_neutral.png'
-Time: 00:28.52 (Saving: 00:00.12)
+Time: 00:31.48 (Saving: 00:00.11)
 
-Fra:1 Mem:93.76M (Peak 100.63M) | Time:00:00.65 | Rendering 1 / 12 samples
-Fra:1 Mem:93.76M (Peak 100.63M) | Time:00:03.07 | Rendering 12 / 12 samples
+Fra:1 Mem:93.68M (Peak 100.54M) | Time:00:00.67 | Rendering 1 / 12 samples
+Fra:1 Mem:93.68M (Peak 100.54M) | Time:00:02.92 | Rendering 12 / 12 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-poses/pose_02_hip_pop.png'
-Time: 00:03.11 (Saving: 00:00.04)
+Time: 00:02.96 (Saving: 00:00.04)
 
-Fra:1 Mem:93.76M (Peak 100.63M) | Time:00:00.65 | Rendering 1 / 12 samples
-Fra:1 Mem:93.76M (Peak 100.63M) | Time:00:03.10 | Rendering 12 / 12 samples
+Fra:1 Mem:93.68M (Peak 100.54M) | Time:00:00.67 | Rendering 1 / 12 samples
+Fra:1 Mem:93.68M (Peak 100.54M) | Time:00:02.90 | Rendering 12 / 12 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-poses/pose_03_reach_up.png'
-Time: 00:03.15 (Saving: 00:00.04)
+Time: 00:02.94 (Saving: 00:00.04)
 
-Fra:1 Mem:93.76M (Peak 100.63M) | Time:00:00.66 | Rendering 1 / 12 samples
-Fra:1 Mem:93.76M (Peak 100.63M) | Time:00:03.08 | Rendering 12 / 12 samples
+Fra:1 Mem:93.68M (Peak 100.54M) | Time:00:00.66 | Rendering 1 / 12 samples
+Fra:1 Mem:93.68M (Peak 100.54M) | Time:00:02.88 | Rendering 12 / 12 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-poses/pose_04_hands_face.png'
-Time: 00:03.13 (Saving: 00:00.04)
+Time: 00:02.92 (Saving: 00:00.04)
 
-Fra:1 Mem:93.76M (Peak 100.63M) | Time:00:00.66 | Rendering 1 / 12 samples
-Fra:1 Mem:93.76M (Peak 100.63M) | Time:00:03.10 | Rendering 12 / 12 samples
+Fra:1 Mem:93.68M (Peak 100.54M) | Time:00:00.66 | Rendering 1 / 12 samples
+Fra:1 Mem:93.68M (Peak 100.54M) | Time:00:02.88 | Rendering 12 / 12 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-poses/pose_05_hair_stroke.png'
-Time: 00:03.14 (Saving: 00:00.04)
+Time: 00:02.92 (Saving: 00:00.04)
 
-Fra:1 Mem:93.76M (Peak 100.63M) | Time:00:00.65 | Rendering 1 / 12 samples
-Fra:1 Mem:93.76M (Peak 100.63M) | Time:00:03.10 | Rendering 12 / 12 samples
+Fra:1 Mem:93.68M (Peak 100.54M) | Time:00:00.66 | Rendering 1 / 12 samples
+Fra:1 Mem:93.68M (Peak 100.54M) | Time:00:02.94 | Rendering 12 / 12 samples
 Saved: '/home/runner/work/lorrieex-films/lorrieex-films/output/blender-poses/pose_06_flirty_kick.png'
-Time: 00:03.14 (Saving: 00:00.04)
+Time: 00:02.98 (Saving: 00:00.03)
 
 AUTO_WEIGHTS CHR_lorrie_BodySkin groups 21 ok True
-POSED pose_01_neutral 28.5
-POSED pose_02_hip_pop 3.1
-POSED pose_03_reach_up 3.2
-POSED pose_04_hands_face 3.1
-POSED pose_05_hair_stroke 3.2
-POSED pose_06_flirty_kick 3.2
+POSED pose_01_neutral 31.5
+POSED pose_02_hip_pop 3.0
+POSED pose_03_reach_up 3.0
+POSED pose_04_hands_face 2.9
+POSED pose_05_hair_stroke 2.9
+POSED pose_06_flirty_kick 3.0
 DONE
 
 Blender quit
