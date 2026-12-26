@@ -850,7 +850,7 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
             # lower legs are inside the stockings
             if z < 0.72:
                 wl = 1.0 - sstep(0.58, 0.72, z)
-                f -= 0.22 * wl
+                f -= 0.32 * wl
             if f < 0.98:
                 v.co.x *= f
                 v.co.y *= f
@@ -881,10 +881,10 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
         top_pieces = []
         if top_parts:
             top_pieces.append(voxel_union(top_parts, f"CHR_{spec['id']}_Top_Cups",
-                                          voxel=0.0105 * S, smooth=3, decimate=0.52, mat=mats["top_main"]))
+                                          voxel=0.0096 * S, smooth=4, decimate=0.56, mat=mats["top_main"]))
         if top_trim_parts:
             top_pieces.append(voxel_union(top_trim_parts, f"CHR_{spec['id']}_Top_Corset",
-                                          voxel=0.0112 * S, smooth=3, decimate=0.48, mat=mats["top_trim"]))
+                                          voxel=0.0100 * S, smooth=4, decimate=0.54, mat=mats["top_trim"]))
         if len(top_pieces) > 1:
             top = join_objects(top_pieces, f"CHR_{spec['id']}_Top")
         else:

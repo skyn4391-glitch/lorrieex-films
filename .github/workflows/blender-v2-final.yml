@@ -93,7 +93,7 @@ jobs:
           t = json.load(open('output/v2/timing.json'))
           fps = t.get('fps', 30)
           total = max(1, round(t['total'] * fps))
-          chunk_size = 120
+          chunk_size = 64
           chunks = []
           for s in range(0, total, chunk_size):
               e = min(total, s + chunk_size)
