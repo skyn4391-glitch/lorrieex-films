@@ -212,6 +212,8 @@ def _outfit_parts(spec, mats):
     bottom = spec["bottom"]
 
     trims = []
+    top_trim_parts = []
+    bot_stockings = []
 
     def ring(name, loc, major, minor, mat, scale_y=1.0, rot=(0, 0, 0)):
         o = add_torus(name, loc, major, minor, mat, rot=rot, seg=32, ring=10)
@@ -230,17 +232,18 @@ def _outfit_parts(spec, mats):
         # satin bridge joining the cups into a bustier (sweetheart neckline)
         top_parts.append(add_sphere("cup_bridge", sk(spec, 0, -0.074, 1.238),
                                     (0.118 * S, 0.062 * S, 0.048 * S), top_main))
-        # fitted waist corset (black satin)
-        top_parts.append(add_sphere("corset_mid", sk(spec, 0, 0.0, 1.10), (0.121 * S, 0.094 * S, 0.125 * S), mats["top_trim"]))
-        top_parts.append(add_sphere("corset_low", sk(spec, 0, 0.0, 1.025), (0.138 * S, 0.104 * S, 0.070 * S), mats["top_trim"]))
-        top_parts.append(add_sphere("corset_high", sk(spec, 0, 0.0, 1.19), (0.132 * S, 0.100 * S, 0.065 * S), mats["top_trim"]))
+        # fitted waist corset (black satin) — kept as its own clean mesh so the
+        # red satin cups and black corset never share a jagged material seam
+        top_trim_parts.append(add_sphere("corset_mid", sk(spec, 0, 0.0, 1.10), (0.121 * S, 0.094 * S, 0.125 * S), mats["top_trim"]))
+        top_trim_parts.append(add_sphere("corset_low", sk(spec, 0, 0.0, 1.025), (0.138 * S, 0.104 * S, 0.070 * S), mats["top_trim"]))
+        top_trim_parts.append(add_sphere("corset_high", sk(spec, 0, 0.0, 1.19), (0.132 * S, 0.100 * S, 0.065 * S), mats["top_trim"]))
         # back band linking the cups
-        top_parts.append(add_sphere("back_band", sk(spec, 0, 0.078, 1.262), (0.148 * S, 0.044 * S, 0.042 * S), mats["top_trim"]))
+        top_trim_parts.append(add_sphere("back_band", sk(spec, 0, 0.078, 1.262), (0.148 * S, 0.044 * S, 0.042 * S), mats["top_trim"]))
         # shoulder straps
         for side, sx in (("L", 1), ("R", -1)):
-            top_parts += add_capsule(f"strap_front_{side}", sk(spec, sx * 0.078, -0.070, 1.330),
+            top_trim_parts += add_capsule(f"strap_front_{side}", sk(spec, sx * 0.078, -0.070, 1.330),
                                      sk(spec, sx * 0.088, 0.002, 1.438), 0.012 * S, 0.012 * S, mats["top_trim"], vertices=12)
-            top_parts += add_capsule(f"strap_back_{side}", sk(spec, sx * 0.088, 0.002, 1.438),
+            top_trim_parts += add_capsule(f"strap_back_{side}", sk(spec, sx * 0.088, 0.002, 1.438),
                                      sk(spec, sx * 0.080, 0.082, 1.305), 0.012 * S, 0.012 * S, mats["top_trim"], vertices=12)
         # crisp corset trim bands and gold buckle
         ring("trim_corset_top", sk(spec, 0, 0, 1.200), 0.131 * S, 0.009 * S, top_main, 0.77)
@@ -325,8 +328,8 @@ def _outfit_parts(spec, mats):
             knee = Vector(sk(spec, hx + 0.006 * sx, 0.0, 0.50))
             ankle = Vector(sk(spec, hx + 0.006 * sx, 0.006, 0.095))
             top_p = hipj + (knee - hipj) * 0.70
-            bot_parts += add_capsule(f"stocking_thigh_{side}", top_p, knee, 0.082 * S, 0.070 * S, mats["stocking"], vertices=24)
-            bot_parts += add_capsule(f"stocking_shin_{side}", knee, ankle, 0.072 * S, 0.046 * S, mats["stocking"], vertices=24)
+            bot_stockings += add_capsule(f"stocking_thigh_{side}", top_p, knee, 0.082 * S, 0.070 * S, mats["stocking"], vertices=24)
+            bot_stockings += add_capsule(f"stocking_shin_{side}", knee, ankle, 0.072 * S, 0.046 * S, mats["stocking"], vertices=24)
             # crisp crimson stocking-top band with a gold charm
             band = add_torus(f"TRIM_stocktop_{side}", (top_p.x, top_p.y, top_p.z), 0.083 * S, 0.011 * S, mats["bottom_trim"], seg=28, ring=10)
             trims.append(band)
@@ -406,7 +409,7 @@ def _outfit_parts(spec, mats):
                 ly = cy - 0.058 + li * 0.034
                 shoes.append(add_cylinder(f"shoe_lace_{side}_{li}", sk(spec, cx, ly, 0.112 - li * 0.008),
                                           0.0055 * S, 0.056 * S, mats["shoe_trim"], rot=(0, math.radians(90), 0), vertices=8))
-    return top_parts, bot_parts, shoes, trims
+    return top_parts, top_trim_parts, bot_parts, bot_stockings, shoes, trims
 
 
 def _build_hair_and_face(spec, mats):
@@ -767,88 +770,120 @@ def build_character(spec, collection="01_CHARACTERS_HERO"):
         p.use_smooth = True
     if spec['id'] == 'lorrie':
         root['identity'] = 'Lorrie, Korean American, 24, dance captain'
-        # Keep the underlying silhouette continuous. Match fabric under the
-        # seams so a deep bend cannot expose an open edge.
-        S = spec['height'] / 1.68
-        def lining(c):
-            x,y,z = abs(c.x)/S,c.y/S,c.z/S
-            if x > .213: return 0
-            if z < .62: return 3
-            if z < 1.05:
-                return 2 if z > .85 and (y < 0 or x < .027 or z > 1.0) else 0
-            if z < 1.215: return 2
-            if y < -.06 and z < 1.31 + .38*x: return 1
-            return 0
-        assign_materials(body,[mats['skin'],mats['top_main'],mats['top_trim'],mats['stocking']],lining)
+        # Keep the body one clean skin surface (no jagged polygon material
+        # seams); tuck hidden torso/leg skin smoothly inside the satin shells
+        # while leaving the exposed hips, glutes and thighs full.
+        def sstep(a, b, t):
+            if b <= a:
+                return 1.0 if t >= b else 0.0
+            u = max(0.0, min(1.0, (t - a) / (b - a)))
+            return u * u * (3.0 - 2.0 * u)
+        for v in body.data.vertices:
+            x, y, z = v.co.x / S, v.co.y / S, v.co.z / S
+            ax = abs(x)
+            f = 1.0
+            # black corset band around waist/lower ribs
+            if z > 0.95 and z < 1.26 and ax < (0.215 if z < 1.06 else 0.185):
+                wc = sstep(0.96, 1.02, z) * (1.0 - sstep(1.20, 1.25, z))
+                f -= 0.30 * wc
+            # front brief area
+            if y < 0.06 and 0.85 < z < 1.07 and ax < 0.215:
+                wf = (1.0 - sstep(0.00, 0.05, y)) * sstep(0.86, 0.91, z) * (1.0 - sstep(1.01, 1.06, z))
+                f -= 0.12 * wf
+            # bust skin tucked under the satin cups
+            if y < 0.04 and 1.20 < z < 1.40 and ax < 0.175:
+                wb = (1.0 - sstep(-0.01, 0.04, y)) * sstep(1.21, 1.26, z) * (1.0 - sstep(1.34, 1.39, z))
+                f -= 0.09 * wb
+            # lower legs are inside the stockings
+            if z < 0.68:
+                wl = 1.0 - sstep(0.60, 0.68, z)
+                f -= 0.11 * wl
+            if f < 0.98:
+                v.co.x *= f
+                v.co.y *= f
     else:
         prune_hidden_body(body, spec)
 
-    top_parts, bot_parts, shoes, trims = _outfit_parts(spec, mats)
-    top = voxel_union(top_parts, f"CHR_{spec['id']}_Top",
-                      voxel=0.012 * spec["height"] / 1.68, smooth=2, decimate=0.30)
+    top_parts, top_trim_parts, bot_parts, bot_stockings, shoes, trims = _outfit_parts(spec, mats)
+    if spec["top"] == "lingerie_corset":
+        # Separate red satin cups and black corset/straps unions: each stays
+        # one smooth single-material mesh, so there is no zig-zag seam where
+        # the colours meet.
+        top_pieces = []
+        if top_parts:
+            top_pieces.append(voxel_union(top_parts, f"CHR_{spec['id']}_Top_Cups",
+                                          voxel=0.0105 * S, smooth=3, decimate=0.52, mat=mats["top_main"]))
+        if top_trim_parts:
+            top_pieces.append(voxel_union(top_trim_parts, f"CHR_{spec['id']}_Top_Corset",
+                                          voxel=0.0112 * S, smooth=3, decimate=0.48, mat=mats["top_trim"]))
+        if len(top_pieces) > 1:
+            top = join_objects(top_pieces, f"CHR_{spec['id']}_Top")
+        else:
+            top = top_pieces[0]
+    else:
+        top = voxel_union(top_parts, f"CHR_{spec['id']}_Top",
+                          voxel=0.012 * spec["height"] / 1.68, smooth=2, decimate=0.30)
 
-    def top_chooser(c):
-        S = spec["height"] / 1.68
-        z = c.z / S
-        ax = abs(c.x) / S
-        y = c.y / S
-        if spec["top"] == "lingerie_corset":
-            if 1.0 < z < 1.218:
+        def top_chooser(c):
+            S = spec["height"] / 1.68
+            z = c.z / S
+            ax = abs(c.x) / S
+            y = c.y / S
+            if spec["top"] == "crop_jacket":
+                if ax < 0.182 and z < 1.135:
+                    return 1
+                if ax > 0.280 and z < 0.90:
+                    return 1
+                if ax < 0.014 and y < -0.055 and 1.15 < z < 1.36:
+                    return 2
+                return 0
+            if spec["top"] in ("hoodie", "track_jacket"):
+                if ax < 0.198 and z < 1.056:
+                    return 1
+                if ax > 0.295 and z < 0.90:
+                    return 1
+                if spec["top"] == "track_jacket" and ax < 0.013 and y < -0.055 and 1.10 < z < 1.36:
+                    return 2
+                if spec["top"] == "hoodie" and ax < 0.10 and y < -0.08 and 1.28 < z < 1.34:
+                    return 2
+                return 0
+            if ax < 0.188 and z < 1.066:
                 return 1
-            if z > 1.335 and abs(ax - 0.084) < 0.032:
-                return 1
-            if y > 0.035 and 1.22 < z < 1.325:
-                return 1
-            return 0
-        if spec["top"] == "crop_jacket":
-            if ax < 0.182 and z < 1.135:
-                return 1
-            if ax > 0.280 and z < 0.90:
-                return 1
-            if ax < 0.014 and y < -0.055 and 1.15 < z < 1.36:
+            if ax < 0.105 and y < -0.085 and 1.27 < z < 1.33:
                 return 2
             return 0
-        if spec["top"] in ("hoodie", "track_jacket"):
-            if ax < 0.198 and z < 1.056:
-                return 1
-            if ax > 0.295 and z < 0.90:
-                return 1
-            if spec["top"] == "track_jacket" and ax < 0.013 and y < -0.055 and 1.10 < z < 1.36:
-                return 2
-            if spec["top"] == "hoodie" and ax < 0.10 and y < -0.08 and 1.28 < z < 1.34:
-                return 2
-            return 0
-        if ax < 0.188 and z < 1.066:
-            return 1
-        if ax < 0.105 and y < -0.085 and 1.27 < z < 1.33:
-            return 2
-        return 0
-    assign_materials(top, [mats["top_main"], mats["top_trim"], mats["top_accent"]], top_chooser)
+        assign_materials(top, [mats["top_main"], mats["top_trim"], mats["top_accent"]], top_chooser)
 
     bot = voxel_union(bot_parts, f"CHR_{spec['id']}_Bottom",
                       voxel=0.0112 * spec["height"] / 1.68, smooth=2, decimate=0.30)
 
-    def bot_chooser(c):
-        S = spec["height"] / 1.68
-        z = c.z / S
-        ax = abs(c.x) / S
-        if spec["bottom"] == "lingerie_bottom":
-            if z < 0.645:
-                return 3
-            if z > 1.006:
+    if spec["bottom"] == "lingerie_bottom":
+        # black brief/thong shell, clean single material
+        bot.data.materials.clear()
+        bot.data.materials.append(mats["bottom_main"])
+        for p in bot.data.polygons:
+            p.material_index = 0
+            p.use_smooth = True
+        if bot_stockings:
+            st = voxel_union(bot_stockings, f"CHR_{spec['id']}_Stockings",
+                             voxel=0.0098 * S, smooth=3, decimate=0.48, mat=mats["stocking"])
+            for p in st.data.polygons:
+                p.material_index = 0
+                p.use_smooth = True
+            bot = join_objects([bot, st], f"CHR_{spec['id']}_Bottom")
+    else:
+        def bot_chooser(c):
+            S = spec["height"] / 1.68
+            z = c.z / S
+            ax = abs(c.x) / S
+            wb = 1.025 if spec["bottom"] in ("leggings", "track") else 1.000
+            if z > wb:
+                return 1
+            if z < 0.135:
                 return 1
             return 0
-        wb = 1.025 if spec["bottom"] in ("leggings", "track") else 1.000
-        if z > wb:
-            return 1
-        if z < 0.135:
-            return 1
-        return 0
-    if spec["bottom"] == "lingerie_bottom":
-        bot_mats = [mats["bottom_main"], mats["bottom_trim"], mats["bottom_accent"], mats["stocking"]]
-    else:
         bot_mats = [mats["bottom_main"], mats["bottom_trim"], mats["bottom_accent"]]
-    assign_materials(bot, bot_mats, bot_chooser)
+        assign_materials(bot, bot_mats, bot_chooser)
 
     # main deformable mesh: body + garments (auto weights)
     select_only([body, top, bot])

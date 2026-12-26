@@ -209,7 +209,7 @@ def caption_cues(lines):
         for w in words:
             word = w["w"]
             add_len = len(word) + (1 if grp else 0)
-            if grp and (len(grp) >= 4 or cur_len + add_len > 22):
+            if grp and (len(grp) >= 4 or cur_len + add_len > 24):
                 cues.append({"start": grp[0]["s"], "end": grp[-1]["e"] + 0.05,
                              "text": " ".join(x["w"] for x in grp)})
                 grp = []
@@ -227,15 +227,11 @@ def caption_cues(lines):
         s = max(0.0, c["start"] - 0.04)
         e = max(s + 0.30, min(c["end"] + 0.10, total_secs[0] - 0.05))
         if i + 1 < len(cues):
-            e = min(e, cues[i + 1]["start"] - 0.02)
-        if e - s < 0.25:
-            e = s + 0.25
-        # wrap to two short lines at <=12 chars/line when possible
+            e = min(e, max(s + 0.16, cues[i + 1]["start"] - 0.06))
+        if e - s < 0.22:
+            e = s + 0.22
+        # keep each caption on one clean line (<=~24 chars fits at 64 px)
         text = c["text"]
-        if len(text) > 18 and " " in text:
-            parts = text.rsplit(" ", 1)
-            if len(parts[0]) <= 16 and len(parts[1]) <= 12:
-                text = parts[0] + "\\N" + parts[1]
         out.append({"start": s, "end": e, "text": text})
     return out
 
@@ -264,7 +260,7 @@ def write_captions(cues):
         "WrapStyle: 2", "ScaledBorderAndShadow: yes", "",
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        "Style: Caption,Fredoka,66,&H00FFFFFF,&H00FFFFFF,&H00141418,&H80000000,-1,0,0,0,100,100,1,0,1,5,3,2,70,70,470,1",
+        "Style: Caption,Fredoka,64,&H00FFFFFF,&H00FFFFFF,&H00141418,&H80000000,-1,0,0,0,100,100,1,0,1,5,3,2,70,70,470,1",
         "",
         "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
