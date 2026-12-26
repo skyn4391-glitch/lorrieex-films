@@ -19,8 +19,8 @@ Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '_references/zach_films/01_farmer_tracto
 At least one output file must be specified
 --- audio loudness ---
   Duration: 00:00:41.84, start: 0.000000, bitrate: 4197 kb/s
-[Parsed_volumedetect_0 @ 0x7f5274001e00] mean_volume: -14.2 dB
-[Parsed_volumedetect_0 @ 0x7f5274001e00] max_volume: 0.0 dB
+[Parsed_volumedetect_0 @ 0x7ff228001e00] mean_volume: -14.2 dB
+[Parsed_volumedetect_0 @ 0x7ff228001e00] max_volume: 0.0 dB
 === 02_wedding_ring_tree ===
 Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '_references/zach_films/02_wedding_ring_tree.mp4':
   Metadata:
@@ -42,8 +42,8 @@ Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '_references/zach_films/02_wedding_ring_
 At least one output file must be specified
 --- audio loudness ---
   Duration: 00:00:40.57, start: 0.000000, bitrate: 3264 kb/s
-[Parsed_volumedetect_0 @ 0x7f38c4001e00] mean_volume: -12.4 dB
-[Parsed_volumedetect_0 @ 0x7f38c4001e00] max_volume: 0.0 dB
+[Parsed_volumedetect_0 @ 0x7f4514001e00] mean_volume: -12.4 dB
+[Parsed_volumedetect_0 @ 0x7f4514001e00] max_volume: 0.0 dB
 === 03_placenta_sight ===
 Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '_references/zach_films/03_placenta_sight.mp4':
   Metadata:
@@ -65,8 +65,8 @@ Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '_references/zach_films/03_placenta_sigh
 At least one output file must be specified
 --- audio loudness ---
   Duration: 00:00:27.77, start: 0.000000, bitrate: 3871 kb/s
-[Parsed_volumedetect_0 @ 0x7f8084001e00] mean_volume: -14.9 dB
-[Parsed_volumedetect_0 @ 0x7f8084001e00] max_volume: 0.0 dB
+[Parsed_volumedetect_0 @ 0x7fbb0c001e00] mean_volume: -14.9 dB
+[Parsed_volumedetect_0 @ 0x7fbb0c001e00] max_volume: 0.0 dB
 === 04_spiderman_tray ===
 Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '_references/zach_films/04_spiderman_tray.mp4':
   Metadata:
@@ -88,8 +88,8 @@ Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '_references/zach_films/04_spiderman_tra
 At least one output file must be specified
 --- audio loudness ---
   Duration: 00:00:32.04, start: 0.000000, bitrate: 3097 kb/s
-[Parsed_volumedetect_0 @ 0x7f93cc001e00] mean_volume: -13.0 dB
-[Parsed_volumedetect_0 @ 0x7f93cc001e00] max_volume: 0.0 dB
+[Parsed_volumedetect_0 @ 0x7fefa8001e00] mean_volume: -13.0 dB
+[Parsed_volumedetect_0 @ 0x7fefa8001e00] max_volume: 0.0 dB
 === 05_wall_street ===
 Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '_references/zach_films/05_wall_street.mp4':
   Metadata:
@@ -111,5 +111,5 @@ Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '_references/zach_films/05_wall_street.m
 At least one output file must be specified
 --- audio loudness ---
   Duration: 00:00:31.70, start: 0.000000, bitrate: 3566 kb/s
-[Parsed_volumedetect_0 @ 0x7f9bf8001e00] mean_volume: -13.7 dB
-[Parsed_volumedetect_0 @ 0x7f9bf8001e00] max_volume: 0.0 dB
+[Parsed_volumedetect_0 @ 0x7f2088001e00] mean_volume: -13.7 dB
+[Parsed_volumedetect_0 @ 0x7f2088001e00] max_volume: 0.0 dB
