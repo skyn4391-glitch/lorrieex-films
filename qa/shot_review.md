@@ -26,13 +26,20 @@ storyboard is `output/blender-v2-proofs/storyboard.jpg`; proof stills are
 
 - Every shot has an in-shot push / drift, snap zoom or decaying impact shake.
 - Fast 0.5–1.7 s cuts, 39–40 s total runtime (reference range 28–42 s).
-- Captions: Fredoka bold 64 px, sentence case, 1 line, ~75% height; burn-in
-  verified by `output/blender-v2-proofs/caption-test.jpg`.
+- Captions: Titan One 92 px bold, sentence case, 1 line, ~75% height, thick
+  dark outline + shadow; burn-in verified by
+  `output/blender-v2-proofs/caption-test.jpg`.
 - Sound: 108 bpm original instrumental, voice at −14 LUFS, whoosh / impact /
   tick on every cut (generated from `editplan.sfx_events`).
-- Character checks: clean body-skinned Lorrie (no bone-heat failure), satin
-  cups/corset as separate smooth meshes, exposed buttocks with high-cut thong,
-  thigh-high stockings, red-soled heels, jiggle shape keys on all performers,
+- Visual overhaul studied against the five reference Shorts: high-key daylight
+  studio (windows, sky/hills, sheer curtains, mirror wall + barre, plants,
+  speakers, bench, bags, bottles), closer medium/insert/face cameras with
+  shallow depth of field and motion blur, AgX Punchy grade, redesigned cast
+  faces, hair, satin bustier/corset, matte stockings and heels.
+- Character checks: every clean body is auto-weighted once and all garments
+  inherit those weights (no bone-heat failures, no torn sleeves/trousers),
+  Lorrie torso locked to hips/spine/chest, exposed buttocks with high-cut
+  thong, stockings cover to the shoe, jiggle shape keys on all performers,
   Lorrie Korean American with flirty poses, smile and wink.
 - Camera framing checked in the 16-frame storyboard (hook, inserts, rear hero,
   high-angle formation, stage face, final hero).

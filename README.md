@@ -22,7 +22,7 @@ A Zack D. Films-style 3D Shorts studio. Two render paths live in this repo:
 - `output/lorrieex-mai-linhi-short.mp4` — the final cloud render (1080×1920, 30 fps, H.264 yuv420p, AAC).
 - `output/blender-v2-proofs/storyboard.jpg` — the Blender v2 16-shot storyboard, with `motion.mp4`, `motion.jpg` and caption burn-in proof alongside it.
 - `blender/episode/project_master.blend` — editable Blender 4.2 project (cast, sets, props, rigs, animation, cameras).
-- `output/poster.jpg`, `output/stills/` — poster and representative frames.
+- `output/poster.jpg`, `output/v2/stills/` — poster and representative frames.
 - `output/test/contact-sheet.jpg` — the fast 15-frame test sheet used before the full render.
 
 ## How it is made

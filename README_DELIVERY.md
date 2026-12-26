@@ -46,19 +46,31 @@ Every dancer carries `jiggle_bust`, `jiggle_bust_side`, `jiggle_glute`,
 `jiggle_glute_side` shape keys driven by a spring simulation from pelvis
 acceleration and beat pulse.
 
-## Style (Zach D. Films one-to-one grammar)
+## Style (Zack D. Films one-to-one grammar)
 
 Cold-open detail insert → fast wide → hard cuts every 0.5–1.7 s → extreme
 close-up inserts and reaction shots → low-angle Dutch hero shots → overhead /
 high-angle system shot and crane → stage payoff → final wide with the LorrieEX
 sign. 37 shots across ~40 s, 108 bpm original soundtrack, cut-synced
-whoosh/impact/tick SFX, sentence-case rounded bold captions at ~75% height.
+whoosh/impact/tick SFX, sentence-case rounded bold captions at ~75% height
+(Titan One 92 px, heavy outline and shadow).
+
+Visual overhaul (Zack D. Films study pass): bright high-key daylight studio
+with floor-to-ceiling windows, sky and hills backdrop, sheer curtains, mirror
+wall with ballet barre, plants, speakers, bench, bags and bottles; closer
+medium, insert and face cameras with shallow depth of field, gentle handheld
+drift and motion blur; redesigned stylised-real cast (larger expressive eyes,
+defined brows and lips, layered hair, matte satin bustier and corset, fabric
+stockings, sleek red-soled stilettos, defined sneakers/trackwear); AgX Punchy
+grade; every character body-skinned once and garments weighted from the same
+clean surface so sleeves and trousers deform without tearing.
 
 ## Known limitations
 
 - Characters and sets are original procedural Blender geometry with stylised
   faces/materials (no scanned human assets or external models). This is the
-  deliberate Blender-only asset factory required by the bible.
+  deliberate Blender-only asset factory required by the bible; the result is a
+  clean stylised 3D Short rather than a photoreal human render.
 - Music/SFX are synthesised with numpy; narration is edge-tts.
 - Cloud render uses software EEVEE Next (CPU); final delivery quality is
   capped by that renderer rather than a path-traced studio.
