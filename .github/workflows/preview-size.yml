@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: '22'
       - run: |
-          npm install --no-audit --no-fund
+          npm install --no-audit --no-fund --no-save
           npm run build
           du -sh dist
           du -ah dist | sort -h | tail -n 25 > /tmp/size.txt

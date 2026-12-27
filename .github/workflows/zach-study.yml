@@ -31,7 +31,7 @@ jobs:
 
       - name: Install ffmpeg
         run: |
-          npm install --no-audit --no-fund
+          npm install --no-audit --no-fund --no-save ffmpeg-static@5.3.0
           FFMPEG_BIN=$(node --input-type=module -e "import ffmpeg from 'ffmpeg-static'; console.log(ffmpeg)")
           echo "FFMPEG_BIN=$FFMPEG_BIN" >> "$GITHUB_ENV"
 

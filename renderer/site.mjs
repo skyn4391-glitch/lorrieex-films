@@ -11,13 +11,11 @@ if(existsSync('_references/zach_films/STUDY.md')) {
   mkdirSync('dist/_references/zach_films',{recursive:true});
   cpSync('_references/zach_films/STUDY.md','dist/_references/zach_films/STUDY.md');
 }
-// only the three Rocketbox avatars the web preview loads
 mkdirSync('dist/assets/avatars',{recursive:true});
 for(const f of ['mei.glb','priya.glb','olivia.glb']) {
   if(existsSync(`assets/avatars/${f}`)) cpSync(`assets/avatars/${f}`,`dist/assets/avatars/${f}`);
 }
 if(existsSync('assets/fonts')) cpSync('assets/fonts','dist/assets/fonts',{recursive:true});
-// deliverables referenced by the landing page
 for(const f of ['lorrieex-mai-linhi-short.mp4','poster.jpg']) {
   if(existsSync(`output/${f}`)) {
     mkdirSync('dist/output',{recursive:true});
