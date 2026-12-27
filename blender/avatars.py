@@ -235,9 +235,9 @@ def _open_tube(name, p1, p2, r1, r2, mat, verts=24, sy=1.0):
 def _add_lorrie_overlay(char, arm, spec, cut_z):
     """Port of the web kit's corset, stockings, garters and stilettos."""
     black = make_mat("OV_black_satin", (0.012, 0.010, 0.016), rough=0.26, spec=0.6, coat=0.25, bump_strength=0.0)
-    crimson = make_mat("OV_crimson", _hex_rgb("#a31731") + (1.0,), rough=0.28, spec=0.55, coat=0.2, bump_strength=0.0)
-    redsole = make_mat("OV_redsole", _hex_rgb("#b01824") + (1.0,), rough=0.36, spec=0.5, bump_strength=0.0)
-    gold = make_mat("OV_gold", _hex_rgb("#ffd36b") + (1.0,), rough=0.18, metal=1.0, bump_strength=0.0)
+    crimson = make_mat("OV_crimson", _hex_rgb("#a31731"), rough=0.28, spec=0.55, coat=0.2, bump_strength=0.0)
+    redsole = make_mat("OV_redsole", _hex_rgb("#b01824"), rough=0.36, spec=0.5, bump_strength=0.0)
+    gold = make_mat("OV_gold", _hex_rgb("#ffd36b"), rough=0.18, metal=1.0, bump_strength=0.0)
     stocking = make_mat("OV_stocking", (0.016, 0.012, 0.020), rough=0.34, spec=0.5, coat=0.12, bump_strength=0.0)
 
     bones = arm.data.bones
