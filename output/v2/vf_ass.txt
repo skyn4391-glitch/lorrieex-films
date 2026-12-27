@@ -1,0 +1,1 @@
+eq=contrast=1.10:brightness=-0.012:saturation=1.22:gamma=0.99,colorbalance=rs=-0.04:bs=0.05:rm=0.05:bm=-0.035:rh=0.03:bh=-0.02,curves=master='0/0 0.25/0.23 0.75/0.80 1/1',unsharp=5:5:0.75:5:5:0.0,vignette=angle=PI/4.5,noise=alls=5:allf=t+u,ass=output/v2/captions.ass:fontsdir=assets/fonts
