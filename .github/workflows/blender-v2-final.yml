@@ -252,12 +252,14 @@ jobs:
           echo "Expected $TOTAL frames, downloaded $COUNT"
           test "$COUNT" -eq "$TOTAL"
           VF=""
+          GRADE="eq=contrast=1.10:brightness=-0.012:saturation=1.22:gamma=0.99,colorbalance=rs=-0.04:bs=0.05:rm=0.05:bm=-0.035:rh=0.03:bh=-0.02,curves=master='0/0 0.25/0.23 0.75/0.80 1/1',unsharp=5:5:0.75:5:5:0.0,vignette=angle=PI/4.5,noise=alls=5:allf=t+u"
           if "$FFMPEG_BIN" -hide_banner -filters 2>/dev/null | grep -qE " (ass|subtitles) "; then
-            VF="ass=output/v2/captions.ass:fontsdir=assets/fonts"
+            VF="$GRADE,ass=output/v2/captions.ass:fontsdir=assets/fonts"
+          else
+            VF="$GRADE"
           fi
-          echo "Caption filter: $VF"
-          VF_ARGS=()
-          if [ -n "$VF" ]; then VF_ARGS=(-vf "$VF"); fi
+          echo "Grade + caption filter: $VF"
+          VF_ARGS=(-vf "$VF")
           # master (release): CRF 18
           "$FFMPEG_BIN" -y -v error -framerate 30 -start_number 0 -i frames_all/frame_%05d.png \
             -i output/v2/narration.wav "${VF_ARGS[@]}" \
@@ -290,9 +292,9 @@ jobs:
           while read -r FRAME NAME; do
             SRC=$(printf "frames_all/frame_%05d.png" "$FRAME")
             if [ "$NAME" = "poster" ]; then
-              "$FFMPEG_BIN" -y -v error -i "$SRC" -q:v 2 output/poster.jpg
+              "$FFMPEG_BIN" -y -v error -i "$SRC" -vf "$GRADE" -q:v 2 output/poster.jpg
             else
-              "$FFMPEG_BIN" -y -v error -i "$SRC" -q:v 3 "output/v2/stills/${NAME}.jpg"
+              "$FFMPEG_BIN" -y -v error -i "$SRC" -vf "$GRADE" -q:v 3 "output/v2/stills/${NAME}.jpg"
             fi
           done < still_plan.txt
           "$FFMPEG_BIN" -hide_banner -i output/v2/master_short.mp4 2>&1 | head -n 24 > ffprobe.txt || true

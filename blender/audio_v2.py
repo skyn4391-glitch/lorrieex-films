@@ -21,8 +21,9 @@ for d in (OUT, AUDIO):
     d.mkdir(parents=True, exist_ok=True)
 SR = 48000
 FFMPEG = os.environ.get("FFMPEG_BIN", "ffmpeg")
-VOICE = os.environ.get("TTS_VOICE", "en-US-AvaNeural")
-BASE_RATE = 16  # percent faster, energetic Shorts delivery
+VOICE = os.environ.get("TTS_VOICE", "en-US-BrianNeural")
+PITCH = os.environ.get("TTS_PITCH", "-3Hz")
+BASE_RATE = 12  # percent faster, energetic Shorts delivery
 
 LINES = [
     "How can a K-pop cover team hit a move like they share one body?",
@@ -78,7 +79,7 @@ def decode_mp3(mp3_path: Path) -> np.ndarray:
 
 
 async def synth_line(text: str, rate_pct: int, tmpdir: Path, idx: int):
-    comm = edge_tts.Communicate(text, VOICE, rate=f"{rate_pct:+d}%", pitch="+0Hz")
+    comm = edge_tts.Communicate(text, VOICE, rate=f"{rate_pct:+d}%", pitch=PITCH)
 
     async def collect():
         audio = bytearray()
@@ -282,7 +283,7 @@ def write_captions(cues):
         "WrapStyle: 2", "ScaledBorderAndShadow: yes", "",
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        "Style: Caption,Titan One,92,&H00FFFFFF,&H00FFFFFF,&H00121014,&H90000000,0,0,0,0,100,100,0.5,0,1,7,4,2,52,52,420,1",
+        "Style: Caption,Poppins ExtraBold,74,&H00FFFFFF,&H00FFFFFF,&H00101014,&H99000000,0,0,0,0,100,100,0.3,0,1,5,3,2,60,60,410,1",
         "",
         "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
@@ -590,7 +591,6 @@ def write_wav(path, stereo):
 
 
 def main():
-    ensure_bold_font()
     vo = synth_voice()
     lines, total = build_timeline(vo)
     total_secs[0] = total
