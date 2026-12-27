@@ -1,0 +1,99 @@
+name: Caption font probe
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/caption-probe.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install ffmpeg-static and fonts
+        run: |
+          npm install --no-audit --no-fund
+          FFMPEG_BIN=$(node --input-type=module -e "import ffmpeg from 'ffmpeg-static'; console.log(ffmpeg)")
+          echo "FFMPEG_BIN=$FFMPEG_BIN" >> "$GITHUB_ENV"
+          ls -la assets/fonts
+          "$FFMPEG_BIN" -version | head -n 4
+          "$FFMPEG_BIN" -hide_banner -buildconf | grep -iE "font|ass|freetype|fribidi|harfbuzz" || true
+          command -v fc-scan && fc-scan assets/fonts/LorrieCaption.ttf | head -n 12 || true
+          command -v fc-list && fc-list | head -n 10 || true
+      - name: Generate test filters and images
+        run: |
+          mkdir -p output/caption-probe
+          cp output/blender-v2-proofs/motion.mp4 output/caption-probe/in.mp4
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess, os
+          root = Path('.')
+          out = root / 'output' / 'caption-probe'
+          def make_ass(fontname, path):
+              ass = [
+                  "[Script Info]", "ScriptType: v4.00+", "PlayResX: 360", "PlayResY: 640",
+                  "WrapStyle: 2", "ScaledBorderAndShadow: yes", "",
+                  "[V4+ Styles]",
+                  "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+                  f"Style: Caption,{fontname},34,&H00FFFFFF,&H00FFFFFF,&H00101014,&H99000000,0,0,0,0,100,100,0.3,0,1,3,2,2,12,12,150,1",
+                  "", "[Events]",
+                  "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+                  "Dialogue: 0,0:00:00.00,0:00:04.00,Caption,,0,0,0,,How can a K-pop",
+                  "",
+              ]
+              Path(path).write_text('\n'.join(ass))
+          variants = [
+              ('ass_LorrieCaption_relative', 'ass=output/caption-probe/a1.ass:fontsdir=assets/fonts'),
+              ('ass_LorrieCaption_abs', 'ass=output/caption-probe/a2.ass:fontsdir=' + os.getcwd() + '/assets/fonts'),
+              ('ass_PoppinsExtraBold_abs', 'ass=output/caption-probe/a3.ass:fontsdir=' + os.getcwd() + '/assets/fonts'),
+              ('ass_Poppins_abs', 'ass=output/caption-probe/a4.ass:fontsdir=' + os.getcwd() + '/assets/fonts'),
+              ('ass_TitanOne_abs', 'ass=output/caption-probe/a5.ass:fontsdir=' + os.getcwd() + '/assets/fonts'),
+          ]
+          make_ass('LorrieCaption', out / 'a1.ass')
+          make_ass('LorrieCaption', out / 'a2.ass')
+          make_ass('Poppins ExtraBold', out / 'a3.ass')
+          make_ass('Poppins', out / 'a4.ass')
+          make_ass('Titan One', out / 'a5.ass')
+          ff = os.environ['FFMPEG_BIN']
+          log = []
+          for name, vf in variants:
+              target = out / f'{name}.mp4'
+              p = subprocess.run([ff, '-y', '-v', 'error', '-i', str(out / 'in.mp4'), '-vf', vf,
+                                  '-t', '3', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-an', str(target)],
+                                 capture_output=True, text=True)
+              log.append(f'{name} rc={p.returncode} stderr={p.stderr[-400:]}')
+              if p.returncode == 0:
+                  subprocess.run([ff, '-y', '-v', 'error', '-ss', '0.9', '-i', str(target), '-frames:v', '1',
+                                  '-q:v', '2', str(out / f'{name}.jpg')], capture_output=True)
+          (out / 'probe.txt').write_text('\n'.join(log))
+          print('\n'.join(log))
+          PY
+          # fontTools dump of name table for trusted diagnosis
+          python3 - <<'PY' > output/caption-probe/fontnames.txt 2>&1 || true
+          from fontTools.ttLib import TTFont
+          for fn in ['assets/fonts/LorrieCaption.ttf', 'assets/fonts/Poppins-ExtraBold.ttf', 'assets/fonts/TitanOne-Regular.ttf']:
+              f = TTFont(fn)
+              print(fn, sorted({(r.nameID, r.platformID, r.langID, r.toUnicode()) for r in f['name'].names if r.nameID in (1,2,4,6,16,17)}))
+          PY
+      - name: Commit probe
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/caption-probe
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Caption probe [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 3; done
+          exit 1
