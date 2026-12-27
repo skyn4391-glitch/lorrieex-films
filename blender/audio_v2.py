@@ -306,7 +306,7 @@ def write_captions(cues):
         "WrapStyle: 2", "ScaledBorderAndShadow: yes", "",
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        "Style: Caption,Poppins,82,&H00FFFFFF,&H00FFFFFF,&H00101014,&H99000000,0,0,0,0,100,100,0.3,0,1,6,3,2,60,60,430,1",
+        "Style: Caption,Poppins,82,&H00FFFFFF,&H00FFFFFF,&H00101014,&H99000000,0,0,0,0,100,100,0.3,0,1,9,4,2,60,60,430,1",
         "Style: Watermark,Poppins,34,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,1.5,0,1,2,1,9,40,40,54,1",
         "",
         "[Events]",

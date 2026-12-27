@@ -26,29 +26,30 @@ storyboard is `output/blender-v2-proofs/storyboard.jpg`; proof stills are
 
 - Every shot has an in-shot push / drift, snap zoom or decaying impact shake.
 - Fast 0.5–1.7 s cuts, 39–40 s total runtime (reference range 28–42 s).
-- Captions: Titan One 92 px bold, sentence case, 1 line, ~75% height, thick
-  dark outline + shadow; burn-in verified by
-  `output/blender-v2-proofs/caption-test.jpg`.
-- Sound: 108 bpm original instrumental, voice at −14 LUFS, whoosh / impact /
-  tick on every cut (generated from `editplan.sfx_events`).
-- Visual overhaul studied against the five reference Shorts: high-key daylight
-  studio (windows, sky/hills, sheer curtains, mirror wall + barre, plants,
-  speakers, bench, bags, bottles), closer medium/insert/face cameras with
-  shallow depth of field and motion blur, AgX Punchy grade, redesigned cast
-  faces, hair, satin bustier/corset, matte stockings and heels.
-- Character checks: every clean body is auto-weighted once and all garments
-  inherit those weights (no bone-heat failures, no torn sleeves/trousers),
-  Lorrie torso locked to hips/spine/chest, exposed buttocks with high-cut
-  thong, stockings cover to the shoe, jiggle shape keys on all performers,
-  Lorrie Korean American with flirty poses, smile and wink.
+- Captions: Poppins ExtraBold 82 px, sentence case, 1 line, ~74% height, heavy
+  dark outline + shadow, plus a subtle LorrieEX corner watermark; burn-in
+  verified by `output/blender-v2-proofs/caption-test.jpg`.
+- Sound: deep male narrator (edge-tts), 108 bpm original instrumental, voice at
+  −14 LUFS, whoosh / impact / tick on every cut (`editplan.sfx_events`).
+- Visual overhaul studied against the five reference Shorts: realistic
+  Rocketbox scanned cast with real mocap clips and ARKit expressions, recentred
+  on marks; high-key daylight studio (windows, mirror wall + barre, plants,
+  speakers, bench, bags, bottles); closer medium/insert/face cameras with
+  shallow depth of field and motion blur; cinematic film grade (contrast,
+  teal/orange, sharpening, vignette, fine grain).
+- Character checks: fresh mocap clip on every cut, Lorrie in deep crimson stage
+  top and high-cut shorts, black corset with gold buckle and crimson trim,
+  gartered thigh-high stockings and red-soled stilettos; ARKit smile/wink;
+  spring jiggle shape keys on bust/glutes for every dancer.
 - Camera framing checked in the 16-frame storyboard (hook, inserts, rear hero,
   high-angle formation, stage face, final hero).
 
 ## Known limitations
 
-- All art is stylised original procedural Blender geometry (not scanned
-  humans), so the look is closer to a clean stylised 3D Short than a
-  photoreal scan; this is an honest limit of the Blender-only asset factory.
+- Cast faces/hair/clothing come from the MIT Rocketbox scanned avatars (their
+  outfit atlases are recoloured; original trousers are cut into shorts and
+  paired with overlay corset, stockings and heels) rather than bespoke
+  sculpted models.
 - Audio uses synthetic TTS and numpy-synthesised music/SFX (no licensed
   music bed).
 - Final MP4 is encoded from 16-sample EEVEE Next frames in the cloud; no

@@ -33,44 +33,46 @@
 
 ## Cast (all fictional adults 21+)
 
-- **Lorrie** — Korean American, 24, dance captain. Hourglass proportions, deep
-  crimson satin corset cups and black waist corset, gold buckle, high-cut
-  black thong with exposed buttocks, black thigh-high stockings with crimson
-  bands, red-soled stiletto heels, sleek high ponytail. Flirty hip pops, hair
-  stroke, wrist flourish, smile and wink; strongest jiggle physics.
-- **Mina** — 25, grounded anchor in teal hoodie and cargo trousers.
-- **Aeri** — 23, expressive stylist in lavender tee and wide trousers.
-- **Nova** — 26, trans woman closer in cobalt track jacket and track trousers.
+- **Lorrie** — Korean American, 24, dance captain. Realistic Rocketbox avatar
+  styled with a deep crimson satin stage top and high-cut crimson shorts, black
+  waist corset with gold buckle and crimson trim, black thigh-high stockings
+  with garters, red-soled stiletto pumps, long dark hair. She gets the strongest
+  bust/glute jiggle physics, expressive ARKit smile/wink and the performance
+  clips on every cut.
+- **Mina** — 25, grounded anchor in a tinted casual outfit.
+- **Aeri** — 23, expressive stylist in a tinted dark outfit.
+- **Nova** — 26, trans woman closer in blue shirt and black skirt.
 
-Every dancer carries `jiggle_bust`, `jiggle_bust_side`, `jiggle_glute`,
-`jiggle_glute_side` shape keys driven by a spring simulation from pelvis
-acceleration and beat pulse.
+Every dancer is a rigged Rocketbox adult (MIT) driven by real mocap clips
+(Confident, Wave, Cheer, Clap, Argue, Idle and more) with a fresh clip and
+held pose on every shot cut, plus bust/glute spring jiggle shape keys and ARKit
+facial expressions.
 
 ## Style (Zack D. Films one-to-one grammar)
 
 Cold-open detail insert → fast wide → hard cuts every 0.5–1.7 s → extreme
 close-up inserts and reaction shots → low-angle Dutch hero shots → overhead /
 high-angle system shot and crane → stage payoff → final wide with the LorrieEX
-sign. 37 shots across ~40 s, 108 bpm original soundtrack, cut-synced
-whoosh/impact/tick SFX, sentence-case rounded bold captions at ~75% height
-(Titan One 92 px, heavy outline and shadow).
+sign. 37 shots across ~40 s, deep male narrator, 108 bpm original soundtrack,
+cut-synced whoosh/impact/tick SFX, bold Poppins ExtraBold white captions with
+heavy dark outline at ~74% height, a subtle LorrieEX corner watermark, and a
+cinematic film pass (teal/orange balance, contrast curve, sharpening, vignette
+and fine film grain).
 
-Visual overhaul (Zack D. Films study pass): bright high-key daylight studio
-with floor-to-ceiling windows, sky and hills backdrop, sheer curtains, mirror
-wall with ballet barre, plants, speakers, bench, bags and bottles; closer
-medium, insert and face cameras with shallow depth of field, gentle handheld
-drift and motion blur; redesigned stylised-real cast (larger expressive eyes,
-defined brows and lips, layered hair, matte satin bustier and corset, fabric
-stockings, sleek red-soled stilettos, defined sneakers/trackwear); AgX Punchy
-grade; every character body-skinned once and garments weighted from the same
-clean surface so sleeves and trousers deform without tearing.
+Visual overhaul (Zack D. Films study pass): realistic MIT-licensed Rocketbox
+scanned cast with ARKit faces and real mocap clips, a fresh clip/held pose on
+every cut, recentred on every floor mark; Lorrie styled in deep crimson stage
+top and high-cut shorts with black corset, gold buckle, crimson trim, gartered
+thigh-high stockings and red-soled stilettos; bright high-key studio with
+windows, mirror wall + barre, plants, speakers, bench, bags and bottles, plus
+a pastel LED stage with truss and moving heads; closer medium/insert/face
+cameras with shallow depth of field, handheld drift and motion blur.
 
 ## Known limitations
 
-- Characters and sets are original procedural Blender geometry with stylised
-  faces/materials (no scanned human assets or external models). This is the
-  deliberate Blender-only asset factory required by the bible; the result is a
-  clean stylised 3D Short rather than a photoreal human render.
+- The cast uses the pre-made Rocketbox scanned avatars (hair and clothing
+  atlases recoloured per character); sets, props, Lorrie's overlay, lighting,
+  cameras, edit, music and sound design are original Blender/numpy assets.
 - Music/SFX are synthesised with numpy; narration is edge-tts.
 - Cloud render uses software EEVEE Next (CPU); final delivery quality is
   capped by that renderer rather than a path-traced studio.
