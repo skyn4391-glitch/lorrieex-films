@@ -1,5 +1,6 @@
 name: Sync v2 final from release
 
+# Copies the released v2.0.0 master back into the repo as a lighter preview copy.
 on:
   workflow_dispatch:
   push:
