@@ -1,0 +1,11 @@
+ass_LorrieCaption_relative rc=0 stderr=Unable to revert mtime: /usr/share/fonts
+Unable to revert mtime: /usr/share/fonts/truetype
+Unable to revert mtime: /usr/share/fonts/truetype/dejavu
+Unable to revert mtime: /usr/share/fonts/truetype/lato
+Unable to revert mtime: /usr/share/fonts/truetype/liberation
+Unable to revert mtime: /usr/share/fonts/truetype/noto
+
+ass_LorrieCaption_abs rc=0 stderr=
+ass_PoppinsExtraBold_abs rc=0 stderr=
+ass_Poppins_abs rc=0 stderr=
+ass_TitanOne_abs rc=0 stderr=
