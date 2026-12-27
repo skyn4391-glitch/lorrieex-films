@@ -1,0 +1,39 @@
+name: Preview dist size check
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/preview-size.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  size:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-audit --no-fund
+          npm run build
+          du -sh dist
+          du -ah dist | sort -h | tail -n 25 > /tmp/size.txt
+          ls -la > /tmp/ls.txt
+          { echo "DIST:"; du -sb dist; echo "--- largest ---"; cat /tmp/size.txt; echo "--- repo sizes ---"; du -sh assets blender output _references dist; } > preview-size.txt
+          cat preview-size.txt
+      - name: Commit size report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview-size.txt
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Preview dist size report [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 3; done
+          exit 1
