@@ -303,10 +303,10 @@ def _add_lorrie_overlay(char, arm, spec, cut_z):
         heel_parts.append(add_sphere(f"pump_heel_{side}", (ax, ay + 0.018, 0.068), (0.041, 0.050, 0.052), black, 20, 12))
         heel_parts.append(add_cube(f"pump_sole_{side}", (ax, ay - 0.055, 0.010), (0.076, 0.205, 0.011), redsole, bevel=0.004))
         heel_parts.append(add_cylinder(f"pump_stiletto_{side}", (ax, ay + 0.040, 0.052), 0.0075, 0.105, black, vertices=12))
-        strap = add_torus(f"pump_strap_{side}", (ax, ay + 0.002, ay + 0.0 if False else 0.108), 0.041, 0.0055, black, seg=24, ring=8)
+        strap = add_torus(f"pump_strap_{side}", (ax, ay + 0.002, ankle.z + 0.008), 0.041, 0.0055, black, seg=24, ring=8)
         strap.scale = (1.0, 1.1, 1.0)
         heel_parts.append(strap)
-        heel_parts.append(add_sphere(f"pump_stud_{side}", (ax + 0.040, ay + 0.004, 0.108), (0.008, 0.008, 0.008), gold, 10, 8))
+        heel_parts.append(add_sphere(f"pump_stud_{side}", (ax + 0.040, ay + 0.004, ankle.z + 0.008), (0.008, 0.008, 0.008), gold, 10, 8))
         for p in heel_parts:
             if p.type == "MESH":
                 for poly in p.data.polygons:
@@ -381,12 +381,6 @@ def build_avatar_character(spec, collection="01_CHARACTERS_HERO"):
             kept.append(m)
         else:
             bpy.data.objects.remove(m, do_unlink=True)
-    for o in new_objs:
-        if o.type not in ("MESH", "ARMATURE") and o not in ():
-            try:
-                bpy.data.objects.remove(o, do_unlink=True)
-            except Exception:
-                pass
     if is_lorrie:
         for m in list(kept):
             if m.name.split(".")[0] == "Shoes":
