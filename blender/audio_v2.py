@@ -44,6 +44,29 @@ BEAT = 60.0 / BPM
 STEP = BEAT / 2.0
 
 
+def ensure_caption_font():
+    """Rename the static Poppins ExtraBold so libass/fontconfig always finds it."""
+    src = ROOT / "assets" / "fonts" / "Poppins-ExtraBold.ttf"
+    dst = ROOT / "assets" / "fonts" / "LorrieCaption.ttf"
+    try:
+        from fontTools.ttLib import TTFont
+        f = TTFont(str(src))
+        for rec in f["name"].names:
+            if rec.nameID in (1, 16):
+                rec.string = "LorrieCaption"
+            elif rec.nameID in (2, 17):
+                rec.string = "Regular"
+            elif rec.nameID == 4:
+                rec.string = "LorrieCaption"
+            elif rec.nameID == 6:
+                rec.string = "LorrieCaption"
+        f["OS/2"].usWeightClass = 800
+        f.save(str(dst))
+        print("CAPTION_FONT", dst)
+    except Exception as exc:
+        print("CAPTION_FONT_SKIPPED", exc)
+
+
 def ensure_bold_font():
     """Instantiate a static 700-weight Fredoka so libass renders chunky captions."""
     src = ROOT / "assets" / "fonts" / "Fredoka.ttf"
@@ -283,7 +306,7 @@ def write_captions(cues):
         "WrapStyle: 2", "ScaledBorderAndShadow: yes", "",
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        "Style: Caption,Poppins ExtraBold,74,&H00FFFFFF,&H00FFFFFF,&H00101014,&H99000000,0,0,0,0,100,100,0.3,0,1,5,3,2,60,60,410,1",
+        "Style: Caption,LorrieCaption,78,&H00FFFFFF,&H00FFFFFF,&H00101014,&H99000000,0,0,0,0,100,100,0.3,0,1,6,3,2,60,60,420,1",
         "",
         "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
@@ -591,6 +614,7 @@ def write_wav(path, stereo):
 
 
 def main():
+    ensure_caption_font()
     vo = synth_voice()
     lines, total = build_timeline(vo)
     total_secs[0] = total

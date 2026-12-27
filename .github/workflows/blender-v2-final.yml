@@ -209,17 +209,19 @@ jobs:
           python3 -m pip install --quiet fonttools
           python3 - <<'PY'
           from fontTools.ttLib import TTFont
-          from fontTools.varLib.instancer import instantiateVariableFont
-          f = TTFont('assets/fonts/Fredoka.ttf')
-          inst = instantiateVariableFont(f, {'wght': 700, 'wdth': 100})
-          for rec in inst['name'].names:
-              if rec.nameID in (2, 17):
-                  rec.string = 'Bold'
+          f = TTFont('assets/fonts/Poppins-ExtraBold.ttf')
+          for rec in f['name'].names:
+              if rec.nameID in (1, 16):
+                  rec.string = 'LorrieCaption'
+              elif rec.nameID in (2, 17):
+                  rec.string = 'Regular'
+              elif rec.nameID == 4:
+                  rec.string = 'LorrieCaption'
               elif rec.nameID == 6:
-                  rec.string = 'Fredoka-Bold'
-          inst['OS/2'].usWeightClass = 700
-          inst.save('assets/fonts/Fredoka-Bold.ttf')
-          print('Fredoka-Bold.ttf written')
+                  rec.string = 'LorrieCaption'
+          f['OS/2'].usWeightClass = 800
+          f.save('assets/fonts/LorrieCaption.ttf')
+          print('LorrieCaption.ttf written')
           PY
 
       - name: Download frames and prep

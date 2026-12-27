@@ -26,7 +26,7 @@ AVATAR_DIR = os.path.join(ROOT, "assets", "avatars")
 AVATAR_FILES = {
     "lorrie": "mei.glb",
     "mina": "priya.glb",
-    "aeri": "hannah.glb",
+    "aeri": "sophia.glb",
     "nova": "olivia.glb",
 }
 KEEP_ORIGINAL = ["Body", "Hair", "Outfit_original", "Skin_original", "Shoes"]
@@ -140,7 +140,7 @@ def _tint_material(mat, tint):
     nt.links.new(mix.outputs[0], inp)
 
 
-def _setup_materials(av_mats, cid, style, is_lorrie):
+def _setup_materials(av_mats, cid, style, is_lorrie, outfit_mats=()):
     for m in av_mats:
         if m is None:
             continue
@@ -161,16 +161,16 @@ def _setup_materials(av_mats, cid, style, is_lorrie):
                 m.show_transparent_back = True
             except Exception:
                 pass
-        if m.name.startswith("Outfit"):
+        if m in outfit_mats:
             _tint_material(m, style["tint"])
             bsdf = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if m.use_nodes else None
             if bsdf is not None:
                 try:
-                    bsdf.inputs["Roughness"].default_value = style.get("satin", 0.58) if is_lorrie else 0.52
+                    bsdf.inputs["Roughness"].default_value = style.get("satin", 0.58) if is_lorrie else 0.55
                 except Exception:
                     pass
                 try:
-                    bsdf.inputs["Sheen Weight"].default_value = 0.28 if is_lorrie else 0.0
+                    bsdf.inputs["Sheen Weight"].default_value = 0.25 if is_lorrie else 0.0
                 except Exception:
                     pass
 
@@ -238,27 +238,29 @@ def _add_lorrie_overlay(char, arm, spec, cut_z):
     crimson = make_mat("OV_crimson", _hex_rgb("#a31731"), rough=0.28, spec=0.55, coat=0.2, bump_strength=0.0)
     redsole = make_mat("OV_redsole", _hex_rgb("#b01824"), rough=0.36, spec=0.5, bump_strength=0.0)
     gold = make_mat("OV_gold", _hex_rgb("#ffd36b"), rough=0.18, metal=1.0, bump_strength=0.0)
-    stocking = make_mat("OV_stocking", (0.016, 0.012, 0.020), rough=0.34, spec=0.5, coat=0.12, bump_strength=0.0)
+    stocking = make_mat("OV_stocking", (0.016, 0.012, 0.020), rough=0.42, spec=0.38, coat=0.08, bump_strength=0.0)
 
     bones = arm.data.bones
     def bh(n):
         b = bones.get("mixamorig:" + n)
         return b.head_local.copy(), b.tail_local.copy()
 
-    # ---- waist corset -----------------------------------------------------
+    # ---- waist corset (under the bust, tapered at the natural waist) ------
     sp0, _ = bh("Spine")
     sp1, _ = bh("Spine1")
     sp2, _ = bh("Spine2")
-    zc = (sp1.z + sp2.z) * 0.5 - 0.015
-    h = 0.225
+    h = 0.195
+    zc = sp1.z - 0.020
+    z_bot = zc - h / 2
+    z_top = zc + h / 2
     parts = []
-    parts.append(_open_tube("corset_shell", (0, 0, zc - h / 2), (0, 0, zc + h / 2),
-                            0.150, 0.136, black, verts=32, sy=0.77))
-    for zz, rr in ((zc - h / 2, 0.150), (zc + h / 2, 0.136), (zc + h / 2 - 0.045, 0.140)):
-        t = add_torus("corset_trim", (0, 0, zz), rr, 0.0075, crimson, seg=32, ring=8)
-        t.scale = (1.0, 0.77, 1.0)
+    parts.append(_open_tube("corset_shell", (0, 0, z_bot), (0, 0, z_top),
+                            0.149, 0.132, black, verts=32, sy=0.76))
+    for zz, rr in ((z_bot, 0.149), (z_top, 0.132), (z_bot + 0.025, 0.146)):
+        t = add_torus("corset_trim", (0, 0, zz), rr, 0.0070, crimson, seg=32, ring=8)
+        t.scale = (1.0, 0.76, 1.0)
         parts.append(t)
-    parts.append(add_cube("corset_buckle", (0, -0.112, zc + 0.005), (0.038, 0.010, 0.052), gold, bevel=0.004))
+    parts.append(add_cube("corset_buckle", (0, -0.111, zc + 0.002), (0.036, 0.010, 0.050), gold, bevel=0.004))
     for p in parts:
         if p.type == "MESH":
             for poly in p.data.polygons:
@@ -295,18 +297,21 @@ def _add_lorrie_overlay(char, arm, spec, cut_z):
                           (0.009, 0.007, 0.009), gold, 12, 8)
         band_j = join_objects([band, stud], f"OV_Lorrie_Band_{side}")
         _rigid_bind(band_j, arm, f"mixamorig:{mix}UpLeg")
-        # stiletto pump with red sole and gold ankle stud
+        # stiletto pump with pointed toe, thin red sole and needle heel
         ay = ankle.y
         ax = ankle.x
         heel_parts = []
-        heel_parts.append(add_sphere(f"pump_vamp_{side}", (ax, ay - 0.070, 0.048), (0.042, 0.108, 0.036), black, 20, 12))
-        heel_parts.append(add_sphere(f"pump_heel_{side}", (ax, ay + 0.018, 0.068), (0.041, 0.050, 0.052), black, 20, 12))
-        heel_parts.append(add_cube(f"pump_sole_{side}", (ax, ay - 0.055, 0.010), (0.076, 0.205, 0.011), redsole, bevel=0.004))
-        heel_parts.append(add_cylinder(f"pump_stiletto_{side}", (ax, ay + 0.040, 0.052), 0.0075, 0.105, black, vertices=12))
-        strap = add_torus(f"pump_strap_{side}", (ax, ay + 0.002, ankle.z + 0.008), 0.041, 0.0055, black, seg=24, ring=8)
+        heel_parts.append(add_cone(f"pump_toe_{side}", (ax, ay - 0.135, 0.042), 0.034, 0.012, 0.145, black,
+                                   rot=(math.radians(96), 0, 0), vertices=18))
+        heel_parts.append(add_sphere(f"pump_vamp_{side}", (ax, ay - 0.045, 0.060), (0.038, 0.068, 0.034), black, 20, 12))
+        heel_parts.append(add_sphere(f"pump_heel_{side}", (ax, ay + 0.020, 0.078), (0.035, 0.042, 0.046), black, 18, 10))
+        heel_parts.append(add_cube(f"pump_sole_{side}", (ax, ay - 0.060, 0.006), (0.064, 0.200, 0.005), redsole, bevel=0.002))
+        heel_parts.append(add_cone(f"pump_stiletto_{side}", (ax, ay + 0.043, 0.050), 0.0035, 0.0095, 0.100, black,
+                                   vertices=12))
+        strap = add_torus(f"pump_strap_{side}", (ax, ay + 0.002, ankle.z + 0.008), 0.036, 0.0045, black, seg=24, ring=8)
         strap.scale = (1.0, 1.1, 1.0)
         heel_parts.append(strap)
-        heel_parts.append(add_sphere(f"pump_stud_{side}", (ax + 0.040, ay + 0.004, ankle.z + 0.008), (0.008, 0.008, 0.008), gold, 10, 8))
+        heel_parts.append(add_sphere(f"pump_stud_{side}", (ax + 0.036, ay + 0.004, ankle.z + 0.008), (0.007, 0.007, 0.007), gold, 10, 8))
         for p in heel_parts:
             if p.type == "MESH":
                 for poly in p.data.polygons:
@@ -400,11 +405,22 @@ def build_avatar_character(spec, collection="01_CHARACTERS_HERO"):
     move_to_coll(arm, collection)
 
     av_mats = []
+    outfit_mats = []
     for m in kept:
-        for slot in m.material_slots:
-            if slot.material and slot.material not in av_mats:
+        base = m.name.split(".")[0]
+        for i, slot in enumerate(m.material_slots):
+            if slot.material is None:
+                continue
+            if base == "Outfit_original":
+                # each Rocketbox outfit shares its atlas with skin/body; give
+                # the outfit its own copy so the cast tint only recolours cloth
+                own = slot.material.copy()
+                slot.material = own
+                outfit_mats.append(own)
+                av_mats.append(own)
+            elif slot.material not in av_mats:
                 av_mats.append(slot.material)
-    _setup_materials(av_mats, cid, style, is_lorrie)
+    _setup_materials(av_mats, cid, style, is_lorrie, outfit_mats=outfit_mats)
     for m in kept:
         move_to_coll(m, collection)
         for p in m.data.polygons:

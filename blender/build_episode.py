@@ -41,6 +41,11 @@ def main():
 
     studio = build_studio()
     stage = build_stage(offset=(STAGE_X, 0.0, 0.0))
+    # cinematic colour separation: hard magenta / cyan rims on the studio cast
+    add_area_light("LIGHT_Cine_RimPink", (-1.8, 1.7, 2.7), (0.0, 0.05, 1.25), 160,
+                   color=(1.0, 0.20, 0.45), size=1.2)
+    add_area_light("LIGHT_Cine_RimCyan", (1.8, 1.4, 2.5), (0.0, 0.05, 1.25), 140,
+                   color=(0.20, 0.65, 1.0), size=1.2)
     print("SETS_DONE", round(time.time() - t0, 1))
 
     chars = {}
