@@ -1,0 +1,86 @@
+name: Sync v2 final from release
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sync-v2-release.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install ffmpeg-static
+        run: |
+          npm install --no-audit --no-fund
+          echo "FFMPEG_BIN=$(node --input-type=module -e "import ffmpeg from 'ffmpeg-static'; console.log(ffmpeg)")" >> "$GITHUB_ENV"
+      - name: Download v2 release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          mkdir -p /tmp/rel
+          gh release download v2.0.0 --pattern 'master_short.mp4' --dir /tmp/rel --clobber
+          gh release download v2.0.0 --pattern 'poster.jpg' --dir /tmp/rel --clobber
+          for f in 01-hook-detail 02-hook-group 03-feet-insert 04-torso-insert 05-arms-insert \
+                   06-weight-face 07-chest-insert 08-isolation-close 09-repetition-rear \
+                   10-formation 11-stage-face; do
+            gh release download v2.0.0 --pattern "$f.jpg" --dir /tmp/rel --clobber
+          done
+          ls -la /tmp/rel
+      - name: Build repo delivery copy
+        run: |
+          set -e
+          cp /tmp/rel/poster.jpg output/poster.jpg
+          rm -rf output/v2/stills && mkdir -p output/v2/stills
+          for f in 01-hook-detail 02-hook-group 03-feet-insert 04-torso-insert 05-arms-insert \
+                   06-weight-face 07-chest-insert 08-isolation-close 09-repetition-rear \
+                   10-formation 11-stage-face; do
+            cp "/tmp/rel/$f.jpg" "output/v2/stills/$f.jpg"
+          done
+          "$FFMPEG_BIN" -y -v error -i /tmp/rel/master_short.mp4 \
+            -c:v libx264 -preset medium -crf 23 -pix_fmt yuv420p -profile:v high -level 4.2 \
+            -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart \
+            -c:a aac -b:a 160k -ar 48000 output/lorrieex-mai-linhi-short.mp4
+          "$FFMPEG_BIN" -hide_banner -i output/lorrieex-mai-linhi-short.mp4 2>&1 | head -n 20 > /tmp/ffprobe.txt || true
+          {
+            echo "LorrieEX Blender v2 final render report (overhaul)"
+            echo "source: GitHub Release v2.0.0 master_short.mp4 (rendered from commit 63c0b2e)"
+            echo "preview copy: CRF 23 transcode from master"
+            echo "preview size: $(du -h output/lorrieex-mai-linhi-short.mp4 | cut -f1)"
+            echo "--- ffmpeg stream info ---"
+            cat /tmp/ffprobe.txt
+            echo "--- audio report ---"
+            cat output/v2/audio-report.txt 2>/dev/null || true
+          } > output/v2/render-report.txt
+          cat output/v2/render-report.txt
+      - name: Commit synced outputs
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -- assets/fonts/LorrieCaption.ttf 2>/dev/null || true
+          git add output
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Finalize Blender v2 overhaul film from release [skip ci]"
+          git fetch origin main
+          git rebase -X theirs origin/main || true
+          for i in 1 2 3; do
+            git push && exit 0
+            sleep 4
+            git fetch origin main
+            git rebase -X theirs origin/main || true
+          done
+          exit 1

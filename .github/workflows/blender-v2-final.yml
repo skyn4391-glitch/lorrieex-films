@@ -334,6 +334,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -- assets/fonts/LorrieCaption.ttf 2>/dev/null || true
           rm -f output/lorrieex-mai-linhi-short-master.mp4 output/v2/master_short.mp4 output/v2/narration.wav output/v2/premix.wav
           git add output/lorrieex-mai-linhi-short.mp4 output/poster.jpg output/v2 \
                   blender/episode/project_master.blend blender/episode/episode_manifest.json 2>/dev/null || true
