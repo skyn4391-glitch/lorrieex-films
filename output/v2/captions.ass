@@ -7,10 +7,12 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Caption,LorrieCaption,78,&H00FFFFFF,&H00FFFFFF,&H00101014,&H99000000,0,0,0,0,100,100,0.3,0,1,6,3,2,60,60,420,1
+Style: Caption,Poppins,82,&H00FFFFFF,&H00FFFFFF,&H00101014,&H99000000,0,0,0,0,100,100,0.3,0,1,6,3,2,60,60,430,1
+Style: Watermark,Poppins,34,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,1.5,0,1,2,1,9,40,40,54,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:40.07,Watermark,,0,0,0,,{\an9\pos(1040,58)\alpha&H58&}LORRIE EX
 Dialogue: 0,0:00:00.20,0:00:00.92,Caption,,0,0,0,,{\fad(60,80)}How can a K-pop
 Dialogue: 0,0:00:00.94,0:00:01.71,Caption,,0,0,0,,{\fad(60,80)}cover team hit a
 Dialogue: 0,0:00:01.73,0:00:02.41,Caption,,0,0,0,,{\fad(60,80)}move like they
