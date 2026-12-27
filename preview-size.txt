@@ -1,0 +1,34 @@
+DIST:
+69643014	dist
+--- largest ---
+144K	dist/output/v2/stills/04-torso-insert.jpg
+152K	dist/assets/fonts/LorrieCaption.ttf
+152K	dist/assets/fonts/Poppins-ExtraBold.ttf
+156K	dist/assets/fonts/Fredoka.ttf
+156K	dist/output/v2/stills/09-repetition-rear.jpg
+200K	dist/kit
+220K	dist/output/test/hero.jpg
+224K	dist/output/test
+252K	dist/output/v2/stills/02-hook-group.jpg
+252K	dist/output/v2/stills/10-formation.jpg
+408K	dist/output/poster.jpg
+520K	dist/assets/fonts
+1.3M	dist/vendor/three/three.module.js
+1.4M	dist/vendor
+1.4M	dist/vendor/three
+1.6M	dist/output/v2
+1.6M	dist/output/v2/stills
+13M	dist/assets/avatars/olivia.glb
+13M	dist/assets/avatars/priya.glb
+14M	dist/assets/avatars/mei.glb
+24M	dist/output/lorrieex-mai-linhi-short.mp4
+26M	dist/output
+39M	dist/assets/avatars
+40M	dist/assets
+67M	dist
+--- repo sizes ---
+62M	assets
+45M	blender
+47M	output
+79M	_references
+67M	dist
