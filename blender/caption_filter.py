@@ -40,7 +40,6 @@ def main():
     # libass variant
     (out_dir / "vf_ass.txt").write_text(
         f"{GRADE},ass=output/v2/captions.ass:fontsdir=assets/fonts", encoding="utf-8")
-    # drawtext variant (explicit font file, no fontconfig lookup)
     parts = [GRADE]
     for c in cues:
         txt = esc_drawtext(str(c["text"]).replace("\n", " "))

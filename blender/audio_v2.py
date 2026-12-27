@@ -306,11 +306,14 @@ def write_captions(cues):
         "WrapStyle: 2", "ScaledBorderAndShadow: yes", "",
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        "Style: Caption,LorrieCaption,78,&H00FFFFFF,&H00FFFFFF,&H00101014,&H99000000,0,0,0,0,100,100,0.3,0,1,6,3,2,60,60,420,1",
+        "Style: Caption,Poppins,82,&H00FFFFFF,&H00FFFFFF,&H00101014,&H99000000,0,0,0,0,100,100,0.3,0,1,6,3,2,60,60,430,1",
+        "Style: Watermark,Poppins,34,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,1.5,0,1,2,1,9,40,40,54,1",
         "",
         "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
+    wm_end = total_secs[0] if total_secs[0] > 0.5 else (cues[-1]["end"] if cues else 1.0)
+    ass.append(f"Dialogue: 1,{fmt_ass_time(0)},{fmt_ass_time(wm_end)},Watermark,,0,0,0,,{{\\an9\\pos(1040,58)\\alpha&H58&}}LORRIE EX")
     for c in cues:
         ass.append(f"Dialogue: 0,{fmt_ass_time(c['start'])},{fmt_ass_time(c['end'])},Caption,,0,0,0,,{{\\fad(60,80)}}{c['text']}")
     (OUT / "captions.ass").write_text("\n".join(ass) + "\n", encoding="utf-8")
