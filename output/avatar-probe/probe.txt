@@ -1,0 +1,55 @@
+===  mei objects 14 meshes 13 arms 1 import_s 0.72
+meshes: [('Body', 'Rig', 1724, 2954, ['ARMATURE']), ('Hair', 'Rig', 934, 936, ['ARMATURE']), ('Outfit_formal', 'Rig', 1847, 2834, ['ARMATURE']), ('Outfit_original', 'Rig', 2566, 3726, ['ARMATURE']), ('Shoes', 'Rig', 329, 440, ['ARMATURE']), ('Skin_formal', 'Rig', 1034, 1594, ['ARMATURE']), ('Skin_original', 'Rig', 1030, 1592, ['ARMATURE']), ('Skin_shirt', 'Rig', 1110, 1721, ['ARMATURE']), ('Skin_tee', 'Rig', 1548, 2418, ['ARMATURE']), ('Top_shirt', 'Rig', 1161, 1793, ['ARMATURE']), ('Top_tee', 'Rig', 680, 1037, ['ARMATURE']), ('Trousers', 'Rig', 495, 752, ['ARMATURE']), ('Icosphere', None, 42, 80, [])]
+actions: [('Argue_Rig', (0.0, 785.6), 800), ('Cheer_Rig', (0.0, 366.4), 800), ('Clap_Rig', (0.0, 382.4), 800), ('Confident_Rig', (0.0, 782.4), 800), ('Drink_Rig', (0.0, 284.8), 800), ('Idle_Rig', (0.0, 372.8), 800), ('Laugh_Rig', (0.0, 248.0), 800), ('Phone_Rig', (0.0, 987.2), 800), ('Shrug_Rig', (0.0, 43.2), 800), ('Talk_Rig', (0.0, 656.0), 800), ('Think_Rig', (0.0, 225.6), 800), ('Walk_Rig', (0.0, 28.8), 800), ('Wave_Rig', (0.0, 132.8), 800)]
+armature Rig loc (0.0, 0.0, 0.0) rot (0.0, 0.0, 0.0) scale (1.0, 1.0, 1.0) parent None bones 80 action Idle_Rig nla 13
+  bone mixamorig:Hips head (-0.0, 0.0, 0.923) tail (0.0, -0.12, 0.923)
+  bone mixamorig:Head head (0.0, 0.056, 1.522) tail (-0.0, 0.024, 1.517)
+  bone mixamorig:LeftFoot head (0.118, 0.063, 0.1) tail (0.16, -0.099, 0.103)
+bbox (-0.951, -1.0, -1.0) (0.951, 1.0, 1.742) size (1.902, 2.0, 2.742)
+rendered /home/runner/work/lorrieex-films/lorrieex-films/output/avatar-probe/mei_Idle.png frame 74
+rendered /home/runner/work/lorrieex-films/lorrieex-films/output/avatar-probe/mei_Wave.png frame 46
+rendered /home/runner/work/lorrieex-films/lorrieex-films/output/avatar-probe/mei_Cheer.png frame 128
+rendered /home/runner/work/lorrieex-films/lorrieex-films/output/avatar-probe/mei_Confident.png frame 469
+idle head world (-0.0, 0.004, 1.525)
+done mei 44.3
+===  priya objects 14 meshes 13 arms 1 import_s 0.62
+meshes: [('Body', 'Rig', 1934, 3252, ['ARMATURE']), ('Hair', 'Rig', 732, 770, ['ARMATURE']), ('Outfit_formal', 'Rig', 1847, 2834, ['ARMATURE']), ('Outfit_original', 'Rig', 1741, 2650, ['ARMATURE']), ('Shoes', 'Rig', 325, 438, ['ARMATURE']), ('Skin_formal', 'Rig', 1034, 1594, ['ARMATURE']), ('Skin_original', 'Rig', 996, 1604, ['ARMATURE']), ('Skin_shirt', 'Rig', 1110, 1721, ['ARMATURE']), ('Skin_tee', 'Rig', 1548, 2418, ['ARMATURE']), ('Top_shirt', 'Rig', 1161, 1793, ['ARMATURE']), ('Top_tee', 'Rig', 680, 1037, ['ARMATURE']), ('Trousers', 'Rig', 492, 754, ['ARMATURE']), ('Icosphere.001', None, 42, 80, [])]
+actions: [('Argue_Rig', (0.0, 785.6), 800), ('Argue_Rig.001', (0.0, 785.6), 800), ('Cheer_Rig', (0.0, 366.4), 800), ('Cheer_Rig.001', (0.0, 366.4), 800), ('Clap_Rig', (0.0, 382.4), 800), ('Clap_Rig.001', (0.0, 382.4), 800), ('Confident_Rig', (0.0, 782.4), 800), ('Confident_Rig.001', (0.0, 782.4), 800), ('Drink_Rig', (0.0, 284.8), 800), ('Drink_Rig.001', (0.0, 284.8), 800), ('Idle_Rig', (0.0, 372.8), 800), ('Idle_Rig.001', (0.0, 372.8), 800), ('Laugh_Rig', (0.0, 248.0), 800), ('Laugh_Rig.001', (0.0, 248.0), 800), ('Phone_Rig', (0.0, 987.2), 800), ('Phone_Rig.001', (0.0, 987.2), 800), ('Shrug_Rig', (0.0, 43.2), 800), ('Shrug_Rig.001', (0.0, 43.2), 800), ('Talk_Rig', (0.0, 656.0), 800), ('Talk_Rig.001', (0.0, 656.0), 800)]
+armature Rig loc (0.0, 0.0, 0.0) rot (0.0, 0.0, 0.0) scale (1.0, 1.0, 1.0) parent None bones 80 action Idle_Rig.001 nla 13
+  bone mixamorig:Hips head (-0.0, 0.0, 0.923) tail (0.0, -0.12, 0.923)
+  bone mixamorig:Head head (0.0, 0.056, 1.522) tail (-0.0, 0.024, 1.517)
+  bone mixamorig:LeftFoot head (0.118, 0.063, 0.1) tail (0.16, -0.099, 0.103)
+bbox (-0.951, -1.0, -1.0) (0.951, 1.0, 1.738) size (1.902, 2.0, 2.738)
+done priya 0.6
+===  hannah objects 14 meshes 13 arms 1 import_s 0.66
+meshes: [('Body', 'Rig', 1862, 3340, ['ARMATURE']), ('Hair', 'Rig', 449, 552, ['ARMATURE']), ('Outfit_formal', 'Rig', 2741, 3651, ['ARMATURE']), ('Outfit_original', 'Rig', 1914, 3020, ['ARMATURE']), ('Shoes', 'Rig', 329, 440, ['ARMATURE']), ('Skin_formal', 'Rig', 1211, 1763, ['ARMATURE']), ('Skin_original', 'Rig', 1036, 1604, ['ARMATURE']), ('Skin_shirt', 'Rig', 1110, 1721, ['ARMATURE']), ('Skin_tee', 'Rig', 1548, 2418, ['ARMATURE']), ('Top_shirt', 'Rig', 1161, 1793, ['ARMATURE']), ('Top_tee', 'Rig', 680, 1037, ['ARMATURE']), ('Trousers', 'Rig', 495, 752, ['ARMATURE']), ('Icosphere.002', None, 42, 80, [])]
+actions: [('Argue_Rig', (0.0, 785.6), 800), ('Argue_Rig.001', (0.0, 785.6), 800), ('Argue_Rig.002', (0.0, 785.6), 800), ('Cheer_Rig', (0.0, 366.4), 800), ('Cheer_Rig.001', (0.0, 366.4), 800), ('Cheer_Rig.002', (0.0, 366.4), 800), ('Clap_Rig', (0.0, 382.4), 800), ('Clap_Rig.001', (0.0, 382.4), 800), ('Clap_Rig.002', (0.0, 382.4), 800), ('Confident_Rig', (0.0, 782.4), 800), ('Confident_Rig.001', (0.0, 782.4), 800), ('Confident_Rig.002', (0.0, 782.4), 800), ('Drink_Rig', (0.0, 284.8), 800), ('Drink_Rig.001', (0.0, 284.8), 800), ('Drink_Rig.002', (0.0, 284.8), 800), ('Idle_Rig', (0.0, 372.8), 800), ('Idle_Rig.001', (0.0, 372.8), 800), ('Idle_Rig.002', (0.0, 372.8), 800), ('Laugh_Rig', (0.0, 248.0), 800), ('Laugh_Rig.001', (0.0, 248.0), 800)]
+armature Rig loc (0.0, 0.0, 0.0) rot (0.0, 0.0, 0.0) scale (1.0, 1.0, 1.0) parent None bones 80 action Idle_Rig.002 nla 13
+  bone mixamorig:Hips head (-0.0, 0.0, 0.923) tail (0.0, -0.12, 0.923)
+  bone mixamorig:Head head (0.0, 0.056, 1.522) tail (-0.0, 0.024, 1.517)
+  bone mixamorig:LeftFoot head (0.118, 0.063, 0.1) tail (0.16, -0.099, 0.103)
+bbox (-0.951, -1.0, -1.0) (0.951, 1.0, 1.763) size (1.902, 2.0, 2.763)
+rendered /home/runner/work/lorrieex-films/lorrieex-films/output/avatar-probe/hannah_Idle.png frame 74
+rendered /home/runner/work/lorrieex-films/lorrieex-films/output/avatar-probe/hannah_Wave.png frame 46
+rendered /home/runner/work/lorrieex-films/lorrieex-films/output/avatar-probe/hannah_Cheer.png frame 128
+rendered /home/runner/work/lorrieex-films/lorrieex-films/output/avatar-probe/hannah_Confident.png frame 469
+idle head world (-0.0, 0.004, 1.525)
+done hannah 27.8
+===  sophia objects 12 meshes 11 arms 1 import_s 0.61
+meshes: [('Body', 'Rig', 1911, 3406, ['ARMATURE']), ('Hair', 'Rig', 556, 552, ['ARMATURE']), ('Outfit_original', 'Rig', 1699, 2570, ['ARMATURE']), ('Shoes', 'Rig', 325, 438, ['ARMATURE']), ('Skin_original', 'Rig', 1138, 1742, ['ARMATURE']), ('Skin_shirt', 'Rig', 1110, 1721, ['ARMATURE']), ('Skin_tee', 'Rig', 1554, 2430, ['ARMATURE']), ('Top_shirt', 'Rig', 1154, 1777, ['ARMATURE']), ('Top_tee', 'Rig', 682, 1032, ['ARMATURE']), ('Trousers', 'Rig', 493, 756, ['ARMATURE']), ('Icosphere.003', None, 42, 80, [])]
+actions: [('Argue_Rig', (0.0, 785.6), 800), ('Argue_Rig.001', (0.0, 785.6), 800), ('Argue_Rig.002', (0.0, 785.6), 800), ('Argue_Rig.003', (0.0, 785.6), 800), ('Cheer_Rig', (0.0, 366.4), 800), ('Cheer_Rig.001', (0.0, 366.4), 800), ('Cheer_Rig.002', (0.0, 366.4), 800), ('Cheer_Rig.003', (0.0, 366.4), 800), ('Clap_Rig', (0.0, 382.4), 800), ('Clap_Rig.001', (0.0, 382.4), 800), ('Clap_Rig.002', (0.0, 382.4), 800), ('Clap_Rig.003', (0.0, 382.4), 800), ('Confident_Rig', (0.0, 782.4), 800), ('Confident_Rig.001', (0.0, 782.4), 800), ('Confident_Rig.002', (0.0, 782.4), 800), ('Confident_Rig.003', (0.0, 782.4), 800), ('Drink_Rig', (0.0, 284.8), 800), ('Drink_Rig.001', (0.0, 284.8), 800), ('Drink_Rig.002', (0.0, 284.8), 800), ('Drink_Rig.003', (0.0, 284.8), 800)]
+armature Rig loc (0.0, 0.0, 0.0) rot (0.0, 0.0, 0.0) scale (1.0, 1.0, 1.0) parent None bones 80 action Idle_Rig.003 nla 13
+  bone mixamorig:Hips head (-0.0, 0.0, 0.923) tail (0.0, -0.12, 0.923)
+  bone mixamorig:Head head (0.0, 0.056, 1.522) tail (-0.0, 0.024, 1.517)
+  bone mixamorig:LeftFoot head (0.118, 0.063, 0.1) tail (0.16, -0.099, 0.103)
+bbox (-0.951, -1.0, -1.0) (0.951, 1.0, 1.731) size (1.902, 2.0, 2.731)
+done sophia 0.6
+===  olivia objects 14 meshes 13 arms 1 import_s 0.67
+meshes: [('Body', 'Rig', 2655, 4296, ['ARMATURE']), ('Hair', 'Rig', 844, 882, ['ARMATURE']), ('Outfit_formal', 'Rig', 2742, 3651, ['ARMATURE']), ('Outfit_original', 'Rig', 1863, 2832, ['ARMATURE']), ('Shoes', 'Rig', 325, 438, ['ARMATURE']), ('Skin_formal', 'Rig', 1211, 1763, ['ARMATURE']), ('Skin_original', 'Rig', 1201, 1822, ['ARMATURE']), ('Skin_shirt', 'Rig', 1110, 1721, ['ARMATURE']), ('Skin_tee', 'Rig', 1554, 2430, ['ARMATURE']), ('Top_shirt', 'Rig', 1154, 1781, ['ARMATURE']), ('Top_tee', 'Rig', 682, 1032, ['ARMATURE']), ('Trousers', 'Rig', 493, 756, ['ARMATURE']), ('Icosphere.004', None, 42, 80, [])]
+actions: [('Argue_Rig', (0.0, 785.6), 800), ('Argue_Rig.001', (0.0, 785.6), 800), ('Argue_Rig.002', (0.0, 785.6), 800), ('Argue_Rig.003', (0.0, 785.6), 800), ('Argue_Rig.004', (0.0, 785.6), 800), ('Cheer_Rig', (0.0, 366.4), 800), ('Cheer_Rig.001', (0.0, 366.4), 800), ('Cheer_Rig.002', (0.0, 366.4), 800), ('Cheer_Rig.003', (0.0, 366.4), 800), ('Cheer_Rig.004', (0.0, 366.4), 800), ('Clap_Rig', (0.0, 382.4), 800), ('Clap_Rig.001', (0.0, 382.4), 800), ('Clap_Rig.002', (0.0, 382.4), 800), ('Clap_Rig.003', (0.0, 382.4), 800), ('Clap_Rig.004', (0.0, 382.4), 800), ('Confident_Rig', (0.0, 782.4), 800), ('Confident_Rig.001', (0.0, 782.4), 800), ('Confident_Rig.002', (0.0, 782.4), 800), ('Confident_Rig.003', (0.0, 782.4), 800), ('Confident_Rig.004', (0.0, 782.4), 800)]
+armature Rig loc (0.0, 0.0, 0.0) rot (0.0, 0.0, 0.0) scale (1.0, 1.0, 1.0) parent None bones 80 action Idle_Rig.004 nla 13
+  bone mixamorig:Hips head (-0.0, 0.0, 0.923) tail (0.0, -0.12, 0.923)
+  bone mixamorig:Head head (0.0, 0.056, 1.522) tail (-0.0, 0.024, 1.517)
+  bone mixamorig:LeftFoot head (0.118, 0.063, 0.1) tail (0.16, -0.099, 0.103)
+bbox (-0.951, -1.0, -1.0) (0.951, 1.0, 1.742) size (1.902, 2.0, 2.742)
+done olivia 0.7
