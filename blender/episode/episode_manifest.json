@@ -2,8 +2,8 @@
   "production": "LorrieEX Blender First Production Bible v2",
   "episode": "How Mai Linhi and Other K-pop Cover Dancers Make Dancing Look So Effortless",
   "fps": 30,
-  "frames": 1210,
-  "duration": 40.35,
+  "frames": 1202,
+  "duration": 40.0722,
   "resolution": [
     1080,
     1920
@@ -50,6 +50,7 @@
     "03_ENVIRONMENT_ARCHITECTURE",
     "05_PROPS_SET_DRESSING",
     "06_LIGHTS",
-    "07_CAMERAS"
+    "07_CAMERAS",
+    "glTF_not_exported"
   ]
 }

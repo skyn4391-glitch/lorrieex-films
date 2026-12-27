@@ -1,37 +1,98 @@
+SETS_DONE 8.3
+07:35:50 | INFO: Data are loaded, start creating Blender stuff
+07:35:50 | INFO: Blender create Mesh node Mesh.002
+07:35:50 | INFO: Blender create Mesh node Mesh
+07:35:50 | INFO: Blender create Mesh node Mesh.010
+07:35:50 | INFO: Blender create Mesh node Mesh.001
+07:35:50 | INFO: Blender create Mesh node Mesh.005
+07:35:50 | INFO: Blender create Mesh node Mesh.011
+07:35:50 | INFO: Blender create Mesh node Mesh.003
+07:35:50 | INFO: Blender create Mesh node Mesh.007
+07:35:50 | INFO: Blender create Mesh node Mesh.009
+07:35:50 | INFO: Blender create Mesh node Mesh.006
+07:35:50 | INFO: Blender create Mesh node Mesh.008
+07:35:50 | INFO: Blender create Mesh node Mesh.004
+07:35:51 | INFO: glTF import finished in 0.58s
+AVATAR lorrie mei.glb objs 4 acts 13 jiggle 4 expr 4 1.09
+CHAR lorrie 9.4 meshes 4
+07:35:51 | INFO: Data are loaded, start creating Blender stuff
+07:35:51 | INFO: Blender create Mesh node Mesh.002
+07:35:51 | INFO: Blender create Mesh node Mesh
+07:35:51 | INFO: Blender create Mesh node Mesh.010
+07:35:51 | INFO: Blender create Mesh node Mesh.001
+07:35:51 | INFO: Blender create Mesh node Mesh.005
+07:35:51 | INFO: Blender create Mesh node Mesh.011
+07:35:51 | INFO: Blender create Mesh node Mesh.003
+07:35:51 | INFO: Blender create Mesh node Mesh.007
+07:35:51 | INFO: Blender create Mesh node Mesh.009
+07:35:51 | INFO: Blender create Mesh node Mesh.006
+07:35:51 | INFO: Blender create Mesh node Mesh.008
+07:35:51 | INFO: Blender create Mesh node Mesh.004
+07:35:52 | INFO: glTF import finished in 0.59s
+AVATAR mina priya.glb objs 5 acts 13 jiggle 4 expr 4 0.71
+CHAR mina 10.1 meshes 5
+07:35:52 | INFO: Data are loaded, start creating Blender stuff
+07:35:52 | INFO: Blender create Mesh node Mesh.002
+07:35:52 | INFO: Blender create Mesh node Mesh
+07:35:52 | INFO: Blender create Mesh node Mesh.010
+07:35:52 | INFO: Blender create Mesh node Mesh.001
+07:35:52 | INFO: Blender create Mesh node Mesh.005
+07:35:52 | INFO: Blender create Mesh node Mesh.011
+07:35:52 | INFO: Blender create Mesh node Mesh.003
+07:35:52 | INFO: Blender create Mesh node Mesh.007
+07:35:52 | INFO: Blender create Mesh node Mesh.009
+07:35:52 | INFO: Blender create Mesh node Mesh.006
+07:35:52 | INFO: Blender create Mesh node Mesh.008
+07:35:52 | INFO: Blender create Mesh node Mesh.004
+07:35:53 | INFO: glTF import finished in 0.58s
+AVATAR aeri hannah.glb objs 5 acts 13 jiggle 4 expr 4 0.72
+CHAR aeri 10.8 meshes 5
+07:35:53 | INFO: Data are loaded, start creating Blender stuff
+07:35:53 | INFO: Blender create Mesh node Mesh.002
+07:35:53 | INFO: Blender create Mesh node Mesh
+07:35:53 | INFO: Blender create Mesh node Mesh.010
+07:35:53 | INFO: Blender create Mesh node Mesh.001
+07:35:53 | INFO: Blender create Mesh node Mesh.005
+07:35:53 | INFO: Blender create Mesh node Mesh.011
+07:35:53 | INFO: Blender create Mesh node Mesh.003
+07:35:53 | INFO: Blender create Mesh node Mesh.007
+07:35:53 | INFO: Blender create Mesh node Mesh.009
+07:35:53 | INFO: Blender create Mesh node Mesh.006
+07:35:53 | INFO: Blender create Mesh node Mesh.008
+07:35:53 | INFO: Blender create Mesh node Mesh.004
+07:35:53 | INFO: glTF import finished in 0.61s
 Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
 Info: Total files 0 | Changed 0 | Failed 0
-SETS_DONE 11.3
-AUTO_WEIGHTS CHR_lorrie_BodySkin groups 21 ok True
-CHAR lorrie 15.8 verts 22316
-AUTO_WEIGHTS CHR_mina_BodySkin groups 21 ok True
-CHAR mina 20.8 verts 30280
-AUTO_WEIGHTS CHR_aeri_BodySkin groups 21 ok True
-CHAR aeri 25.8 verts 29540
-AUTO_WEIGHTS CHR_nova_BodySkin groups 21 ok True
-CHAR nova 31.3 verts 26547
-CAST_DONE 31.3
-BAKE_START 1210 frames
-BAKED 0 / 1210 line 0 31.3
-BAKED 120 / 1210 line 1 31.8
-BAKED 240 / 1210 line 2 32.7
-BAKED 360 / 1210 line 2 34.8
-BAKED 480 / 1210 line 3 37.6
-BAKED 600 / 1210 line 4 40.9
-BAKED 720 / 1210 line 4 44.7
-BAKED 840 / 1210 line 5 48.9
-BAKED 960 / 1210 line 6 53.6
-BAKED 1080 / 1210 line 6 58.7
-BAKED 1200 / 1210 line 7 64.4
-BAKE_DONE 65.2
+AVATAR nova olivia.glb objs 5 acts 13 jiggle 4 expr 4 0.73
+CHAR nova 11.5 meshes 5
+CAST_DONE 11.5
+CLIPS lorrie strips 37 total_frames 1202
+CLIPS mina strips 37 total_frames 1202
+CLIPS aeri strips 37 total_frames 1202
+CLIPS nova strips 37 total_frames 1202
+BAKE_START 1202 frames
+BAKED 0 / 1202 line 0 11.5
+BAKED 120 / 1202 line 1 11.8
+BAKED 240 / 1202 line 2 12.1
+BAKED 360 / 1202 line 2 12.8
+BAKED 480 / 1202 line 3 13.6
+BAKED 600 / 1202 line 4 14.5
+BAKED 720 / 1202 line 4 15.6
+BAKED 840 / 1202 line 5 16.8
+BAKED 960 / 1202 line 6 18.1
+BAKED 1080 / 1202 line 6 19.5
+BAKED 1200 / 1202 line 7 21.0
+BAKE_DONE 21.2
 COLLECTION 00_SCENE_ROOT 24
-COLLECTION 01_CHARACTERS_HERO 24
+COLLECTION 01_CHARACTERS_HERO 36
 COLLECTION 03_ENVIRONMENT_ARCHITECTURE 4
 COLLECTION 05_PROPS_SET_DRESSING 25
 COLLECTION 06_LIGHTS 12
 COLLECTION 07_CAMERAS 1
+COLLECTION glTF_not_exported 0
 Info: Saved "project_master.blend"
-SAVED /home/runner/work/lorrieex-films/lorrieex-films/blender/episode/project_master.blend 19533528
-BUILD_TOTAL 65.4
+SAVED /home/runner/work/lorrieex-films/lorrieex-films/blender/episode/project_master.blend 46578238
+BUILD_TOTAL 21.5
 
 Blender quit
 BUILD_STATUS=0
