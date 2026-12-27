@@ -1,3 +1,4 @@
+CAPTION_FONT /home/runner/work/lorrieex-films/lorrieex-films/assets/fonts/LorrieCaption.ttf
 LINE 0 edge-tts rate=22 dur=3.02s slot=3.33s text=How can a K-pop cover team hit a move li
 LINE 1 edge-tts rate=12 dur=3.62s slot=4.17s text=It looks effortless, but every clean mov
 LINE 2 edge-tts rate=12 dur=5.09s slot=5.83s text=First, they shift their weight before th
