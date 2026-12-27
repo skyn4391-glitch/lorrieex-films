@@ -108,15 +108,24 @@ jobs:
 
       - name: Caption burn-in check
         run: |
-          if "$FFMPEG_BIN" -hide_banner -filters 2>/dev/null | grep -qE " (ass|subtitles) "; then
+          python3 blender/caption_filter.py output/v2/timing.json output/v2
+          "$FFMPEG_BIN" -hide_banner -filters 2>/dev/null | grep -E " (ass|subtitles|drawtext) " > output/blender-v2-proofs/ffmpeg-caption-filters.txt 2>&1 || true
+          if "$FFMPEG_BIN" -hide_banner -filters 2>/dev/null | grep -q " drawtext "; then
+            echo "using drawtext" > output/blender-v2-proofs/caption-renderer.txt
             "$FFMPEG_BIN" -y -v error -i output/blender-v2-proofs/motion.mp4 \
-              -vf "ass=output/v2/captions.ass:fontsdir=assets/fonts" \
+              -vf "$(cat output/v2/vf_draw.txt)" \
+              -c:v libx264 -pix_fmt yuv420p -an output/blender-v2-proofs/caption-test.mp4
+            "$FFMPEG_BIN" -y -v error -ss 0.9 -i output/blender-v2-proofs/caption-test.mp4 \
+              -frames:v 1 -q:v 2 output/blender-v2-proofs/caption-test.jpg
+          elif "$FFMPEG_BIN" -hide_banner -filters 2>/dev/null | grep -qE " (ass|subtitles) "; then
+            echo "using ass" > output/blender-v2-proofs/caption-renderer.txt
+            "$FFMPEG_BIN" -y -v error -i output/blender-v2-proofs/motion.mp4 \
+              -vf "$(cat output/v2/vf_ass.txt)" \
               -c:v libx264 -pix_fmt yuv420p -an output/blender-v2-proofs/caption-test.mp4
             "$FFMPEG_BIN" -y -v error -ss 0.9 -i output/blender-v2-proofs/caption-test.mp4 \
               -frames:v 1 -q:v 2 output/blender-v2-proofs/caption-test.jpg
           else
-            "$FFMPEG_BIN" -hide_banner -filters > output/blender-v2-proofs/ffmpeg-filters.txt 2>&1 || true
-            echo "NO_ASS_FILTER" > output/blender-v2-proofs/caption-test.txt
+            echo "NO_CAPTION_FILTER" > output/blender-v2-proofs/caption-test.txt
           fi
 
       - name: Commit v2 build artifacts

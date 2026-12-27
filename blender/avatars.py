@@ -87,7 +87,7 @@ EXPR_KEYS = sorted({k for e in EXPRESSIONS.values() for k in e.keys()} | {"eyeBl
 
 # Cast styling: tints multiply each avatar's own outfit texture.
 CAST_STYLE = {
-    "lorrie": {"tint": (0.98, 0.11, 0.20), "trim_frac": 0.555, "jiggle": 1.25, "satin": 0.33},
+    "lorrie": {"tint": (0.62, 0.045, 0.095), "trim_frac": 0.555, "jiggle": 1.25, "satin": 0.30},
     "mina": {"tint": (0.80, 0.99, 1.04), "jiggle": 0.85},
     "aeri": {"tint": (1.02, 0.86, 1.08), "jiggle": 0.80},
     "nova": {"tint": (0.85, 0.92, 1.10), "jiggle": 0.88},
@@ -234,7 +234,7 @@ def _open_tube(name, p1, p2, r1, r2, mat, verts=24, sy=1.0):
 
 def _add_lorrie_overlay(char, arm, spec, cut_z):
     """Port of the web kit's corset, stockings, garters and stilettos."""
-    black = make_mat("OV_black_satin", (0.012, 0.010, 0.016), rough=0.26, spec=0.6, coat=0.25, bump_strength=0.0)
+    black = make_mat("OV_black_satin", (0.014, 0.011, 0.018), rough=0.34, spec=0.45, coat=0.08, bump_strength=0.0)
     crimson = make_mat("OV_crimson", _hex_rgb("#a31731"), rough=0.28, spec=0.55, coat=0.2, bump_strength=0.0)
     redsole = make_mat("OV_redsole", _hex_rgb("#b01824"), rough=0.36, spec=0.5, bump_strength=0.0)
     gold = make_mat("OV_gold", _hex_rgb("#ffd36b"), rough=0.18, metal=1.0, bump_strength=0.0)
@@ -305,7 +305,7 @@ def _add_lorrie_overlay(char, arm, spec, cut_z):
                                    rot=(math.radians(96), 0, 0), vertices=18))
         heel_parts.append(add_sphere(f"pump_vamp_{side}", (ax, ay - 0.045, 0.060), (0.038, 0.068, 0.034), black, 20, 12))
         heel_parts.append(add_sphere(f"pump_heel_{side}", (ax, ay + 0.020, 0.078), (0.035, 0.042, 0.046), black, 18, 10))
-        heel_parts.append(add_cube(f"pump_sole_{side}", (ax, ay - 0.060, 0.006), (0.064, 0.200, 0.005), redsole, bevel=0.002))
+        heel_parts.append(add_sphere(f"pump_sole_{side}", (ax, ay - 0.060, 0.005), (0.036, 0.118, 0.006), redsole, 24, 12))
         heel_parts.append(add_cone(f"pump_stiletto_{side}", (ax, ay + 0.043, 0.050), 0.0035, 0.0095, 0.100, black,
                                    vertices=12))
         strap = add_torus(f"pump_strap_{side}", (ax, ay + 0.002, ankle.z + 0.008), 0.036, 0.0045, black, seg=24, ring=8)
@@ -564,6 +564,9 @@ def _line_expression(line_idx, key, u, t, line):
 
 
 def bake_frame(chars, cam, line_idx, t, line, timing, jiggles, frame):
+    scene = bpy.context.scene
+    # let NLA evaluate each armature's mocap pose for this frame first
+    scene.frame_set(frame)
     u = max(0.0, min(1.0, (t - line["start"]) / max(0.1, line["end"] - line["start"])))
     beat_t = t - line["start"]
     # camera from the edit plan
@@ -594,6 +597,19 @@ def bake_frame(chars, cam, line_idx, t, line, timing, jiggles, frame):
         if line_idx in (5, 6):
             fx += 0.03 * math.sin(2 * math.pi * beat_t / 0.5555556 + ci * 1.3)
             fz += 0.012 * abs(math.sin(2 * math.pi * beat_t / 1.1111111 + ci))
+        # cancel the mocap hips' horizontal drift so every dancer stays on
+        # their floor mark and tight close-up framing never loses the face
+        arm = ch["arm"]
+        hips_pb = arm.pose.bones.get("mixamorig:Hips")
+        hips_b = arm.data.bones.get("mixamorig:Hips")
+        if hips_pb is not None and hips_b is not None:
+            hp = hips_pb.matrix.translation
+            S = ch.get("scale", 1.0)
+            dx = (hp.x - hips_b.head_local.x) * S
+            dy = (hp.y - hips_b.head_local.y) * S
+            off = Quaternion((0.0, 0.0, 1.0), math.radians(yaw)) @ Vector((dx, dy, 0.0))
+            fx -= off.x
+            fy -= off.y
         root.location = (fx, fy, fz)
         root.rotation_euler = (0.0, 0.0, math.radians(yaw))
         root.keyframe_insert(data_path="location", frame=frame)

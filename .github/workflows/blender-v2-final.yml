@@ -255,12 +255,17 @@ jobs:
           test "$COUNT" -eq "$TOTAL"
           VF=""
           GRADE="eq=contrast=1.10:brightness=-0.012:saturation=1.22:gamma=0.99,colorbalance=rs=-0.04:bs=0.05:rm=0.05:bm=-0.035:rh=0.03:bh=-0.02,curves=master='0/0 0.25/0.23 0.75/0.80 1/1',unsharp=5:5:0.75:5:5:0.0,vignette=angle=PI/4.5,noise=alls=5:allf=t+u"
-          if "$FFMPEG_BIN" -hide_banner -filters 2>/dev/null | grep -qE " (ass|subtitles) "; then
-            VF="$GRADE,ass=output/v2/captions.ass:fontsdir=assets/fonts"
+          python3 blender/caption_filter.py output/v2/timing.json output/v2
+          if "$FFMPEG_BIN" -hide_banner -filters 2>/dev/null | grep -q " drawtext "; then
+            VF="$(cat output/v2/vf_draw.txt)"
+            echo "Caption renderer: drawtext (Poppins ExtraBold)"
+          elif "$FFMPEG_BIN" -hide_banner -filters 2>/dev/null | grep -qE " (ass|subtitles) "; then
+            VF="$(cat output/v2/vf_ass.txt)"
+            echo "Caption renderer: libass"
           else
             VF="$GRADE"
+            echo "Caption renderer: none (grade only)"
           fi
-          echo "Grade + caption filter: $VF"
           VF_ARGS=(-vf "$VF")
           # master (release): CRF 18
           "$FFMPEG_BIN" -y -v error -framerate 30 -start_number 0 -i frames_all/frame_%05d.png \
