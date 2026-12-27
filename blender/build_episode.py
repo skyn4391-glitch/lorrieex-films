@@ -8,9 +8,10 @@ from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (clear_scene, configure_render, add_camera, add_area_light, get_coll, link_obj)
-from characters import build_character, CAST_SPECS, CAST_BY_ID
+from characters import CAST_SPECS, CAST_BY_ID
+from avatars import build_avatar_character, setup_clips, bake_frame
 from env import build_studio, build_stage
-from choreo import (ORDER, FPS, STAGE_X, bake_frame, make_actions_linear, JiggleSim)
+from choreo import (ORDER, FPS, STAGE_X, make_actions_linear, JiggleSim)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EP = os.path.join(ROOT, "blender", "episode")
@@ -44,9 +45,9 @@ def main():
 
     chars = {}
     for spec in CAST_SPECS:
-        c = build_character(spec)
+        c = build_avatar_character(spec)
         chars[spec["id"]] = c
-        print("CHAR", spec["id"], round(time.time() - t0, 1), "verts", len(c["mesh"].data.vertices))
+        print("CHAR", spec["id"], round(time.time() - t0, 1), "meshes", len(c["meshes"]))
     print("CAST_DONE", round(time.time() - t0, 1))
 
     # film camera
@@ -69,10 +70,11 @@ def main():
     for key in ORDER:
         ch = chars[key]
         lorrie = key == "lorrie"
-        jiggles[key] = JiggleSim(ch["jiggle_keys"], fps=fps,
+        jiggles[key] = JiggleSim(ch.get("jiggle_keys", []), fps=fps,
                                  soft=1.45 if lorrie else 1.15,
                                  amp=1.35 if lorrie else 1.08)
 
+    setup_clips(chars, lines, timing)
     print("BAKE_START", nframes, "frames")
     # precompute line boundaries for lookup
     for f in range(nframes):
