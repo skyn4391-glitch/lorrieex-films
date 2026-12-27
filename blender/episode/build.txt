@@ -1,86 +1,86 @@
-SETS_DONE 7.5
-08:24:32 | INFO: Data are loaded, start creating Blender stuff
-08:24:32 | INFO: Blender create Mesh node Mesh.002
-08:24:32 | INFO: Blender create Mesh node Mesh
-08:24:32 | INFO: Blender create Mesh node Mesh.010
-08:24:32 | INFO: Blender create Mesh node Mesh.001
-08:24:32 | INFO: Blender create Mesh node Mesh.005
-08:24:32 | INFO: Blender create Mesh node Mesh.011
-08:24:32 | INFO: Blender create Mesh node Mesh.003
-08:24:32 | INFO: Blender create Mesh node Mesh.007
-08:24:32 | INFO: Blender create Mesh node Mesh.009
-08:24:32 | INFO: Blender create Mesh node Mesh.006
-08:24:32 | INFO: Blender create Mesh node Mesh.008
-08:24:33 | INFO: Blender create Mesh node Mesh.004
-08:24:33 | INFO: glTF import finished in 0.50s
-AVATAR lorrie mei.glb objs 4 acts 13 jiggle 4 expr 4 0.96
-CHAR lorrie 8.5 meshes 4
-08:24:33 | INFO: Data are loaded, start creating Blender stuff
-08:24:33 | INFO: Blender create Mesh node Mesh.002
-08:24:33 | INFO: Blender create Mesh node Mesh
-08:24:33 | INFO: Blender create Mesh node Mesh.010
-08:24:33 | INFO: Blender create Mesh node Mesh.001
-08:24:33 | INFO: Blender create Mesh node Mesh.005
-08:24:33 | INFO: Blender create Mesh node Mesh.011
-08:24:33 | INFO: Blender create Mesh node Mesh.003
-08:24:33 | INFO: Blender create Mesh node Mesh.007
-08:24:33 | INFO: Blender create Mesh node Mesh.009
-08:24:33 | INFO: Blender create Mesh node Mesh.006
-08:24:33 | INFO: Blender create Mesh node Mesh.008
-08:24:33 | INFO: Blender create Mesh node Mesh.004
-08:24:34 | INFO: glTF import finished in 0.49s
-AVATAR mina priya.glb objs 5 acts 13 jiggle 4 expr 4 0.6
-CHAR mina 9.1 meshes 5
-08:24:34 | INFO: Data are loaded, start creating Blender stuff
-08:24:34 | INFO: Blender create Mesh node Mesh.002
-08:24:34 | INFO: Blender create Mesh node Mesh
-08:24:34 | INFO: Blender create Mesh node Mesh.001
-08:24:34 | INFO: Blender create Mesh node Mesh.005
-08:24:34 | INFO: Blender create Mesh node Mesh.003
-08:24:34 | INFO: Blender create Mesh node Mesh.007
-08:24:34 | INFO: Blender create Mesh node Mesh.009
-08:24:34 | INFO: Blender create Mesh node Mesh.006
-08:24:34 | INFO: Blender create Mesh node Mesh.008
-08:24:34 | INFO: Blender create Mesh node Mesh.004
-08:24:34 | INFO: glTF import finished in 0.52s
-AVATAR aeri sophia.glb objs 5 acts 13 jiggle 4 expr 4 0.63
-CHAR aeri 9.7 meshes 5
-08:24:35 | INFO: Data are loaded, start creating Blender stuff
-08:24:35 | INFO: Blender create Mesh node Mesh.002
-08:24:35 | INFO: Blender create Mesh node Mesh
-08:24:35 | INFO: Blender create Mesh node Mesh.010
-08:24:35 | INFO: Blender create Mesh node Mesh.001
-08:24:35 | INFO: Blender create Mesh node Mesh.005
-08:24:35 | INFO: Blender create Mesh node Mesh.011
-08:24:35 | INFO: Blender create Mesh node Mesh.003
-08:24:35 | INFO: Blender create Mesh node Mesh.007
-08:24:35 | INFO: Blender create Mesh node Mesh.009
-08:24:35 | INFO: Blender create Mesh node Mesh.006
-08:24:35 | INFO: Blender create Mesh node Mesh.008
-08:24:35 | INFO: Blender create Mesh node Mesh.004
-08:24:35 | INFO: glTF import finished in 0.55s
+SETS_DONE 6.0
+09:51:06 | INFO: Data are loaded, start creating Blender stuff
+09:51:06 | INFO: Blender create Mesh node Mesh.002
+09:51:06 | INFO: Blender create Mesh node Mesh
+09:51:06 | INFO: Blender create Mesh node Mesh.010
+09:51:06 | INFO: Blender create Mesh node Mesh.001
+09:51:06 | INFO: Blender create Mesh node Mesh.005
+09:51:06 | INFO: Blender create Mesh node Mesh.011
+09:51:06 | INFO: Blender create Mesh node Mesh.003
+09:51:06 | INFO: Blender create Mesh node Mesh.007
+09:51:06 | INFO: Blender create Mesh node Mesh.009
+09:51:06 | INFO: Blender create Mesh node Mesh.006
+09:51:06 | INFO: Blender create Mesh node Mesh.008
+09:51:06 | INFO: Blender create Mesh node Mesh.004
+09:51:06 | INFO: glTF import finished in 0.47s
+AVATAR lorrie mei.glb objs 4 acts 13 jiggle 4 expr 4 0.87
+CHAR lorrie 6.9 meshes 4
+09:51:06 | INFO: Data are loaded, start creating Blender stuff
+09:51:06 | INFO: Blender create Mesh node Mesh.002
+09:51:06 | INFO: Blender create Mesh node Mesh
+09:51:06 | INFO: Blender create Mesh node Mesh.010
+09:51:06 | INFO: Blender create Mesh node Mesh.001
+09:51:06 | INFO: Blender create Mesh node Mesh.005
+09:51:06 | INFO: Blender create Mesh node Mesh.011
+09:51:06 | INFO: Blender create Mesh node Mesh.003
+09:51:06 | INFO: Blender create Mesh node Mesh.007
+09:51:06 | INFO: Blender create Mesh node Mesh.009
+09:51:06 | INFO: Blender create Mesh node Mesh.006
+09:51:06 | INFO: Blender create Mesh node Mesh.008
+09:51:06 | INFO: Blender create Mesh node Mesh.004
+09:51:07 | INFO: glTF import finished in 0.44s
+AVATAR mina priya.glb objs 5 acts 13 jiggle 4 expr 4 0.54
+CHAR mina 7.4 meshes 5
+09:51:07 | INFO: Data are loaded, start creating Blender stuff
+09:51:07 | INFO: Blender create Mesh node Mesh.002
+09:51:07 | INFO: Blender create Mesh node Mesh
+09:51:07 | INFO: Blender create Mesh node Mesh.001
+09:51:07 | INFO: Blender create Mesh node Mesh.005
+09:51:07 | INFO: Blender create Mesh node Mesh.003
+09:51:07 | INFO: Blender create Mesh node Mesh.007
+09:51:07 | INFO: Blender create Mesh node Mesh.009
+09:51:07 | INFO: Blender create Mesh node Mesh.006
+09:51:07 | INFO: Blender create Mesh node Mesh.008
+09:51:07 | INFO: Blender create Mesh node Mesh.004
+09:51:07 | INFO: glTF import finished in 0.45s
+AVATAR aeri sophia.glb objs 5 acts 13 jiggle 4 expr 4 0.55
+CHAR aeri 8.0 meshes 5
+09:51:07 | INFO: Data are loaded, start creating Blender stuff
+09:51:07 | INFO: Blender create Mesh node Mesh.002
+09:51:07 | INFO: Blender create Mesh node Mesh
+09:51:08 | INFO: Blender create Mesh node Mesh.010
+09:51:08 | INFO: Blender create Mesh node Mesh.001
+09:51:08 | INFO: Blender create Mesh node Mesh.005
+09:51:08 | INFO: Blender create Mesh node Mesh.011
+09:51:08 | INFO: Blender create Mesh node Mesh.003
+09:51:08 | INFO: Blender create Mesh node Mesh.007
+09:51:08 | INFO: Blender create Mesh node Mesh.009
+09:51:08 | INFO: Blender create Mesh node Mesh.006
+09:51:08 | INFO: Blender create Mesh node Mesh.008
+09:51:08 | INFO: Blender create Mesh node Mesh.004
+09:51:08 | INFO: glTF import finished in 0.47s
 Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
 Info: Total files 0 | Changed 0 | Failed 0
-AVATAR nova olivia.glb objs 5 acts 13 jiggle 4 expr 4 0.68
-CHAR nova 10.4 meshes 5
-CAST_DONE 10.4
+AVATAR nova olivia.glb objs 5 acts 13 jiggle 4 expr 4 0.57
+CHAR nova 8.6 meshes 5
+CAST_DONE 8.6
 CLIPS lorrie strips 37 total_frames 1202
 CLIPS mina strips 37 total_frames 1202
 CLIPS aeri strips 37 total_frames 1202
 CLIPS nova strips 37 total_frames 1202
 BAKE_START 1202 frames
-BAKED 0 / 1202 line 0 10.5
-BAKED 120 / 1202 line 1 11.4
-BAKED 240 / 1202 line 2 12.4
-BAKED 360 / 1202 line 2 13.6
-BAKED 480 / 1202 line 3 14.9
-BAKED 600 / 1202 line 4 16.3
-BAKED 720 / 1202 line 4 17.9
-BAKED 840 / 1202 line 5 19.5
-BAKED 960 / 1202 line 6 21.3
-BAKED 1080 / 1202 line 6 23.1
-BAKED 1200 / 1202 line 7 25.1
-BAKE_DONE 25.3
+BAKED 0 / 1202 line 0 8.6
+BAKED 120 / 1202 line 1 9.4
+BAKED 240 / 1202 line 2 10.3
+BAKED 360 / 1202 line 2 11.4
+BAKED 480 / 1202 line 3 12.7
+BAKED 600 / 1202 line 4 13.9
+BAKED 720 / 1202 line 4 15.2
+BAKED 840 / 1202 line 5 16.7
+BAKED 960 / 1202 line 6 18.3
+BAKED 1080 / 1202 line 6 20.0
+BAKED 1200 / 1202 line 7 21.8
+BAKE_DONE 22.0
 COLLECTION 00_SCENE_ROOT 24
 COLLECTION 01_CHARACTERS_HERO 36
 COLLECTION 03_ENVIRONMENT_ARCHITECTURE 4
@@ -89,8 +89,8 @@ COLLECTION 06_LIGHTS 14
 COLLECTION 07_CAMERAS 1
 COLLECTION glTF_not_exported 0
 Info: Saved "project_master.blend"
-SAVED /home/runner/work/lorrieex-films/lorrieex-films/blender/episode/project_master.blend 46698176
-BUILD_TOTAL 25.5
+SAVED /home/runner/work/lorrieex-films/lorrieex-films/blender/episode/project_master.blend 46697700
+BUILD_TOTAL 22.1
 
 Blender quit
 BUILD_STATUS=0
